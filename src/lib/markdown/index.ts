@@ -1,7 +1,8 @@
 import * as Marked from "marked";
-import { createElement } from "hono/jsx";
 import path from "path";
 import { HtmlEscapedCallbackPhase, resolveCallback } from "hono/utils/html";
+import { highlightText, ShjLanguage, } from "@speed-highlight/core";
+import './code.css'
 
 export default class Renderer extends Marked.Renderer {
 
@@ -24,22 +25,10 @@ export default class Renderer extends Marked.Renderer {
     return super.image(image);
   }
 
-  override code(code: Marked.Tokens.Code) {
-    // a language of `ts, ignore` should really be `ts`
-    let language = code.lang?.split(",")?.[0];
-    if (language === "sh") {
-      language = "bash";
-    }
-    if (language === "rs") {
-      language = "rust";
-    }
-    return ``;
-  }
+
 }
 
 export const walkTokens = (options: { path: string, url: string }) => async (token: Marked.Token) => {
-
-
 
   if (token.type === 'html') {
     // if matches <render src="{path}" />
@@ -52,6 +41,21 @@ export const walkTokens = (options: { path: string, url: string }) => async (tok
 
     token.raw = `<script type="module" src="${path.join('/content', options.url, filename) + '.tsx'}"></script>${await resolveCallback(component.ssr(), HtmlEscapedCallbackPhase.Stringify, false, {})}`
     token.text = token.raw
+  }
+
+  if (token.type === 'code') {
+    const alias: Record<string, ShjLanguage> = {
+      tsx: 'ts',
+      'sh': 'bash',
+    }
+
+    token.raw = await highlightText(token.text, alias[token.lang] || token.lang, true, {
+      hideLineNumbers: true,
+
+
+    })
+    token.text = token.raw
+    token.escaped = true
   }
 
 };

@@ -36,14 +36,22 @@ export default function ArticlePage({
         canonical={`https://valeriavg.dev/${article.url}`}
       />
 
-      <link rel="stylesheet" href="/code.css" />
+      <link rel="stylesheet" href="https://unpkg.com/@speed-highlight/core/dist/themes/github-dim.css" />
+
 
       <script type="application/ld+json">
         {raw(JSON.stringify(structuredData))}
       </script>
       <h1 style="margin-bottom: 0.5rem">{article.title}</h1>
       <Info tags={article.tags} date={new Date(article.date)} />
-      <div>{raw(article.content)}</div>
+      <div class={css`
+        code>div {
+          background:#191919;
+          color: white;
+          border-radius:0.25rem;
+          padding:1rem;
+        }
+        `}>{raw(article.content)}</div>
       <section class={styles.links}>
         {!!article.dev_to && (
           <a

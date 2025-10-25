@@ -4,7 +4,7 @@
   "scripts": {
     "test":"vitest",
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsx scripts/ssg.ts",
     "preview": "wrangler pages dev",
     "deploy": "npm run build && wrangler pages deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareBindings"
