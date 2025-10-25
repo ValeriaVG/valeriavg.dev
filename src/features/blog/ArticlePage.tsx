@@ -46,10 +46,11 @@ export default function ArticlePage({
       <Info tags={article.tags} date={new Date(article.date)} />
       <div class={css`
         code>div {
-          background:#191919;
+          background:#22272e;
           color: white;
           border-radius:0.25rem;
           padding:1rem;
+          overflow-x: auto ;
         }
         `}>{raw(article.content)}</div>
       <section class={styles.links}>
