@@ -2,7 +2,6 @@ import * as Marked from "marked";
 import path from "path";
 import { HtmlEscapedCallbackPhase, resolveCallback } from "hono/utils/html";
 import { highlightText, ShjLanguage, } from "@speed-highlight/core";
-import './code.css'
 
 export default class Renderer extends Marked.Renderer {
 
