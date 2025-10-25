@@ -16,7 +16,7 @@ your booking widget or dashboard filter.
 
 Here's how the final result might look like:
 
-<!--render:custom-calendar-component/CalendarExample.ssi.tsx-->
+<!--render:CalendarExample -->
 
 ## Building view
 

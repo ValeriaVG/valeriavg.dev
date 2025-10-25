@@ -1,0 +1,87 @@
+import app from '../src'
+import { mkdir, writeFile, cp, readdir, stat, copyFile } from 'fs/promises'
+import { getArticlesByPubDate } from 'lib/content'
+import PageNotFound from 'theme/PageNotFound'
+import { join, relative, dirname } from 'path'
+
+/**
+ * Recursively finds and copies all image files from source to destination
+ * while preserving the directory structure
+ */
+async function copyImages(sourceDir: string, destDir: string) {
+    const imageExtensions = ['.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp', '.ico', '.avif']
+
+    async function walkDir(currentPath: string) {
+        const entries = await readdir(currentPath, { withFileTypes: true })
+
+        for (const entry of entries) {
+            const sourcePath = join(currentPath, entry.name)
+
+            if (entry.isDirectory()) {
+                await walkDir(sourcePath)
+            } else if (entry.isFile()) {
+                const ext = entry.name.substring(entry.name.lastIndexOf('.')).toLowerCase()
+                if (imageExtensions.includes(ext)) {
+                    const relativePath = relative(sourceDir, sourcePath)
+                    const destPath = join(destDir, relativePath).replace('/content', '')
+                    const destDirPath = dirname(destPath)
+
+                    await mkdir(destDirPath, { recursive: true })
+                    await copyFile(sourcePath, destPath)
+                }
+            }
+        }
+    }
+
+    await walkDir(sourceDir)
+}
+
+(async () => {
+    const homePage = await app.request('/')
+    await mkdir('./build', { recursive: true })
+    await writeFile(`./build/index.html`, await homePage.text())
+
+    // Copy static files
+    await cp('./static', './build', { recursive: true })
+
+    // Copy images from content folder
+    await copyImages('./content', './build/content')
+
+    await writeFile(`./build/404-page.html`, await PageNotFound().toString())
+
+    let n = 2;
+    while (true) {
+        const paginated = await app.request(`/${n}`)
+        if (!paginated.ok) break;
+        await writeFile(`./build/${n}.html`, await paginated.text())
+        n++;
+    }
+    // Build all published articles
+    const articles = (await getArticlesByPubDate()).filter(a => !a.draft);
+    const tagsBuilt = new Set<string>()
+    for (const article of articles) {
+        const page = await app.request(article.url)
+        await writeFile(`./build/${article.url}.html`, await page.text())
+        for (const tag of article.tags) {
+            if (tagsBuilt.has(tag)) continue;
+            const page = await app.request(`/tags/${tag}`)
+            await mkdir(`./build/tags`, { recursive: true })
+            await writeFile(`./build/tags/${tag}.html`, await page.text())
+            let n = 2;
+            while (true) {
+                const paginated = await app.request(`/tags/${tag}/${n}`)
+                if (!paginated.ok) break;
+                await mkdir(`./build/tags/${tag}`, { recursive: true })
+                await writeFile(`./build/tags/${tag}/${n}.html`, await paginated.text())
+                n++;
+            }
+            tagsBuilt.add(tag)
+        }
+    }
+    // Feed
+    const feed = await app.request('/feed')
+    await writeFile(`./build/feed.xml`, await feed.text())
+
+    const sitemap = await app.request('/sitemap.xml')
+    await writeFile(`./build/sitemap.xml`, await sitemap.text())
+})()
