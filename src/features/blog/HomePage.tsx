@@ -3,7 +3,7 @@ import type { Article } from "types";
 import { List } from "./List";
 import Pagination from "./Pagination";
 
-export default function HomePage({
+export default function BlogListPage({
   articles,
   page,
   totalPages,
@@ -31,7 +31,7 @@ export default function HomePage({
       />
 
       <List articles={articles} />
-      <Pagination current={page} total={totalPages} baseUrl="" />
+      <Pagination current={page} total={totalPages} baseUrl="/blog" />
     </main>
   );
 }
