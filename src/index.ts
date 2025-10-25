@@ -10,8 +10,8 @@ app.use('/:filename{.+\\.(png|svg|jpeg|jpg|txt|css|js)$}', serveStatic({
     root: './static',
 }))
 // Technical
-// app.route("/", sitemap);
-// app.route("/feed", feed);
+app.route("/", sitemap);
+app.route("/feed", feed);
 // Pages
 app.use(jsxRendererMiddleware);
 app.route("/", blog);

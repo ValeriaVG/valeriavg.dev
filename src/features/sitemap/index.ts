@@ -3,9 +3,9 @@ import { createSitemap } from "./sitemap";
 
 const app = new Hono();
 
-const sitemap = createSitemap();
-app.get("/sitemap.xml", (c) =>
-  c.text(sitemap, 200, { "Content-Type": "application/xml" })
-);
+app.get("/sitemap.xml", async (c) => {
+  const sitemap = await createSitemap();
+  return c.text(sitemap, 200, { "Content-Type": "application/xml" })
+});
 
 export default app;

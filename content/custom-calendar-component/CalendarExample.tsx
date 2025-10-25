@@ -54,6 +54,5 @@ const styles = {
 };
 
 if (typeof document !== "undefined") {
-  console.log('RENDERING!')
   render(<CalendarExample />, document.getElementById("calendar")!);
 }

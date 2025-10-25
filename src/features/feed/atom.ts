@@ -1,6 +1,6 @@
-import { articlesByPubDate } from "content";
+import { getArticlesByPubDate } from "lib/content";
 import { html } from "hono/html";
-export const generateFeed = () =>
+export const generateFeed = async () =>
 	`<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
 	<title>ValeriaVG Blog</title>
@@ -9,7 +9,7 @@ export const generateFeed = () =>
 	<link href="https://valeriavg.dev/" />
 	<id>urn:uuid:0623df77-4f14-442d-a72b-e7fd2f4ac96a</id>
 	<updated>${new Date().toISOString()}</updated>
-	${articlesByPubDate
+	${(await getArticlesByPubDate()).filter(a => !a.draft)
 		.map(
 			(article) => `<entry>
 		<title>${html`${article.title}`}</title>
