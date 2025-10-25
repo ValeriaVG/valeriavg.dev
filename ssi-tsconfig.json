@@ -1,8 +1,0 @@
-{
-  "compilerOptions": {
-    "target": "es2020",
-    "module": "ES6",
-    "jsx": "react-jsx",
-    "jsxImportSource": "hono/jsx"
-  }
-}

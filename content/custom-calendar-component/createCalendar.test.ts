@@ -1,7 +1,6 @@
-import { describe, it } from "jsr:@std/testing/bdd";
-import { expect } from "jsr:@std/expect";
+import { describe, it, expect } from "vitest";
 
-import createCalendar from "./createCalendar.ts";
+import createCalendar from "./createCalendar";
 
 describe("createCalendar", () => {
   it("should generate October, 2024", () => {

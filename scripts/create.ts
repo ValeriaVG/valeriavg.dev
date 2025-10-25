@@ -1,5 +1,5 @@
-import * as uuid from "jsr:@std/uuid";
-
+import { randomUUID } from 'crypto';
+import { mkdir, writeFile } from 'fs/promises';
 const slugify = (str: string): string => {
   return str
     .toLowerCase()
@@ -15,17 +15,17 @@ tags: []
 draft: true
 summary: |
   Description here
-id: "${uuid.v1.generate()}"
+id: "${randomUUID()}"
 ---
 
 Content here
 `;
 
-const [title] = Deno.args;
+const [title] = process.argv.slice(2).join(' ');
 if (!title) throw new Error("Please provide title");
 const slug = slugify(title);
-await Deno.mkdir(`./content/${slug}`)
-await Deno.writeFile(
+await mkdir(`./content/${slug}`)
+await writeFile(
   `./content/${slug}/index.md`,
   new TextEncoder().encode(articleTemplate({ title }))
 );

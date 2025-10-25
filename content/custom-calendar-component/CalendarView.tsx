@@ -1,5 +1,5 @@
-import { css, cx } from "@emotion/css";
-import type { Day } from "./types.ts";
+import { css, cx } from "hono/css";
+import type { Day } from "./types";
 
 export default function CalendarView({
   month,
@@ -138,59 +138,59 @@ export default function CalendarView({
 }
 
 const styles = {
-  wrapper: css({
-    width: "min-content",
-    table: {
-      borderSpacing: 0,
-      borderCollapse: "collapse",
-      th: {
-        fontSize: "1rem",
-      },
-    },
-  }),
-  day: css({
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    width: "2.5rem",
-    height: "2.5rem",
-    minWidth: "2.5rem",
-    minHeight: "2.5rem",
-    borderRadius: "0.5rem",
-    border: "1px solid transparent",
-    background: "transparent",
-    padding: 0,
-    "&:hover": {
-      cursor: "pointer",
-      background: "gainsboro",
-    },
-    color: 'black',
-  }),
-  today: css({
-    borderColor: "black",
-    borderStyle: "dashed",
-  }),
-  selected: css({
-    borderColor: "black",
-    color: "white",
-    background: "black",
-    "&:hover": {
-      background: "black",
-    },
-  }),
-  header: css({
-    textAlign: "center",
-  }),
-  hovered: css({
-    background: "pink",
-    borderRadius: 0,
-  }),
-  isFirstSelected: css({
-    borderTopLeftRadius: "0.5rem",
-    borderBottomLeftRadius: "0.5rem",
-  }),
-  isLastSelected: css({
-    borderTopRightRadius: "0.5rem",
-    borderBottomRightRadius: "0.5rem",
-  }),
+  wrapper: css`
+    width: min-content;
+    table {
+      border-spacing: 0;
+      border-collapse: collapse;
+      th {
+        font-size: 1rem;
+      }
+    }
+  `,
+  day: css`
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 0;
+    &:hover {
+      cursor: pointer;
+      background: gainsboro;
+    }
+    color: black;
+  `,
+  today: css`
+    border-color: black;
+    border-style: dashed;
+  `,
+  selected: css`
+    border-color: black;
+    color: white;
+    background: black;
+    &:hover {
+      background: black;
+    }
+  `,
+  header: css`
+    text-align: center;
+  `,
+  hovered: css`
+    background: pink;
+    border-radius: 0;
+  `,
+  isFirstSelected: css`
+    border-top-left-radius: 0.5rem;
+    border-bottom-left-radius: 0.5rem;
+  `,
+  isLastSelected: css`
+    border-top-right-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+  `,
 };

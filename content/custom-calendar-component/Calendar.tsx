@@ -1,7 +1,7 @@
-import CalendarView from "./CalendarView.tsx";
-import createCalendar from "./createCalendar.ts";
+import CalendarView from "./CalendarView";
+import createCalendar from "./createCalendar";
 import { useReducer, useEffect } from "hono/jsx";
-import { Day } from "./types.ts";
+import { Day } from "./types";
 
 const createDefaultState = (
   selectedDates?: [string] | [string, string]
@@ -36,13 +36,13 @@ type CalendarState = {
 
 type CalendarAction =
   | {
-      type: "select_day";
-      day: Day;
-    }
+    type: "select_day";
+    day: Day;
+  }
   | {
-      type: "hover_day";
-      day: Day;
-    };
+    type: "hover_day";
+    day: Day;
+  };
 
 const calendarReducer = (
   prevState: CalendarState,
