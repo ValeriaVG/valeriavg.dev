@@ -24,7 +24,7 @@ export default function HomePage({
       />
 
       <link
-        href="/feed"
+        href="/feed.xml"
         type="application/atom+xml"
         rel="alternate"
         title="ValeriaVG Blog feed"
