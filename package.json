@@ -5,9 +5,9 @@
     "test":"vitest",
     "dev": "vite",
     "build": "tsx scripts/ssg.ts",
-    "preview": "wrangler pages dev",
-    "deploy": "npm run build && wrangler pages deploy",
-    "cf-typegen": "wrangler types --env-interface CloudflareBindings"
+    "preview": "wrangler dev",
+		"deploy": "wrangler deploy --minify",
+		"cf-typegen": "wrangler types --env-interface CloudflareBindings"
   },
   "dependencies": {
     "@speed-highlight/core": "^1.2.8",

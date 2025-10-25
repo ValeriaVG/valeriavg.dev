@@ -14,7 +14,7 @@ export const getArticlesByPubDate = async () => {
             const { attributes } = fm<Omit<Article, "url" | "content"> & { draft: boolean }>(content.toString())
             return {
                 ...attributes,
-                url: `${pathName.replace(/\.md$/, '')}`,
+                url: `/${pathName.replace(/\.md$/, '')}`,
             }
         })
     )
