@@ -62,8 +62,7 @@ export default function LandingPage({
           <p>
             I am convinced that the future isn't about company size. It's about teams that know their value. Builders who
             solve real world problems. Systems—technical and organizational—that connect meaningfully with others.
-          </p>
-          <p>
+
             With or without AI.
           </p>
         </div>
@@ -190,7 +189,7 @@ const styles = {
     @media (max-width: 768px) {
       flex-direction: column;
       gap: 2rem;
-      text-align: center;
+      text-align: left;
     }
   `,
   heroImageWrapper: css`
@@ -297,9 +296,6 @@ const styles = {
       margin: 1.25rem 0 0;
     }
 
-    @media (max-width: 640px) {
-      padding: 1.25rem 0 1rem 1.5rem;
-    }
 
     &::before {
       content: '"';
@@ -343,14 +339,14 @@ const styles = {
 
     cite {
       display: block;
-      font-size: 1rem;
+      font-size: 1.2rem;
       font-style: normal;
-      opacity: 0.6;
+      opacity: 0.9;
       font-weight: 500;
       margin-top: 0.5rem;
 
       @media (max-width: 640px) {
-        font-size: 0.9375rem;
+        font-size: 1rem;
       }
     }
   `,
@@ -409,12 +405,10 @@ const styles = {
 
       @media (max-width: 768px) {
         font-size: 1.0625rem;
-        padding: 1.25rem 0;
       }
 
       @media (max-width: 640px) {
         font-size: 1rem;
-        padding: 1rem 0;
       }
     }
   `,
@@ -444,7 +438,7 @@ const styles = {
     margin: 0;
     text-align: left;
     letter-spacing: 0.1em;
-    opacity: 0.5;
+    opacity: 0.75;
     text-transform: uppercase;
     @media (max-width: 640px) {
       font-size: 0.8125rem;
@@ -454,7 +448,7 @@ const styles = {
     max-width: 42rem;
     margin: 0 auto 3rem;
     padding: 0 1.5rem;
-    text-align: center;
+    text-align: left;
 
     p {
       font-size: 1.125rem;
@@ -467,7 +461,7 @@ const styles = {
     cite {
       font-size: 1rem;
       font-style: normal;
-      opacity: 0.6;
+      opacity: 0.75;
       font-weight: 500;
     }
 
@@ -635,13 +629,13 @@ const styles = {
   `,
   articleDate: css`
     font-size: 0.9375rem;
-    opacity: 0.5;
+    opacity: 0.75;
   `,
   readMoreLink: css`
     font-size: 0.9375rem;
     font-weight: 500;
     text-decoration: none;
-    opacity: 0.7;
+    opacity: 0.75;
     transition: opacity 0.2s ease;
 
     &:hover {
@@ -695,6 +689,10 @@ const styles = {
     gap: 1rem;
     justify-content: center;
     flex-wrap: wrap;
+
+    @media (max-width: 640px) {
+      flex-direction: column;
+    }
   `,
   contactButton: css`
     display: inline-block;
