@@ -12,7 +12,7 @@ app.use('/:filename{.+\\.(png|svg|jpeg|jpg|txt|css|js)$}', serveStatic({
 }))
 // Technical
 app.route("/", sitemap);
-app.route("/feed", feed);
+app.route("/feed.xml", feed);
 // Pages
 app.use(jsxRendererMiddleware);
 app.route("/", home);

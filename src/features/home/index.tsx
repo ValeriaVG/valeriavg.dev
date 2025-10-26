@@ -9,7 +9,7 @@ app.get("/", async (c) => {
   // Get the 3 most recent articles
   const recentArticles = articlesByPubDate.slice(0, 3);
 
-  return c.render(<LandingPage recentArticles={recentArticles} />);
+  return c.render(<LandingPage recentArticles={recentArticles} />, { hideHeader: true });
 });
 
 export default app;

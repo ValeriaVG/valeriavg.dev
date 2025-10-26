@@ -2,7 +2,7 @@ import type { PropsWithChildren } from "hono/jsx";
 import { css, Style } from "hono/css";
 import { html } from "hono/html";
 
-export function Layout({ children }: PropsWithChildren) {
+export function Layout({ children, hideHeader }: PropsWithChildren<{ hideHeader?: boolean }>) {
   return (
     <html lang="en">
       <head>
@@ -25,45 +25,50 @@ export function Layout({ children }: PropsWithChildren) {
         <Style />
       </head>
       <body class={styles.global}>
-        <header class={styles.header}>
-          <a href="/" class={styles.logo}>
-            <img src="/logo.svg" alt="Female behind a laptop with a heart" />
-            <span>ValeriaVG</span>
-          </a>
-          <navbar class={styles.navbar}>
-            <ul>
-              <li>
-                <a href="/blog">Blog</a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/ValeriaVG"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/valeria-viana-gusmao-80b210b6/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  LinkedIn
-                </a>
-              </li>
-            </ul>
-          </navbar>
-        </header>
+        {!hideHeader && (
+          <header class={styles.header}>
+            <a href="/" class={styles.logo}>
+              <img src="/logo.svg" alt="Female behind a laptop with a heart" />
+              <span>ValeriaVG</span>
+            </a>
+            <navbar class={styles.navbar}>
+              <ul>
+                <li>
+                  <a href="/blog">Blog</a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/ValeriaVG"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/valeria-viana-gusmao-80b210b6/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LinkedIn
+                  </a>
+                </li>
+              </ul>
+            </navbar>
+          </header>
+        )}
         {children}
         <footer class={styles.footer}>
           <div class={styles.footerContent}>
-            <div class={styles.footerCopyright}>
-              © {new Date().getFullYear()} Valeria Viana Gusmao
+            <div class={styles.footerLeft}>
+              <img src="/logo.svg" alt="Logo" class={styles.footerLogo} />
+              <div class={styles.footerCopyright}>
+                © {new Date().getFullYear()} Valeria Viana Gusmao
+              </div>
             </div>
             <div class={styles.footerLinks}>
-              <a href="/feed" title="RSS Feed">
+              <a href="/feed.xml" title="RSS Feed">
                 RSS
               </a>
               <a
@@ -194,6 +199,18 @@ blockquote {
       flex-direction: column;
       text-align: center;
     }
+  `,
+  footerLeft: css`
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  `,
+  footerLogo: css`
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    padding: 0.25rem;
+    background: #f5f5f5;
   `,
   footerCopyright: css`
     font-size: 0.875rem;

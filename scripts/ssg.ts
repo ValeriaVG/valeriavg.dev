@@ -85,7 +85,7 @@ async function copyImages(sourceDir: string, destDir: string) {
         }
     }
     // Feed
-    const feed = await app.request('/feed')
+    const feed = await app.request('/feed.xml')
     await writeFile(`./build/feed.xml`, await feed.text())
 
     const sitemap = await app.request('/sitemap.xml')
