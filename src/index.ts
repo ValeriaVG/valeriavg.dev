@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import jsxRendererMiddleware from "core/renderer";
 import { serveStatic } from '@hono/node-server/serve-static'
+import home from "./features/home";
 import blog from "./features/blog";
 import sitemap from "./features/sitemap";
 import feed from "./features/feed";
@@ -11,9 +12,10 @@ app.use('/:filename{.+\\.(png|svg|jpeg|jpg|txt|css|js)$}', serveStatic({
 }))
 // Technical
 app.route("/", sitemap);
-app.route("/feed", feed);
+app.route("/feed.xml", feed);
 // Pages
 app.use(jsxRendererMiddleware);
+app.route("/", home);
 app.route("/", blog);
 
 

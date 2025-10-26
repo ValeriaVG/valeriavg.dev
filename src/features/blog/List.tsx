@@ -28,16 +28,44 @@ export function List({
 
 const styles = {
   article: css`
-    padding: 1rem 0;
+    padding: 2rem 0;
+
     & + article {
-      border-top: 1px solid gainsboro;
+      border-top: 1px solid #e5e5e5;
     }
-    > a {
-      font-size: 1rem;
-      font-weight: bold;
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    p {
+      line-height: 1.7;
+      margin: 0.75rem 0;
+      opacity: 0.75;
+    }
+
+    > a:last-child {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      opacity: 0.7;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 1;
+      }
     }
   `,
   title: css`
     text-decoration: none;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.75;
+    }
   `,
 };

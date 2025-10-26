@@ -1,0 +1,733 @@
+import { Meta } from "core/meta";
+import { css } from "hono/css";
+import type { Article } from "types";
+
+export default function LandingPage({
+  recentArticles,
+}: {
+  recentArticles: Omit<Article, "content">[];
+}) {
+  return (
+    <main class={styles.main}>
+      <Meta
+        title="Valeria Viana Gusmao - Engineering Leadership & Software Architecture"
+        description="Smaller teams. Focused missions. Bigger impact. Engineering leadership and architecture expertise for teams that know their mission."
+      />
+
+      {/* Hero Section */}
+      <section class={styles.hero}>
+        <div class={styles.heroContent}>
+          <div class={styles.heroImageWrapper}>
+            <img
+              src="/valeria.png"
+              alt="Valeria Viana Gusmao"
+              class={styles.heroImage}
+            />
+            <img
+              src="/logo.svg"
+              alt="Logo"
+              class={styles.heroLogo}
+            />
+          </div>
+
+          <blockquote class={styles.heroQuote}>
+            <p>
+              The transition from monolithic architecture to microservices taught us that focused systems
+              outperform bloated ones. Each service does one thing well. They communicate clearly.
+              They scale independently. This applies to more than code.
+            </p>
+            <cite>— Valeria Viana Gusmao</cite>
+          </blockquote>
+
+        </div>
+      </section>
+
+      {/* Philosophy Section */}
+      <section class={styles.philosophy}>
+        <h1 class={styles.philosophyTitle}>
+          Smaller teams.
+          <br />
+          Focused missions. Bigger impact.
+        </h1>
+        <div class={styles.philosophyContent}>
+          <p>
+            I've been coding since 2008 and for the past 3 years I've been leading a team of 14+ engineers. We operate like a startup within the company—clear
+            vision, defined success metrics, autonomy to execute. That same principle works at any scale.
+          </p>
+          <p>
+            A focused team inside a larger organization or a solo founder building from
+            scratch, the principles remain the same: know your mission, understand your users|stakeholders, do your thing
+            exceptionally well.
+          </p>
+          <p>
+            I am convinced that the future isn't about company size. It's about teams that know their value. Builders who
+            solve real world problems. Systems—technical and organizational—that connect meaningfully with others.
+
+            With or without AI.
+          </p>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section class={styles.cta}>
+        <h2 class={styles.ctaTitle}>Let's connect</h2>
+        <p class={styles.ctaText}>
+          Whether you're leading a team, building solo, thinking about it or somewhere in between - if this resonates,
+          I'd love to hear what you're working on.
+        </p>
+        <div class={styles.contactLinks}>
+          <a
+            href="mailto:mail@valeriavg.dev"
+            class={styles.contactButton}
+          >
+            Send an email
+          </a>
+          <a
+            href="https://www.linkedin.com/in/valeria-viana-gusmao-80b210b6/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class={styles.contactButtonSecondary}
+          >
+            Connect on LinkedIn
+          </a>
+
+        </div>
+      </section>
+
+      {/* Recent Writing */}
+      <section class={styles.recentWriting}>
+        <div class={styles.sectionHeader}>
+          <h2 class={styles.sectionTitle}>Recent Thoughts</h2>
+
+        </div>
+
+        {/* Featured Article */}
+        {recentArticles[0] && (
+          <article class={styles.featuredArticle}>
+            <a href={recentArticles[0].url} class={styles.articleTitleLink}>
+              <h3 class={styles.featuredArticleTitle}>{recentArticles[0].title}</h3>
+            </a>
+            {recentArticles[0].tags && recentArticles[0].tags.length > 0 && (
+              <div class={styles.articleTags}>
+                {recentArticles[0].tags.map((tag) => (
+                  <a href={`/tags/${encodeURIComponent(tag)}`} class={styles.tag}>#{tag}</a>
+                ))}
+              </div>
+            )}
+            <p class={styles.featuredArticleSummary}>{recentArticles[0].summary}</p>
+            <div class={styles.articleMeta}>
+              <time class={styles.articleDate}>
+                {new Date(recentArticles[0].date).toLocaleDateString("en-US", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </time>
+            </div>
+          </article>
+        )}
+
+        {/* Recent Articles Grid */}
+        {recentArticles.length > 1 && (
+          <div class={styles.articlesGrid}>
+            {recentArticles.slice(1, 3).map((article) => (
+              <article class={styles.articlePreview}>
+                <a href={article.url} class={styles.articleTitleLink}>
+                  <h3 class={styles.articleTitle}>{article.title}</h3>
+                </a>
+                {article.tags && article.tags.length > 0 && (
+                  <div class={styles.articleTags}>
+                    {article.tags.map((tag) => (
+                      <a href={`/tags/${encodeURIComponent(tag)}`} class={styles.tag}>#{tag}</a>
+                    ))}
+                  </div>
+                )}
+                <p class={styles.articleSummary}>{article.summary}</p>
+                <div class={styles.articleMeta}>
+                  <time class={styles.articleDate}>
+                    {new Date(article.date).toLocaleDateString("en-US", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })}
+                  </time>
+
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+        <a href="/blog" class={styles.viewAllLink}>
+          Read all articles →
+        </a>
+      </section>
+    </main>
+  );
+}
+
+const styles = {
+  main: css`
+    padding: 2rem 1.5rem 3rem;
+
+    @media (max-width: 640px) {
+      padding: 1.5rem 1rem 2rem;
+    }
+  `,
+  hero: css`
+    margin: 1rem auto 4rem;
+    max-width: 48rem;
+
+    @media (max-width: 640px) {
+      margin: 0.5rem auto 3rem;
+    }
+  `,
+  heroContent: css`
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      gap: 2rem;
+      text-align: left;
+    }
+  `,
+  heroImageWrapper: css`
+    flex-shrink: 0;
+    position: relative;
+
+    @media (max-width: 768px) {
+      order: -1;
+    }
+  `,
+  heroImage: css`
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #f5f5f5;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+
+    @media (max-width: 768px) {
+      width: 180px;
+      height: 180px;
+    }
+
+    @media (max-width: 480px) {
+      width: 160px;
+      height: 160px;
+    }
+  `,
+  heroLogo: css`
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: 3px solid #fff;
+
+    @media (max-width: 768px) {
+      width: 50px;
+      height: 50px;
+      padding: 6px;
+      bottom: 8px;
+      right: 8px;
+    }
+
+    @media (max-width: 480px) {
+      width: 45px;
+      height: 45px;
+      padding: 5px;
+      bottom: 5px;
+      right: 5px;
+    }
+  `,
+  heroGreeting: css`
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0 0 0.75rem;
+    opacity: 0.6;
+    letter-spacing: 0.02em;
+
+    @media (max-width: 768px) {
+      font-size: 0.9375rem;
+    }
+  `,
+  heroTitle: css`
+    font-size: 2.25rem;
+    font-weight: 600;
+    margin: 0 0 1.25rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+
+    @media (max-width: 768px) {
+      font-size: 2rem;
+    }
+
+    @media (max-width: 640px) {
+      font-size: 1.75rem;
+    }
+  `,
+  heroSubtitle: css`
+    font-size: 1.125rem;
+    line-height: 1.7;
+    margin: 0;
+    opacity: 0.7;
+
+    @media (max-width: 768px) {
+      font-size: 1.0625rem;
+    }
+
+    @media (max-width: 640px) {
+      font-size: 1rem;
+    }
+  `,
+  heroQuote: css`
+    position: relative;
+    margin: 1.5rem 0 0;
+    padding: 2rem 0 1rem 2.5rem;
+
+    @media (max-width: 768px) {
+      padding: 1.5rem 0 1rem 2rem;
+      margin: 1.25rem 0 0;
+    }
+
+
+    &::before {
+      content: '"';
+      position: absolute;
+      left: 0.15em;
+      top: 0.5rem;
+      font-size: 4em;
+      line-height: 1;
+      color: #000;
+      opacity: 0.08;
+      font-family: Georgia, serif;
+      font-weight: 700;
+
+      @media (max-width: 768px) {
+        font-size: 3.5em;
+        top: 0.3rem;
+      }
+
+      @media (max-width: 640px) {
+        font-size: 3em;
+      }
+    }
+
+    p {
+      font-size: 1.25rem;
+      line-height: 1.8;
+      margin: 0 0 1rem;
+      color: #1a1a1a;
+      font-weight: 400;
+      position: relative;
+      z-index: 1;
+
+      @media (max-width: 768px) {
+        font-size: 1.125rem;
+      }
+
+      @media (max-width: 640px) {
+        font-size: 1.0625rem;
+      }
+    }
+
+    cite {
+      display: block;
+      font-size: 1.2rem;
+      font-style: normal;
+      opacity: 0.9;
+      font-weight: 500;
+      margin-top: 0.5rem;
+
+      @media (max-width: 640px) {
+        font-size: 1rem;
+      }
+    }
+  `,
+  philosophy: css`
+    margin: 4rem auto;
+    max-width: 42rem;
+
+    @media (max-width: 640px) {
+      margin: 3rem auto;
+    }
+  `,
+  philosophyTitle: css`
+    font-size: 2.25rem;
+    font-weight: 600;
+    margin: 0 0 2rem;
+    text-align: left;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+
+    @media (max-width: 768px) {
+      font-size: 2rem;
+      margin: 0 0 1.75rem;
+    }
+
+    @media (max-width: 640px) {
+      font-size: 1.75rem;
+      margin: 0 0 1.5rem;
+    }
+  `,
+  philosophyContent: css`
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    p {
+      font-size: 1.125rem;
+      line-height: 1.8;
+      margin: 0;
+      padding: 0 0 2.5rem;
+      position: relative;
+
+      &:not(:last-child)::after {
+        content: '◆';
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%) translateY(-50%);
+        font-size: 0.75rem;
+        opacity: 0.3;
+        color: #1a1a1a;
+      }
+
+      &:first-child {
+        padding-top: 0;
+      }
+
+      @media (max-width: 768px) {
+        font-size: 1.0625rem;
+      }
+
+      @media (max-width: 640px) {
+        font-size: 1rem;
+      }
+    }
+  `,
+  expertise: css`
+    margin: 6rem auto;
+    max-width: 52rem;
+
+    @media (max-width: 640px) {
+      margin: 4rem auto;
+    }
+  `,
+  sectionHeader: css`
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1rem;
+
+    @media (max-width: 640px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+  `,
+  sectionTitle: css`
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin: 0;
+    text-align: left;
+    letter-spacing: 0.1em;
+    opacity: 0.75;
+    text-transform: uppercase;
+    @media (max-width: 640px) {
+      font-size: 0.8125rem;
+    }
+  `,
+  quote: css`
+    max-width: 42rem;
+    margin: 0 auto 3rem;
+    padding: 0 1.5rem;
+    text-align: left;
+
+    p {
+      font-size: 1.125rem;
+      line-height: 1.8;
+      margin: 0 0 1rem;
+      opacity: 0.8;
+      font-style: italic;
+    }
+
+    cite {
+      font-size: 1rem;
+      font-style: normal;
+      opacity: 0.75;
+      font-weight: 500;
+    }
+
+    @media (max-width: 640px) {
+      padding: 0;
+      margin: 0 auto 2.5rem;
+
+      p {
+        font-size: 1.0625rem;
+      }
+    }
+  `,
+  expertiseGrid: css`
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 3rem 2.5rem;
+
+    @media (max-width: 640px) {
+      gap: 2.5rem;
+    }
+  `,
+  expertiseCard: css`
+    padding: 0;
+
+    h3 {
+      font-size: 1.375rem;
+      font-weight: 600;
+      margin: 0 0 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      line-height: 1.7;
+      margin: 0;
+      opacity: 0.75;
+      font-size: 1rem;
+    }
+  `,
+  recentWriting: css`
+    margin: 4rem auto;
+    max-width: 52rem;
+
+    @media (max-width: 640px) {
+      margin: 3rem auto;
+    }
+  `,
+  writingIntro: css`
+    text-align: left;
+    line-height: 1.7;
+    opacity: 0.75;
+    margin: 0 0 2.5rem;
+    font-size: 1.0625rem;
+
+    @media (max-width: 640px) {
+      margin: 0 0 2rem;
+    }
+  `,
+  featuredArticle: css`
+    padding: 0 0 2.5rem 0;
+    margin-bottom: 2rem;
+
+    @media (max-width: 640px) {
+      padding: 1.75rem 0;
+      margin-bottom: 1.5rem;
+    }
+  `,
+  featuredArticleTitle: css`
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin: 0 0 1rem;
+    color: #000;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+
+    @media (max-width: 640px) {
+      font-size: 1.5rem;
+    }
+  `,
+  featuredArticleSummary: css`
+    line-height: 1.7;
+    margin: 0 0 1rem;
+    opacity: 0.75;
+    font-size: 1.125rem;
+
+    @media (max-width: 640px) {
+      font-size: 1rem;
+    }
+  `,
+  articlesGrid: css`
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  `,
+  articlePreview: css`
+    padding: 1.5rem 0;
+
+    @media (max-width: 640px) {
+      padding: 1.25rem 0;
+    }
+  `,
+  articleTitleLink: css`
+    text-decoration: none;
+    display: inline-block;
+
+    &:hover h3 {
+      text-decoration: underline;
+    }
+  `,
+  articleTitle: css`
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 0.75rem;
+    color: #000;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+
+    @media (max-width: 640px) {
+      font-size: 1.125rem;
+    }
+  `,
+  articleSummary: css`
+    line-height: 1.7;
+    margin: 0 0 0.75rem;
+    opacity: 0.75;
+    font-size: 1rem;
+  `,
+  articleTags: css`
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.75rem 0;
+  `,
+  tag: css`
+    display: inline-block;
+    color: #1a1a1a;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    border-radius: 0.25rem;
+    opacity: 0.75;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      opacity: 1;
+    }
+    letter-spacing: 0.01em;
+  `,
+  articleMeta: css`
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.75rem;
+
+    @media (max-width: 640px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+  `,
+  articleDate: css`
+    font-size: 0.9375rem;
+    opacity: 0.75;
+  `,
+  readMoreLink: css`
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    opacity: 0.75;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 1;
+    }
+  `,
+  viewAllLink: css`
+    display: inline-block;
+    margin-top: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+    font-size: 1rem;
+
+    &:hover {
+      opacity: 1;
+    }
+  `,
+  cta: css`
+    margin: 2.5rem auto 0;
+    max-width: 56rem;
+    text-align: center;
+    padding: 2rem 2rem;
+    border-top: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e5e5e5;
+
+    @media (max-width: 640px) {
+      margin: 3rem auto 0;
+      padding: 1.5rem 0;
+    }
+  `,
+  ctaTitle: css`
+    font-size: 2rem;
+    font-weight: 600;
+    margin: 0 0 1.25rem;
+    letter-spacing: -0.01em;
+
+    @media (max-width: 640px) {
+      font-size: 1.625rem;
+    }
+  `,
+  ctaText: css`
+    line-height: 1.7;
+    margin: 0 0 2.5rem;
+    opacity: 0.75;
+    font-size: 1.0625rem;
+  `,
+  contactLinks: css`
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    @media (max-width: 640px) {
+      flex-direction: column;
+    }
+  `,
+  contactButton: css`
+    display: inline-block;
+    padding: 0.875rem 1.75rem;
+    background: #1a1a1a;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 0.375rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    opacity: 1;
+    font-size: 1rem;
+
+    &:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+  `,
+  contactButtonSecondary: css`
+    display: inline-block;
+    padding: 0.875rem 1.75rem;
+    background: transparent;
+    color: inherit;
+    text-decoration: none;
+    border: 1.5px solid #e5e5e5;
+    border-radius: 0.375rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    opacity: 0.75;
+    font-size: 1rem;
+
+    &:hover {
+      opacity: 1;
+      border-color: #1a1a1a;
+      transform: translateY(-1px);
+    }
+  `,
+};

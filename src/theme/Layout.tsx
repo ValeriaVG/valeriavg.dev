@@ -2,7 +2,7 @@ import type { PropsWithChildren } from "hono/jsx";
 import { css, Style } from "hono/css";
 import { html } from "hono/html";
 
-export function Layout({ children }: PropsWithChildren) {
+export function Layout({ children, hideHeader }: PropsWithChildren<{ hideHeader?: boolean }>) {
   return (
     <html lang="en">
       <head>
@@ -25,37 +25,68 @@ export function Layout({ children }: PropsWithChildren) {
         <Style />
       </head>
       <body class={styles.global}>
-        <header class={styles.header}>
-          <a href="/" class={styles.logo}>
-            <img src="/logo.svg" alt="Female behind a laptop with a heart" />
-            <span>ValeriaVG</span>
-          </a>
-          <navbar class={styles.navbar}>
-            <ul>
-              <li>
-                <a
-                  href="https://github.com/ValeriaVG"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/valeria-viana-gusmao-80b210b6/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  LinkedIn
-                </a>
-              </li>
-            </ul>
-          </navbar>
-        </header>
+        {!hideHeader && (
+          <header class={styles.header}>
+            <a href="/" class={styles.logo}>
+              <img src="/logo.svg" alt="Female behind a laptop with a heart" />
+              <span>ValeriaVG</span>
+            </a>
+            <navbar class={styles.navbar}>
+              <ul>
+                <li>
+                  <a href="/blog">Blog</a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/ValeriaVG"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/valeria-viana-gusmao-80b210b6/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LinkedIn
+                  </a>
+                </li>
+              </ul>
+            </navbar>
+          </header>
+        )}
         {children}
         <footer class={styles.footer}>
-          ©Valeria Viana Gusmao {new Date().getFullYear()}
+          <div class={styles.footerContent}>
+            <div class={styles.footerLeft}>
+              <img src="/logo.svg" alt="Logo" class={styles.footerLogo} />
+              <div class={styles.footerCopyright}>
+                © {new Date().getFullYear()} Valeria Viana Gusmao
+              </div>
+            </div>
+            <div class={styles.footerLinks}>
+              <a href="/feed.xml" title="RSS Feed">
+                RSS
+              </a>
+              <a
+                href="https://github.com/ValeriaVG"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/valeria-viana-gusmao-80b210b6/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+            </div>
+          </div>
         </footer>
       </body>
     </html>
@@ -71,13 +102,15 @@ body {
   padding: 0;
   width: 100vw;
   min-height: 100vh;
-  font-family: sans-serif;
-  line-height: 1.2;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  line-height: 1.6;
+  color: #1a1a1a;
 }
 body {
   display: flex;
   flex-direction: column;
   flex-wrap: wrap;
+  background: #ffffff;
 }
 img {
   max-width: 100%;
@@ -85,11 +118,16 @@ img {
 
 main {
   margin: 0 auto;
-  padding: 0.5rem 1rem;
-  max-width: 40rem;
+  padding: 2rem 1.5rem;
+  max-width: 48rem;
   width: 100%;
   box-sizing: border-box;
-  min-height: 80vh;
+  min-height: calc(100vh - 200px);
+  flex: 1;
+
+  @media (max-width: 640px) {
+    padding: 1.5rem 1rem;
+  }
 }
 
 main > p > img {
@@ -100,58 +138,130 @@ main > p > img {
 a {
   color: inherit;
   opacity: 0.75;
+  transition: opacity 0.2s ease;
 }
 a:hover {
   opacity: 1;
 }
 blockquote {
-  border-left: 0.25rem solid gainsboro;
-  padding-left: 1rem;
+  border-left: 0.25rem solid #e5e5e5;
+  padding-left: 1.5rem;
   margin-left: 0;
+  color: #666;
 }
 .highlight pre {
-  padding: 1rem;
-  border-radius: 0.25rem;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
   overflow-x: auto;
   background: #2d2d2d;
   color: white;
+  line-height: 1.6;
 }
 }
 `,
   header: css`
     display: flex;
     margin: 0 auto;
-    padding: 0.5rem 1rem;
-    max-width: 40rem;
+    padding: 1.5rem 1.5rem 1rem;
+    max-width: 48rem;
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    box-sizing: "border-box",
+    box-sizing: border-box;
+    border-bottom: 1px solid #f0f0f0;
+
+    @media (max-width: 640px) {
+      padding: 1.25rem 1rem 0.75rem;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+    }
   `,
   footer: css`
-    display: flex;
-    margin: 1rem auto 0;
-    padding: 0.5rem 1rem;
-    max-width: 40rem;
-    align-items: center;
-    justify-content: center;
+    margin: 4rem auto 0;
+    padding: 2rem 1.5rem;
+    max-width: 48rem;
     width: 100%;
-    font-size: 0.8rem;
-    opacity: 0.75;
     box-sizing: border-box;
+    border-top: 1px solid #f0f0f0;
+
+    @media (max-width: 640px) {
+      padding: 1.5rem 1rem;
+    }
+  `,
+  footerContent: css`
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+
+    @media (max-width: 640px) {
+      flex-direction: column;
+      text-align: center;
+    }
+  `,
+  footerLeft: css`
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  `,
+  footerLogo: css`
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    padding: 0.25rem;
+    background: #f5f5f5;
+  `,
+  footerCopyright: css`
+    font-size: 0.875rem;
+    opacity: 0.6;
+  `,
+  footerLinks: css`
+    display: flex;
+    gap: 1.5rem;
+
+    a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      opacity: 0.6;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      gap: 1rem;
+    }
   `,
   logo: css`
-  img {
-      height: 2rem;
-      margin-right: 0.5rem;
+    img {
+      height: 2.5rem;
+      margin-right: 0.75rem;
     }
     display: flex;
     align-items: center;
-    font-weight: bolder;
-    line-height: 2rem;
+    font-weight: 600;
+    font-size: 1.125rem;
+    line-height: 2.5rem;
     text-decoration: none;
     opacity: 1;
-    
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.75;
+    }
+
+    @media (max-width: 640px) {
+      img {
+        height: 2rem;
+        margin-right: 0.5rem;
+      }
+      font-size: 1rem;
+      line-height: 2rem;
+    }
   `,
   navbar: css`
     ul {
@@ -159,9 +269,21 @@ blockquote {
       padding: 0;
       margin: 0;
       display: flex;
+      gap: 1.5rem;
 
-      li + li {
-        margin-left: 0.5rem;
+      @media (max-width: 640px) {
+        gap: 1rem;
+      }
+    }
+
+    a {
+      font-weight: 500;
+      font-size: 0.9375rem;
+      opacity: 0.7;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 1;
       }
     }
   `,

@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 
-import HomePage from "./HomePage";
+import BlogListPage from "./HomePage";
 import TagPage from "./TagPage";
 import { paginate } from "./utils";
 import { getArticleBySlug, getArticlesByPubDate, getArticlesByTag, getRelatedArticles } from "lib/content";
@@ -10,14 +10,14 @@ const app = new Hono();
 
 
 
-app.get("/:page{[0-9]+}?", async (c) => {
-  if (c.req.param().page === "1") return c.redirect("/");
+app.get("/blog/:page{[0-9]+}?", async (c) => {
+  if (c.req.param().page === "1") return c.redirect("/blog");
   const page = parseInt(c.req.param().page ?? "1");
   const articlesByPubDate = await getArticlesByPubDate();
   const paginated = paginate(articlesByPubDate, { page, pageSize: 3 });
   if (!paginated) return c.notFound();
   return c.render(
-    <HomePage
+    <BlogListPage
       articles={paginated?.items}
       totalPages={paginated?.totalPages}
       page={page}

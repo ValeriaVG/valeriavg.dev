@@ -49,11 +49,17 @@ async function copyImages(sourceDir: string, destDir: string) {
 
     await writeFile(`./build/404-page.html`, await PageNotFound().toString())
 
+    // Build blog list page
+    const blogPage = await app.request('/blog')
+    await mkdir('./build/blog', { recursive: true })
+    await writeFile(`./build/blog/index.html`, await blogPage.text())
+
+    // Build blog pagination pages
     let n = 2;
     while (true) {
-        const paginated = await app.request(`/${n}`)
+        const paginated = await app.request(`/blog/${n}`)
         if (!paginated.ok) break;
-        await writeFile(`./build/${n}.html`, await paginated.text())
+        await writeFile(`./build/blog/${n}.html`, await paginated.text())
         n++;
     }
     // Build all published articles
@@ -79,7 +85,7 @@ async function copyImages(sourceDir: string, destDir: string) {
         }
     }
     // Feed
-    const feed = await app.request('/feed')
+    const feed = await app.request('/feed.xml')
     await writeFile(`./build/feed.xml`, await feed.text())
 
     const sitemap = await app.request('/sitemap.xml')
