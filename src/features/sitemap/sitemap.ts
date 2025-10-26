@@ -31,13 +31,17 @@ ${Object.keys(articlesByTag)
 ${articles
       .map(
         (article) => `<url>
-    <loc>${BASE_URL}/${article.url}</loc>
+    <loc>${BASE_URL}${article.url}</loc>
     <lastmod>${new Date(article.date).toISOString()}</lastmod>
   </url>`
       )
       .join("\n")}
   <url>
     <loc>${BASE_URL}/</loc>
+    <lastmod>${new Date(articles[0].date).toISOString()}</lastmod>
+  </url>
+  <url>
+    <loc>${BASE_URL}/blog</loc>
     <lastmod>${new Date(articles[0].date).toISOString()}</lastmod>
   </url>
 </urlset>`;
