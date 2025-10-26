@@ -36,7 +36,7 @@ export default function LandingPage({
               outperform bloated ones. Each service does one thing well. They communicate clearly.
               They scale independently. This applies to more than code.
             </p>
-            <cite>— Valeria Viana Gusmao</cite>
+            <cite> -  Valeria Viana Gusmao</cite>
           </blockquote>
 
         </div>
@@ -51,7 +51,7 @@ export default function LandingPage({
         </h1>
         <div class={styles.philosophyContent}>
           <p>
-            I've been coding since 2008 and for the past 3 years I've been leading a team of 14+ engineers. We operate like a startup within the company—clear
+            I've been coding since 2008 and for the past 3 years I've been leading a team of 14+ engineers. We operate like a startup within the company - clear
             vision, defined success metrics, autonomy to execute. That same principle works at any scale.
           </p>
           <p>
@@ -61,7 +61,7 @@ export default function LandingPage({
           </p>
           <p>
             I am convinced that the future isn't about company size. It's about teams that know their value. Builders who
-            solve real world problems. Systems—technical and organizational—that connect meaningfully with others.
+            solve real world problems. Systems - technical and organizational - that connect meaningfully with others.
 
             With or without AI.
           </p>
