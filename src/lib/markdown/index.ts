@@ -27,6 +27,11 @@ export default class Renderer extends Marked.Renderer {
 
 }
 
+const encounteredSSIFiles = new Set<string>();
+export const getSSIFiles = () => {
+  return Array.from(encounteredSSIFiles);
+};
+
 export const walkTokens = (options: { path: string, url: string }) => async (token: Marked.Token) => {
 
   if (token.type === 'html') {
@@ -37,8 +42,10 @@ export const walkTokens = (options: { path: string, url: string }) => async (tok
     const filename = renderMatch[1].trim();
 
     const component = await import(/* @vite-ignore */`${path.join(options.path, filename)}.tsx`)
-
-    token.raw = `<script type="module" src="${path.join('/content', options.url, filename) + '.tsx'}"></script>${await resolveCallback(component.ssr(), HtmlEscapedCallbackPhase.Stringify, false, {})}`
+    const fileName = path.join(options.url, filename) + '.tsx'
+    encounteredSSIFiles.add(fileName);
+    const scriptSrc = import.meta.env?.DEV ? fileName : path.join('/js', options.url, filename) + '.js'
+    token.raw = `<script type="module" src="${scriptSrc}"></script>${await resolveCallback(component.ssr(), HtmlEscapedCallbackPhase.Stringify, false, {})}`
     token.text = token.raw
   }
 

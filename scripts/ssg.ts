@@ -3,6 +3,7 @@ import { mkdir, writeFile, cp, readdir, stat, copyFile } from 'fs/promises'
 import { getArticlesByPubDate } from 'lib/content'
 import PageNotFound from 'theme/PageNotFound'
 import { join, relative, dirname } from 'path'
+import { build } from 'vite'
 
 /**
  * Recursively finds and copies all image files from source to destination
@@ -90,4 +91,33 @@ async function copyImages(sourceDir: string, destDir: string) {
 
     const sitemap = await app.request('/sitemap.xml')
     await writeFile(`./build/sitemap.xml`, await sitemap.text())
+
+    // Build & write SSI files
+    const { getSSIFiles } = await import('lib/markdown')
+    const ssiFiles = getSSIFiles();
+    if (ssiFiles.length > 0) {
+        const result = await build({
+            configFile: 'ssi.vite.config.ts',
+            build: {
+                outDir: './build/js/',
+                rollupOptions: {
+                    input: ssiFiles.reduce((acc, curr) => {
+                        // Generate key that preserves directory structure
+                        const key = curr.replace(/^\//, '').replace(/\.tsx$/, '')
+                        const destPath = join(process.cwd(), 'content', curr.replace(/^\//, ''));
+                        acc[key] = destPath
+                        return acc
+                    }, {} as Record<string, string>),
+                    output: {
+                        // Disable hashing for filenames
+                        entryFileNames: '[name].js',
+                        chunkFileNames: '[name].js',
+                        assetFileNames: '[name].[ext]',
+                        // Preserve directory structure
+                        dir: './build/js/'
+                    }
+                }
+            }
+        })
+    }
 })()
