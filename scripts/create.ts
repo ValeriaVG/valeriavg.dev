@@ -20,8 +20,7 @@ id: "${randomUUID()}"
 
 Content here
 `;
-
-const [title] = process.argv.slice(2).join(' ');
+const [title] = process.argv.slice(2);
 if (!title) throw new Error("Please provide title");
 const slug = slugify(title);
 await mkdir(`./content/${slug}`)

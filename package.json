@@ -7,7 +7,8 @@
     "build": "tsx scripts/ssg.ts",
     "preview": "wrangler dev",
 		"deploy": "wrangler deploy --minify",
-		"cf-typegen": "wrangler types --env-interface CloudflareBindings"
+		"cf-typegen": "wrangler types --env-interface CloudflareBindings",
+    "create": "tsx scripts/create.ts"
   },
   "dependencies": {
     "@speed-highlight/core": "^1.2.8",
