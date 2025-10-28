@@ -2,7 +2,7 @@
 title: "How do I delegate when I can do it faster myself?"
 date: 2025-10-27T17:08:31.154Z
 tags: [leadership, management]
-draft: true
+draft: false
 summary: |
   Transitioning from an individual contributor to a leader is not easy. Why would it be? One day you are the hero doing all the work, the next day you are expected to guide others to do it for you. I wish I had the knowledge I have now when I was starting out as a manager. Perhaps this article will help you avoid some pitfalls I dug myself into.
 id: "c71dad8a-6e20-46c4-8cad-e36f953043d8"
