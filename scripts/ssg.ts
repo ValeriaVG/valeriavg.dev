@@ -49,7 +49,7 @@ async function copyImages(sourceDir: string, destDir: string) {
     await copyImages('./content', './build/content')
 
 
-    await writeFile(`./build/404-page.html`, PageNotFound.toString())
+    await writeFile(`./build/404-page.html`, await PageNotFound().toString())
 
     const cvPage = await app.request('/cv')
     await writeFile(`./build/cv-page.html`, await cvPage.text())
