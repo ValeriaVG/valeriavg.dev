@@ -5,8 +5,11 @@ import home from "./features/home";
 import blog from "./features/blog";
 import sitemap from "./features/sitemap";
 import feed from "./features/feed";
+import cv from "./features/cv";
+import PageNotFound from "theme/PageNotFound";
 
 const app = new Hono();
+
 app.use('/:filename{.+\\.(png|svg|jpeg|jpg|txt|css|js)$}', serveStatic({
     root: './static',
 }))
@@ -16,7 +19,10 @@ app.route("/feed.xml", feed);
 // Pages
 app.use(jsxRendererMiddleware);
 app.route("/", home);
+app.route("/", cv);
+
 app.route("/", blog);
+
 
 
 

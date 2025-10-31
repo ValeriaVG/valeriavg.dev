@@ -20,6 +20,9 @@
 User-agent: *
 Allow: /
 
+User-agent: *
+Disallow: /cv
+
 Sitemap: https://valeriavg.dev/sitemap.xml
 
 #              ________
