@@ -1,0 +1,12 @@
+[package]
+name = "valeriavg-dev-rs"
+version = "0.1.0"
+edition = "2021"
+authors = ["ValeriaVG <mail@valeriavg.dev>"]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+worker = { version = "0.7" }
+worker-macros = { version = "0.7" }
