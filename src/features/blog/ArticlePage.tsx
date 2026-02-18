@@ -33,7 +33,7 @@ export default function ArticlePage({
       <Meta
         title={article.title}
         description={article.summary || ""}
-        canonical={`https://valeriavg.dev/${article.url}`}
+        canonical={`https://valeriavg.dev${article.url}`}
       />
 
       <link rel="stylesheet" href="https://unpkg.com/@speed-highlight/core/dist/themes/github-dim.css" />
