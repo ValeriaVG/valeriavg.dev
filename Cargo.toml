@@ -10,3 +10,4 @@ crate-type = ["cdylib"]
 [dependencies]
 worker = { version = "0.7" }
 worker-macros = { version = "0.7" }
+matchit = "0.8"
