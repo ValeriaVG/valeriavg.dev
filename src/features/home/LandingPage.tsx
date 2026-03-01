@@ -10,8 +10,8 @@ export default function LandingPage({
   return (
     <main class={styles.main}>
       <Meta
-        title="Valeria Viana Gusmao - Engineering Leadership & Software Architecture"
-        description="Smaller teams. Focused missions. Bigger impact. Engineering leadership and architecture expertise for teams that know their mission."
+        title="Valeria Viana Gusmao"
+        description="Engineering leader, builder, occasional writer. I help teams build things that work and share what I learn along the way."
       />
 
       {/* Hero Section */}
@@ -30,50 +30,51 @@ export default function LandingPage({
             />
           </div>
 
-          <blockquote class={styles.heroQuote}>
-            <p>
-              The transition from monolithic architecture to microservices taught us that focused systems
-              outperform bloated ones. Each service does one thing well. They communicate clearly.
-              They scale independently. This applies to more than code.
+          <div class={styles.heroText}>
+            <p class={styles.heroGreeting}>Hi, I'm Valeria</p>
+            <h1 class={styles.heroTitle}>
+              I build things and help others do the same.
+            </h1>
+            <p class={styles.heroSubtitle}>
+              Engineering leader, builder, occasional writer.
+              I've been coding since 2008 and I still get excited about a clean solution to a messy problem.
             </p>
-            <cite> -  Valeria Viana Gusmao</cite>
-          </blockquote>
+          </div>
 
         </div>
       </section>
 
       {/* Philosophy Section */}
       <section class={styles.philosophy}>
-        <h1 class={styles.philosophyTitle}>
-          Smaller teams.
+        <h2 class={styles.philosophyTitle}>
+          The world moves fast.
           <br />
-          Focused missions. Bigger impact.
-        </h1>
+          Building well takes patience.
+        </h2>
         <div class={styles.philosophyContent}>
           <p>
-            I've been coding since 2008 and for the past 3 years I've been leading a team of 14+ engineers. We operate like a startup within the company - clear
-            vision, defined success metrics, autonomy to execute. That same principle works at any scale.
+            There's a lot of noise out there. New frameworks every week. AI that's going to replace us all (it won't).
+            The pressure to ship faster, learn faster, be everywhere at once. It can feel overwhelming.
           </p>
           <p>
-            A focused team inside a larger organization or a solo founder building from
-            scratch, the principles remain the same: know your mission, understand your users|stakeholders, do your thing
-            exceptionally well.
+            I've learned that the best things I've built came from slowing down. From understanding the problem
+            before jumping to solutions. From letting my team struggle a bit so they could grow.
+            From accepting that I don't have all the answers - and that's okay.
           </p>
           <p>
-            I am convinced that the future isn't about company size. It's about teams that know their value. Builders who
-            solve real world problems. Systems - technical and organizational - that connect meaningfully with others.
-
-            With or without AI.
+            Whether you're leading a team, building solo, or just figuring out what's next -
+            I believe in doing fewer things with more care. In systems that serve people, not the other way around.
+            In the quiet confidence that comes from building something that actually works.
           </p>
         </div>
       </section>
 
       {/* CTA Section */}
       <section class={styles.cta}>
-        <h2 class={styles.ctaTitle}>Let's connect</h2>
+        <h2 class={styles.ctaTitle}>Say hello</h2>
         <p class={styles.ctaText}>
-          Whether you're leading a team, building solo, thinking about it or somewhere in between - if this resonates,
-          I'd love to hear what you're working on.
+          I enjoy hearing from people who build things. Whether you have a question, want to share something you're working on,
+          or just want to say hi - my inbox is open. No pitch required.
         </p>
         <div class={styles.contactLinks}>
           <a
@@ -90,7 +91,6 @@ export default function LandingPage({
           >
             Connect on LinkedIn
           </a>
-
         </div>
       </section>
 
@@ -245,6 +245,9 @@ const styles = {
       bottom: 5px;
       right: 5px;
     }
+  `,
+  heroText: css`
+    flex: 1;
   `,
   heroGreeting: css`
     font-size: 1rem;
@@ -499,6 +502,72 @@ const styles = {
       opacity: 0.75;
       font-size: 1rem;
     }
+  `,
+  projects: css`
+    margin: 4rem auto;
+    max-width: 42rem;
+    text-align: center;
+    padding: 2.5rem 0;
+
+    @media (max-width: 640px) {
+      margin: 3rem auto;
+      padding: 2rem 0;
+    }
+  `,
+  projectsTitle: css`
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 0 1.25rem;
+    letter-spacing: -0.01em;
+
+    @media (max-width: 640px) {
+      font-size: 1.375rem;
+    }
+  `,
+  projectsText: css`
+    line-height: 1.8;
+    margin: 0 0 1rem;
+    opacity: 0.8;
+    font-size: 1.0625rem;
+
+    @media (max-width: 640px) {
+      font-size: 1rem;
+    }
+  `,
+  projectsList: css`
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 2rem;
+    text-align: left;
+  `,
+  projectCard: css`
+    display: block;
+    padding: 1.5rem 0;
+    text-decoration: none;
+    color: inherit;
+
+    &:hover h3 {
+      text-decoration: underline;
+    }
+  `,
+  projectName: css`
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 0.75rem;
+    color: #000;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+
+    @media (max-width: 640px) {
+      font-size: 1.125rem;
+    }
+  `,
+  projectDescription: css`
+    line-height: 1.7;
+    margin: 0;
+    opacity: 0.75;
+    font-size: 1rem;
   `,
   recentWriting: css`
     margin: 4rem auto;
