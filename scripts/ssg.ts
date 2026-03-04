@@ -59,6 +59,11 @@ async function copyImages(sourceDir: string, destDir: string) {
     await mkdir('./build/blog', { recursive: true })
     await writeFile(`./build/blog/index.html`, await blogPage.text())
 
+    // Build projects page
+    const projectsPage = await app.request('/projects')
+    await mkdir('./build/projects', { recursive: true })
+    await writeFile(`./build/projects/index.html`, await projectsPage.text())
+
     // Build blog pagination pages
     let n = 2;
     while (true) {
