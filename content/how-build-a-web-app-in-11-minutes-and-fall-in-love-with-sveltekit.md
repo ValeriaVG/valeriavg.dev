@@ -672,7 +672,7 @@ export const getSession: GetSession = (event) => {
   return event.locals["user"]
     ? {
         user: {
-          // only include properties needed client-side —
+          // only include properties needed client-side -
           // exclude anything else attached to the user
           // like access tokens etc
           email: event.locals["user"].email,
