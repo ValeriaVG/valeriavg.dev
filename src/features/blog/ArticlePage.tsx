@@ -1,31 +1,48 @@
 import type { Article } from "types";
-import { Meta } from "core/meta";
+import { Meta, SITE_URL, AUTHOR_NAME } from "core/meta";
 import { raw } from "hono/html";
 import { Info } from "./Info";
 import { css } from "hono/css";
 import { List } from "./List";
+
+// Strip HTML tags for plain text content
+function stripHtml(html: string): string {
+  return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+}
 
 export default function ArticlePage({
   article,
   relatedArticles,
 }: {
   article: Article;
-  relatedArticles: Omit<Article, 'content'>[];
+  relatedArticles: Omit<Article, "content">[];
 }) {
+  const articleUrl = `${SITE_URL}${article.url}`;
+  const datePublished = new Date(article.date).toISOString();
+  const dateModified = new Date(article.updatedAt || article.date).toISOString();
+  const articleBody = stripHtml(article.content);
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: article.title,
-    datePublished: new Date(article.date).toISOString(),
-    dateModified: new Date(article.updatedAt || article.date).toISOString(),
+    datePublished,
+    dateModified,
     author: [
       {
         "@type": "Person",
-        name: "Valeria Viana Gusmao",
+        name: AUTHOR_NAME,
+        url: SITE_URL,
       },
     ],
     abstract: article.summary,
     keywords: article.tags,
+    url: articleUrl,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": articleUrl,
+    },
+    articleBody,
   };
 
   return (
@@ -33,7 +50,11 @@ export default function ArticlePage({
       <Meta
         title={article.title}
         description={article.summary || ""}
-        canonical={`https://valeriavg.dev${article.url}`}
+        canonical={articleUrl}
+        type="article"
+        publishedTime={datePublished}
+        modifiedTime={dateModified}
+        tags={article.tags}
       />
 
       <link rel="stylesheet" href="https://unpkg.com/@speed-highlight/core/dist/themes/github-dim.css" />

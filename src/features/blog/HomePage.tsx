@@ -1,27 +1,27 @@
 import { Meta } from "core/meta";
 import type { Article } from "types";
 import { List } from "./List";
-import Pagination from "./Pagination";
+import Pagination, { PaginationLinks } from "./Pagination";
 
 export default function BlogListPage({
   articles,
   page,
   totalPages,
 }: {
-  articles: Omit<Article, 'content'>[];
+  articles: Omit<Article, "content">[];
   page: number;
   totalPages: number;
 }) {
+  const baseUrl = "/blog";
+
   return (
     <main>
       <Meta
         title={page > 1 ? `Blog posts / Page ${page}` : "Blog posts"}
-        description={
-          page > 1
-            ? "Blog about frontend, backend and everything in between"
-            : undefined
-        }
+        description="Blog about frontend, backend and everything in between"
       />
+
+      <PaginationLinks current={page} total={totalPages} baseUrl={baseUrl} />
 
       <link
         href="/feed.xml"
@@ -31,7 +31,7 @@ export default function BlogListPage({
       />
 
       <List articles={articles} />
-      <Pagination current={page} total={totalPages} baseUrl="/blog" />
+      <Pagination current={page} total={totalPages} baseUrl={baseUrl} />
     </main>
   );
 }

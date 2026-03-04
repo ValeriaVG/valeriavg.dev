@@ -1,5 +1,34 @@
 import { css } from "hono/css";
 
+const SITE_URL = "https://valeriavg.dev";
+
+function getPageUrl(baseUrl: string, page: number): string {
+  return `${SITE_URL}${baseUrl}/${page}`;
+}
+
+/** Renders rel="prev" and rel="next" link tags for pagination SEO */
+export function PaginationLinks({
+  current = 1,
+  total,
+  baseUrl,
+}: {
+  current?: number;
+  total: number;
+  baseUrl: string;
+}) {
+  if (total < 2) return null;
+
+  const prevPage = current > 1 ? current - 1 : null;
+  const nextPage = current < total ? current + 1 : null;
+
+  return (
+    <>
+      {prevPage && <link rel="prev" href={getPageUrl(baseUrl, prevPage)} />}
+      {nextPage && <link rel="next" href={getPageUrl(baseUrl, nextPage)} />}
+    </>
+  );
+}
+
 export default function Pagination({
   current = 1,
   total,

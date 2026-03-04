@@ -1,14 +1,58 @@
 import type { PropsWithChildren } from "hono/jsx";
 import { css, Style } from "hono/css";
-import { html } from "hono/html";
+import { html, raw } from "hono/html";
 
-export function Layout({ children, hideHeader }: PropsWithChildren<{ hideHeader?: boolean }>) {
+const siteSchemas = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://valeriavg.dev/#website",
+      url: "https://valeriavg.dev",
+      name: "ValeriaVG",
+      description:
+        "Engineering leader, builder, occasional writer sharing insights on web development and software engineering.",
+      publisher: { "@id": "https://valeriavg.dev/#person" },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: "https://valeriavg.dev/tags/{search_term}",
+        },
+        "query-input": "required name=search_term",
+      },
+    },
+    {
+      "@type": "Person",
+      "@id": "https://valeriavg.dev/#person",
+      name: "Valeria Viana Gusmao",
+      url: "https://valeriavg.dev",
+      image: "https://valeriavg.dev/valeria.png",
+      sameAs: [
+        "https://github.com/ValeriaVG",
+        "https://www.linkedin.com/in/valeria-viana-gusmao-80b210b6/",
+      ],
+      jobTitle: "Engineering Leader",
+    },
+  ],
+};
+
+export function Layout({
+  children,
+  hideHeader,
+}: PropsWithChildren<{ hideHeader?: boolean }>) {
   return (
     <html lang="en">
       <head>
         <meta charset="UTF-8" />
         <link rel="icon" href="/favicon.png" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        {/* Site-wide structured data for GEO/AEO */}
+        <script type="application/ld+json">
+          {raw(JSON.stringify(siteSchemas))}
+        </script>
+
         {html`<script
             async
             src="https://www.googletagmanager.com/gtag/js?id=G-0K48DBJ4GD"

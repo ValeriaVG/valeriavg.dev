@@ -1,7 +1,7 @@
 import { Meta } from "core/meta";
 import type { Article } from "types";
 import { List } from "./List";
-import Pagination from "./Pagination";
+import Pagination, { PaginationLinks } from "./Pagination";
 
 export default function TagPage({
   articles,
@@ -10,10 +10,12 @@ export default function TagPage({
   totalPages,
 }: {
   tag: string;
-  articles: Omit<Article, 'content'>[];
+  articles: Omit<Article, "content">[];
   page: number;
   totalPages: number;
 }) {
+  const baseUrl = `/tags/${tag}`;
+
   return (
     <main>
       <Meta
@@ -21,8 +23,9 @@ export default function TagPage({
         description={`Blog posts about ${tag}`}
         canonical={`https://valeriavg.dev/tags/${tag}`}
       />
+      <PaginationLinks current={page} total={totalPages} baseUrl={baseUrl} />
       <List articles={articles} />
-      <Pagination current={page} total={totalPages} baseUrl={`/tags/${tag}`} />
+      <Pagination current={page} total={totalPages} baseUrl={baseUrl} />
     </main>
   );
 }
