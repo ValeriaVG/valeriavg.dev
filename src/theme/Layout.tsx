@@ -109,13 +109,13 @@ export function Layout({
         <footer class={styles.footer}>
           <div class={styles.footerContent}>
             <div class={styles.footerLeft}>
-              <img src="/logo.svg" alt="Logo" class={styles.footerLogo} />
+              <img src="/logo.svg" alt="Female behind a laptop with a heart" class={styles.footerLogo} />
               <div class={styles.footerCopyright}>
                 © {new Date().getFullYear()} Valeria Viana Gusmao
               </div>
             </div>
             <div class={styles.footerLinks}>
-              <a href="/projects" title="Projects">
+              <a href="/projects">
                 Projects
               </a>
               <a href="/feed.xml" title="RSS Feed">

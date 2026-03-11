@@ -25,7 +25,7 @@ export default function LandingPage({
             />
             <img
               src="/logo.svg"
-              alt="Logo"
+              alt="Female behind a laptop with a heart"
               class={styles.heroLogo}
             />
           </div>
