@@ -44,6 +44,39 @@ export default function LandingPage({
         </div>
       </section>
 
+      {/* What I've Built */}
+      <section class={styles.projectSection}>
+        <div class={styles.projectDivider}>
+          <span>What I've Built</span>
+        </div>
+        <div class={styles.projectBanner}>
+          <div class={styles.projectBannerLeft}>
+            <img
+              src="/kvart.webp"
+              alt="Kvart visual timer"
+              class={styles.projectImage}
+            />
+            <div class={styles.projectBannerText}>
+              <strong>Kvart</strong>
+              <p><a href="https://github.com/valeriavg/kvart" target="_blank" rel="noopener noreferrer">Open source</a> visual timer</p>
+            </div>
+          </div>
+          <a
+            href="https://www.producthunt.com/products/kvart?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-kvart"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              alt="Kvart on Product Hunt"
+              width="250"
+              height="54"
+              src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1113984&theme=light&t=1775118333673"
+            />
+          </a>
+        </div>
+        <hr class={styles.projectDividerBottom} />
+      </section>
+
       {/* Philosophy Section */}
       <section class={styles.philosophy}>
         <h2 class={styles.philosophyTitle}>
@@ -174,21 +207,21 @@ const styles = {
     }
   `,
   hero: css`
-    margin: 1rem auto 4rem;
+    margin: 1rem auto 2rem;
     max-width: 48rem;
 
     @media (max-width: 640px) {
-      margin: 0.5rem auto 3rem;
+      margin: 0.5rem auto 1.5rem;
     }
   `,
   heroContent: css`
     display: flex;
     align-items: center;
-    gap: 3rem;
+    gap: 2rem;
 
     @media (max-width: 768px) {
       flex-direction: column;
-      gap: 2rem;
+      gap: 1.5rem;
       text-align: left;
     }
   `,
@@ -503,15 +536,95 @@ const styles = {
       font-size: 1rem;
     }
   `,
-  projects: css`
-    margin: 4rem auto;
-    max-width: 42rem;
-    text-align: center;
-    padding: 2.5rem 0;
+  projectSection: css`
+    max-width: 48rem;
+    margin: 0 auto 2rem;
+  `,
+  projectDivider: css`
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e5e5e5;
+    }
+
+    span {
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      white-space: nowrap;
+    }
+  `,
+  projectDividerBottom: css`
+    border: none;
+    height: 1px;
+    background: #e5e5e5;
+    margin: 1rem 0 0;
+  `,
+  projectBanner: css`
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    text-decoration: none;
+    color: inherit;
 
     @media (max-width: 640px) {
-      margin: 3rem auto;
-      padding: 2rem 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem;
+    }
+  `,
+  projectBannerLeft: css`
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  `,
+  projectImage: css`
+    width: 64px;
+    height: 64px;
+    border-radius: 0.75rem;
+    object-fit: cover;
+    flex-shrink: 0;
+
+    @media (max-width: 640px) {
+      width: 48px;
+      height: 48px;
+    }
+  `,
+  projectBannerText: css`
+    strong {
+      font-size: 1.25rem;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.5;
+      margin: 0;
+      opacity: 0.75;
+    }
+  `,
+  projects: css`
+    margin: 1rem auto 2rem;
+    max-width: 42rem;
+    text-align: center;
+    padding: 0;
+
+    @media (max-width: 640px) {
+      margin: 0.5rem auto 1.5rem;
     }
   `,
   projectsTitle: css`
@@ -538,7 +651,7 @@ const styles = {
     display: flex;
     flex-direction: column;
     gap: 0;
-    margin-top: 2rem;
+    margin-top: 0.5rem;
     text-align: left;
   `,
   projectCard: css`
