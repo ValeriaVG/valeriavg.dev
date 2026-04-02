@@ -106,8 +106,8 @@ export default function LandingPage({
       <section class={styles.cta}>
         <h2 class={styles.ctaTitle}>Say hello</h2>
         <p class={styles.ctaText}>
-          I enjoy hearing from people who build things. Whether you have a question, want to share something you're working on,
-          or just want to say hi - my inbox is open. No pitch required.
+          I enjoy hearing from people who build things. Whether you have a question, need an advisor, want a speaker for your
+          event, or just want to say hi - my inbox is open.
         </p>
         <div class={styles.contactLinks}>
           <a
@@ -388,7 +388,7 @@ const styles = {
   `,
   philosophy: css`
     margin: 4rem auto;
-    max-width: 42rem;
+    max-width: 48rem;
 
     @media (max-width: 640px) {
       margin: 3rem auto;
@@ -841,7 +841,7 @@ const styles = {
     margin: 2.5rem auto 0;
     max-width: 56rem;
     text-align: center;
-    padding: 2rem 2rem;
+    padding: 2rem 0;
     border-top: 1px solid #e5e5e5;
     border-bottom: 1px solid #e5e5e5;
 
