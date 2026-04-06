@@ -74,29 +74,7 @@ export default function ArticlePage({
           overflow-x: auto ;
         }
         `}>{raw(article.content)}</div>
-      <section class={styles.newsletter}>
-        <p class={styles.newsletterTitle}>Little Software Cradle</p>
-        <p>Enjoyed the article? I write about indie gems, ideas, tooling, stories and more for larger-than-life people building tiny awesome products.</p>
-        <form
-          action="https://buttondown.com/api/emails/embed-subscribe/valeriavg"
-          method="post"
-          class={styles.newsletterForm}
-        >
-          <input
-            type="email"
-            name="email"
-            placeholder="your@email.com"
-            required
-            class={styles.emailInput}
-          />
-          <input type="submit" value="Subscribe" class={styles.submitButton} />
-        </form>
-        <p class={styles.powered}>
-          <a href="https://buttondown.com/refer/valeriavg" target="_blank" rel="noopener noreferrer">
-            Powered by Buttondown.
-          </a>
-        </p>
-      </section>
+
       <section class={styles.links}>
         {!!article.dev_to && (
           <a
