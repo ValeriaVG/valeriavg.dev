@@ -71,25 +71,20 @@ export default function LandingPage({
 
       {/* CTA Section */}
       <section class={styles.cta}>
-        <h2 class={styles.ctaTitle}>Say hello</h2>
+        <h2 class={styles.ctaTitle}>Let's talk about your project</h2>
         <p class={styles.ctaText}>
-          I enjoy hearing from people who build things. Whether you have a question, need an advisor, want a speaker for your
-          event, or just want to say hi - my inbox is open.
+          Indie development is awesome — and extra hard when you're building solo after regular working hours.
+          I'd love to hear about what you're working on, help you plan your next steps, solve a tricky problem, or just be a sounding board.
+          Let's grab a virtual coffee and talk!
         </p>
         <div class={styles.contactLinks}>
           <a
-            href="mailto:mail@valeriavg.dev"
-            class={styles.contactButton}
-          >
-            Send an email
-          </a>
-          <a
-            href="https://www.linkedin.com/in/valeria-viana-gusmao-80b210b6/"
+            href="https://calendar.proton.me/bookings#ZxtzGPitj1QKYYLmioLcW6jHqA-2ke28bHqDZltk6UY="
             target="_blank"
             rel="noopener noreferrer"
-            class={styles.contactButtonSecondary}
+            class={styles.contactButton}
           >
-            Connect on LinkedIn
+            Pick a time
           </a>
         </div>
       </section>
@@ -776,25 +771,6 @@ const styles = {
 
     &:hover {
       opacity: 0.9;
-      transform: translateY(-1px);
-    }
-  `,
-  contactButtonSecondary: css`
-    display: inline-block;
-    padding: 0.875rem 1.75rem;
-    background: transparent;
-    color: inherit;
-    text-decoration: none;
-    border: 1.5px solid #e5e5e5;
-    border-radius: 0.375rem;
-    font-weight: 500;
-    transition: all 0.2s ease;
-    opacity: 0.75;
-    font-size: 1rem;
-
-    &:hover {
-      opacity: 1;
-      border-color: #1a1a1a;
       transform: translateY(-1px);
     }
   `,
