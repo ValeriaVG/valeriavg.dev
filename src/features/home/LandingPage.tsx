@@ -12,7 +12,7 @@ export default function LandingPage({
     <main class={styles.main}>
       <Meta
         title="Valeria Viana Gusmao"
-        description="Engineering leader, builder, occasional writer & speaker"
+        description="I build great little software and help others do the same."
       />
 
       {/* Hero Section */}
@@ -37,7 +37,7 @@ export default function LandingPage({
               I build great little software and help others do the same.
             </h1>
             <p class={styles.heroSubtitle}>
-              Engineering leader, builder, occasional writer & speaker.
+              Engineering leader and builder. Writer and speaker when I have something worth sharing.
               I've been coding since 2008 and I still get excited about a good challenge be it technical, organizational or personal.
             </p>
           </div>
