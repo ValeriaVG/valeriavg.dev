@@ -11,7 +11,7 @@ export default function LandingPage({
     <main class={styles.main}>
       <Meta
         title="Valeria Viana Gusmao — Indie Maker and Intrapreneur"
-        description="Engineering leader at Strawberry, indie maker, and writer. Sharing indie gems, stories of exceptional makers, and lessons learned on the path of building and shipping products."
+        description="Engineering leader, indie maker, and writer. Sharing indie gems, stories of exceptional makers, and lessons learned on the path of building and shipping products."
       />
 
       {/* Hero Section */}
@@ -36,7 +36,7 @@ export default function LandingPage({
               Indie Maker and Intrapreneur
             </h1>
             <p class={styles.heroSubtitle}>
-              I lead a team of amazing developers as Strawberry, build tiny products and write about engineering craftsmanship.
+              I lead a team of amazing developers at Strawberry, build tiny products and write about engineering craftsmanship.
             </p>
           </div>
 
