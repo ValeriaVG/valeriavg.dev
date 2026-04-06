@@ -95,20 +95,6 @@ export default function ArticlePage({
             Discuss on Twitter
           </a>
         )}
-
-        <script
-          type="text/javascript"
-          src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js"
-          data-name="bmc-button"
-          data-slug="valeriavg"
-          data-color="#ffffff"
-          data-emoji=""
-          data-font="Cookie"
-          data-text="Buy me a coffee"
-          data-outline-color="#000000"
-          data-font-color="#000000"
-          data-coffee-color="#FFDD00"
-        ></script>
       </section>
       {relatedArticles.length > 0 && (
         <section class={styles.related}>

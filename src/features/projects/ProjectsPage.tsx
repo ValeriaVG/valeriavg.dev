@@ -176,20 +176,6 @@ export default function ProjectsPage() {
                   {link.label}
                 </a>
               ))}
-              {project.name === "Kvart" && (
-                <a
-                  href="https://www.producthunt.com/products/kvart?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-kvart"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img
-                    alt="Kvart on Product Hunt"
-                    width="250"
-                    height="54"
-                    src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1113984&theme=light&t=1775118333673"
-                  />
-                </a>
-              )}
             </div>
           </article>
         ))}
