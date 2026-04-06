@@ -34,7 +34,7 @@ export default function LandingPage({
           <div class={styles.heroText}>
             <p class={styles.heroGreeting}>Hi, I'm Valeria</p>
             <h1 class={styles.heroTitle}>
-              I build little software and help others do the same.
+              I build great little software and help others do the same.
             </h1>
             <p class={styles.heroSubtitle}>
               Engineering leader, builder, occasional writer & speaker.
@@ -55,7 +55,7 @@ export default function LandingPage({
         <div class={styles.philosophyContent}>
           <p>
             There's a lot of noise out there. New frameworks every week. AI that's going to replace us all (it won't).
-            The pressure to ship faster, learn faster, be everywhere at once. It can feel overwhelming.
+            The pressure to ship more and faster, learn faster, be everywhere at once. It can feel overwhelming.
           </p>
           <p>
             I've learned that the best things I've built came from slowing down. From understanding the problem
