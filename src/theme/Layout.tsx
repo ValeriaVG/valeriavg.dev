@@ -101,6 +101,15 @@ export function Layout({
                     LinkedIn
                   </a>
                 </li>
+                <li>
+                  <a
+                    href="https://buttondown.com/valeriavg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Newsletter
+                  </a>
+                </li>
               </ul>
             </navbar>
           </header>
@@ -134,6 +143,13 @@ export function Layout({
                 rel="noopener noreferrer"
               >
                 LinkedIn
+              </a>
+              <a
+                href="https://buttondown.com/valeriavg"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Newsletter
               </a>
             </div>
           </div>
