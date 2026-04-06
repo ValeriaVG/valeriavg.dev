@@ -104,13 +104,13 @@ export default function LandingPage({
           </li>
           <li class={styles.recommendationCard}>
             <blockquote>
-              <p>"She has a strong ability to meet developers exactly where they are — whether that means supporting their growth, unblocking challenges, or helping someone gain confidence."</p>
+              <p>"She has a strong ability to meet developers exactly where they are - whether that means supporting their growth, unblocking challenges, or helping someone gain confidence."</p>
               <cite>Martin, Tech & Security Leader</cite>
             </blockquote>
           </li>
           <li class={styles.recommendationCard}>
             <blockquote>
-              <p>"She sees the whole person — not just technical skills, but the broader strengths and experiences you bring from throughout your life."</p>
+              <p>"She sees the whole person - not just technical skills, but the broader strengths and experiences you bring from throughout your life."</p>
               <cite>Jaemin, Frontend Developer</cite>
             </blockquote>
           </li>
@@ -149,7 +149,7 @@ export default function LandingPage({
       <section class={styles.cta}>
         <h2 class={styles.ctaTitle}>Let's talk about your project</h2>
         <p class={styles.ctaText}>
-          Indie development is awesome — and extra hard when you're building solo after regular working hours.
+          Indie development is awesome - and extra hard when you're building solo after regular working hours.
           I'd love to hear about what you're working on, help you plan your next steps, solve a tricky problem, or just be a sounding board.
           Let's grab a virtual coffee and talk!
         </p>
