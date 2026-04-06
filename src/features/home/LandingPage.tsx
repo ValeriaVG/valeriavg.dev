@@ -1,5 +1,6 @@
 import { Meta } from "core/meta";
 import { css } from "hono/css";
+import { raw } from "hono/html";
 import type { Article } from "types";
 
 export default function LandingPage({
@@ -67,6 +68,81 @@ export default function LandingPage({
             In the quiet confidence that comes from building something that actually works.
           </p>
         </div>
+      </section>
+
+      {/* Recommendations Section */}
+      <section class={styles.recommendations}>
+        <div class={styles.recommendationsHeader}>
+          <h2 class={styles.sectionTitle}>Recommendations</h2>
+          <a
+            href="https://www.linkedin.com/in/valeria-viana-gusmao-80b210b6/details/recommendations"
+            target="_blank"
+            rel="noopener noreferrer"
+            class={styles.viewAllLink}
+          >
+            See all on LinkedIn →
+          </a>
+        </div>
+        <ul class={styles.recommendationsGrid}>
+          <li class={styles.recommendationCard}>
+            <blockquote>
+              <p>"She takes the time to understand you as a person, your needs, your goals, and actively helps you grow."</p>
+              <cite>Andy, Software Developer</cite>
+            </blockquote>
+          </li>
+          <li class={styles.recommendationCard}>
+            <blockquote>
+              <p>"An incredibly caring leader who isn't afraid to be daring to drive the business forward."</p>
+              <cite>Mathias, Digital Acceleration & AI Leadership</cite>
+            </blockquote>
+          </li>
+          <li class={styles.recommendationCard}>
+            <blockquote>
+              <p>"Her ability to truly see you and your needs, what makes you tick, perform, and excel, is genuinely impressive."</p>
+              <cite>Christian, SRE / Senior Developer</cite>
+            </blockquote>
+          </li>
+          <li class={styles.recommendationCard}>
+            <blockquote>
+              <p>"She has a strong ability to meet developers exactly where they are — whether that means supporting their growth, unblocking challenges, or helping someone gain confidence."</p>
+              <cite>Martin, Tech & Security Leader</cite>
+            </blockquote>
+          </li>
+          <li class={styles.recommendationCard}>
+            <blockquote>
+              <p>"She sees the whole person — not just technical skills, but the broader strengths and experiences you bring from throughout your life."</p>
+              <cite>Jaemin, Frontend Developer</cite>
+            </blockquote>
+          </li>
+        </ul>
+        <div class={styles.dots} id="rec-dots" role="tablist" aria-label="Recommendation navigation">
+          {["Andy", "Mathias", "Christian", "Martin", "Jaemin"].map((name) => (
+            <button class={styles.dot} role="tab" aria-label={`Go to ${name}'s recommendation`} />
+          ))}
+        </div>
+        {raw(`<script>
+(function(){
+  var dots=document.querySelectorAll('#rec-dots button');
+  var grid=document.getElementById('rec-dots').previousElementSibling;
+  if(!grid||!dots.length)return;
+  function update(){
+    var card=grid.firstElementChild;
+    var gap=parseFloat(getComputedStyle(grid).gap)||24;
+    var idx=Math.round(grid.scrollLeft/(card.offsetWidth+gap));
+    dots.forEach(function(d,i){d.style.opacity=i===idx?'0.7':'0.2';});
+  }
+  dots.forEach(function(d,i){
+    d.style.cursor='pointer';
+    d.addEventListener('click',function(){
+      var card=grid.firstElementChild;
+      var gap=parseFloat(getComputedStyle(grid).gap)||24;
+      grid.scrollTo({left:i*(card.offsetWidth+gap),behavior:'smooth'});
+    });
+  });
+  grid.addEventListener('scroll',update,{passive:true});
+  update();
+})();
+</script>`)}
       </section>
 
       {/* CTA Section */}
@@ -717,6 +793,128 @@ const styles = {
     &:hover {
       opacity: 1;
     }
+  `,
+  recommendations: css`
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 2.5rem 0 4rem;
+
+    @media (max-width: 640px) {
+      margin: 2rem 0 3rem;
+    }
+  `,
+  recommendationsHeader: css`
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1rem;
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 1.5rem;
+
+    @media (max-width: 640px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding: 0 1rem;
+    }
+  `,
+  recommendationsGrid: css`
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 1.5rem 0.5rem;
+    list-style: none;
+    margin: 1.5rem 0 0;
+
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+  `,
+  recommendationCard: css`
+    margin: 0;
+    padding: 2rem;
+    background: #f9f9f9;
+    border-radius: 0.5rem;
+    position: relative;
+    flex: 0 0 min(22rem, 85vw);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+
+    blockquote {
+      margin: 0;
+      padding: 0;
+      border: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    &::before {
+      content: '"';
+      display: block;
+      font-size: 3.5rem;
+      line-height: 1;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      opacity: 0.15;
+      margin-bottom: 0.25rem;
+    }
+
+    p {
+      font-size: 1.125rem;
+      line-height: 1.7;
+      margin: 0;
+      font-weight: 500;
+      color: #1a1a1a;
+      flex: 1;
+
+      @media (max-width: 640px) {
+        font-size: 1.0625rem;
+      }
+    }
+
+    cite {
+      display: block;
+      font-size: 0.875rem;
+      font-style: normal;
+      font-weight: 400;
+      opacity: 0.55;
+      margin-top: 1.25rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+  `,
+  dots: css`
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-top: 1.25rem;
+  `,
+  dot: css`
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #1a1a1a;
+    opacity: 0.2;
+    display: inline-block;
+    transition: opacity 0.2s ease;
+    border: none;
+    padding: 0;
+    cursor: pointer;
   `,
   cta: css`
     margin: 2.5rem auto 0;
