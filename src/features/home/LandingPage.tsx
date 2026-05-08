@@ -33,12 +33,8 @@ export default function LandingPage({
 
           <div class={styles.heroText}>
             <p class={styles.heroGreeting}>Hi, I'm Valeria</p>
-            <h1 class={styles.heroTitle}>
-              I build great little software and help others do the same.
-            </h1>
             <p class={styles.heroSubtitle}>
-              Engineering leader and builder. Writer and speaker when I have something worth sharing.
-              I've been coding since 2008 and I still get excited about a good challenge be it technical, organizational or personal.
+              Engineering leader and builder, writer and speaker, and, since recently, a founder of Great Little Software.
             </p>
           </div>
 
@@ -48,120 +44,25 @@ export default function LandingPage({
       {/* Philosophy Section */}
       <section class={styles.philosophy}>
         <h2 class={styles.philosophyTitle}>
-          The world moves fast.
-          <br />
-          Building well takes patience.
+          Engineer → Leader → Founder
         </h2>
         <div class={styles.philosophyContent}>
           <p>
             There's a lot of noise out there. New frameworks every week. AI that's going to replace us all (it won't).
-            The pressure to ship more and faster, learn faster, be everywhere at once. It can feel overwhelming.
+            The pressure to ship more and faster, learn faster, be everywhere at once.
           </p>
           <p>
-            I've learned that the best things I've built came from slowing down. From understanding the problem
-            before jumping to solutions. From letting my team struggle a bit so they could grow.
-            From accepting that I don't have all the answers - and that's okay.
+            Stepping up from individual contributor to leadership makes it even more challenging: suddenly you're expected to shield others from it without stiffling their growth.
+            And sound confident while figuring out as you go too.
           </p>
           <p>
-            Whether you're leading a team, building solo, or just figuring out what's next -
-            I believe in doing fewer things with more care. In systems that serve people, not the other way around.
-            In the quiet confidence that comes from building something that actually works.
+            And if you've managed to find your footing there and decided to step into enterpreneurship...
+            Well, that's where I'm at and I'm barely passed the "I have no idea what I'm doing" phase.
           </p>
-        </div>
-      </section>
-
-      {/* Recommendations Section */}
-      <section class={styles.recommendations}>
-        <div class={styles.recommendationsHeader}>
-          <h2 class={styles.sectionTitle}>Recommendations</h2>
-          <a
-            href="https://www.linkedin.com/in/valeria-viana-gusmao-80b210b6/details/recommendations"
-            target="_blank"
-            rel="noopener noreferrer"
-            class={styles.viewAllLink}
-          >
-            See all on LinkedIn →
-          </a>
-        </div>
-        <ul class={styles.recommendationsGrid}>
-          <li class={styles.recommendationCard}>
-            <blockquote>
-              <p>"She takes the time to understand you as a person, your needs, your goals, and actively helps you grow."</p>
-              <cite>Andy, Software Developer</cite>
-            </blockquote>
-          </li>
-          <li class={styles.recommendationCard}>
-            <blockquote>
-              <p>"An incredibly caring leader who isn't afraid to be daring to drive the business forward."</p>
-              <cite>Mathias, Digital Acceleration & AI Leadership</cite>
-            </blockquote>
-          </li>
-          <li class={styles.recommendationCard}>
-            <blockquote>
-              <p>"Her ability to truly see you and your needs, what makes you tick, perform, and excel, is genuinely impressive."</p>
-              <cite>Christian, SRE / Senior Developer</cite>
-            </blockquote>
-          </li>
-          <li class={styles.recommendationCard}>
-            <blockquote>
-              <p>"She has a strong ability to meet developers exactly where they are - whether that means supporting their growth, unblocking challenges, or helping someone gain confidence."</p>
-              <cite>Martin, Tech & Security Leader</cite>
-            </blockquote>
-          </li>
-          <li class={styles.recommendationCard}>
-            <blockquote>
-              <p>"She sees the whole person - not just technical skills, but the broader strengths and experiences you bring from throughout your life."</p>
-              <cite>Jaemin, Frontend Developer</cite>
-            </blockquote>
-          </li>
-        </ul>
-        <div class={styles.dots} id="rec-dots" role="tablist" aria-label="Recommendation navigation">
-          {["Andy", "Mathias", "Christian", "Martin", "Jaemin"].map((name) => (
-            <button class={styles.dot} role="tab" aria-label={`Go to ${name}'s recommendation`} />
-          ))}
-        </div>
-        {raw(`<script>
-(function(){
-  var dots=document.querySelectorAll('#rec-dots button');
-  var grid=document.getElementById('rec-dots').previousElementSibling;
-  if(!grid||!dots.length)return;
-  function update(){
-    var card=grid.firstElementChild;
-    var gap=parseFloat(getComputedStyle(grid).gap)||24;
-    var idx=Math.round(grid.scrollLeft/(card.offsetWidth+gap));
-    dots.forEach(function(d,i){d.style.opacity=i===idx?'0.7':'0.2';});
-  }
-  dots.forEach(function(d,i){
-    d.style.cursor='pointer';
-    d.addEventListener('click',function(){
-      var card=grid.firstElementChild;
-      var gap=parseFloat(getComputedStyle(grid).gap)||24;
-      grid.scrollTo({left:i*(card.offsetWidth+gap),behavior:'smooth'});
-    });
-  });
-  grid.addEventListener('scroll',update,{passive:true});
-  update();
-})();
-</script>`)}
-      </section>
-
-      {/* CTA Section */}
-      <section class={styles.cta}>
-        <h2 class={styles.ctaTitle}>Let's talk about your project</h2>
-        <p class={styles.ctaText}>
-          Indie development is awesome - and extra hard when you're building solo after regular working hours.
-          I'd love to hear about what you're working on, help you plan your next steps, solve a tricky problem, or just be a sounding board.
-          Let's grab a virtual coffee and talk!
-        </p>
-        <div class={styles.contactLinks}>
-          <a
-            href="https://calendar.proton.me/bookings#ZxtzGPitj1QKYYLmioLcW6jHqA-2ke28bHqDZltk6UY="
-            target="_blank"
-            rel="noopener noreferrer"
-            class={styles.contactButton}
-          >
-            Pick a time
-          </a>
+          <p>
+            This website is a collection of tutorials, essays and articles about things I've learned along the way.
+            I update it when I have something worth sharing with no particular schedule.
+          </p>
         </div>
       </section>
 

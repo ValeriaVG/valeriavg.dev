@@ -51,9 +51,6 @@ async function copyImages(sourceDir: string, destDir: string) {
 
     await writeFile(`./build/404-page.html`, await PageNotFound().toString())
 
-    const cvPage = await app.request('/cv')
-    await writeFile(`./build/cv.html`, await cvPage.text())
-
     // Build blog list page
     const blogPage = await app.request('/blog')
     await mkdir('./build/blog', { recursive: true })
