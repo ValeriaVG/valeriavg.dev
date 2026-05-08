@@ -103,11 +103,11 @@ export function Layout({
                 </li>
                 <li>
                   <a
-                    href="https://buttondown.com/valeriavg"
+                    href="https://greatlittle.software"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Newsletter
+                    Great Little Software
                   </a>
                 </li>
               </ul>
@@ -145,11 +145,11 @@ export function Layout({
                 LinkedIn
               </a>
               <a
-                href="https://buttondown.com/valeriavg"
+                href="https://greatlittle.software"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Newsletter
+                Great Little Software
               </a>
             </div>
           </div>
