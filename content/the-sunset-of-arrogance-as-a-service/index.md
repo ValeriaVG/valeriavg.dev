@@ -8,11 +8,11 @@ summary: |
 id: "de1858fd-52c8-49e9-a6fe-b5d1ac13a01e"
 ---
 
-There’s a beautiful and undervalued benefit that LLMs bring: they’re a caricature of human brain and while of course, there’s no way to mistake one for another, the resemblance is striking.
+There’s a beautiful and undervalued benefit that LLMs bring: they’re a caricature of human brain and while, of course, there’s no way to mistake one for another, the resemblance is striking.
 
-If you tell LLM that they’re expected to be an expert- they’d do their best to *behave* like one: confidently presenting a random thought as a fact and avoiding questions its own choices at all costs.
+If you tell an LLM that they’re expected to be an expert- they’ll do their best to *behave* like one: confidently presenting a random thought as a fact and avoiding questioning its own choices at all costs.
 
-And here’s the uncomfortable thought to sit with: who do you think they learned it from?
+And here’s an uncomfortable thought to sit with: who do you think they learned it from?
 
 ## Preamble
 
@@ -63,9 +63,9 @@ And it's soul crushing.
 
 ## The Sunset
 
-Remember the feeling when you were dumped. Days, months or years later you'll inevitably come to realise that it was for the best, you'll retroactively see the "red flags" and perhaps feel a little bit dumb for ever thinking that they were "the one". It's not dumb or naive to believe: you've opened up to an idea, gave it your all and learned something from it.
+Remember the feeling when you were dumped. Days, months or years later you've inevitably came to realise that it was for the best, you've retroactively seen the "red flags" and perhaps have felt a little bit dumb for ever thinking that they were "the one". It's not dumb or naive to be excited and to believe: you've opened up to an idea, gave it your all and have learned something from it.
 
-And I am very certain that the mirage, not only of all-powerful AIs, but also of our previous beliefs started to fade.
+And I am very certain that the mirage, not only of all-powerful AIs, but also of our previous beliefs is fading.
 I've seen a legion of people choosing small vendors and [self-hosting](https://www.reddit.com/r/selfhosted/); I've seen a rise of [solopreneurs](https://gusto.com/resources/gusto-insights/solopreneurship-viability) and small business owners; And I've seen countless of brave souls holding arrogant monarchs accountable (they're everywhere, but you won't miss it on Bluesky, for example).
 
 The system that is out of balance is destined to tilt - it's just a matter of time. And with everything that happened in the past few years - the time is clearly now.

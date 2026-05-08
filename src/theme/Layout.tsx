@@ -101,15 +101,6 @@ export function Layout({
                     LinkedIn
                   </a>
                 </li>
-                <li>
-                  <a
-                    href="https://greatlittle.software"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Great Little Software
-                  </a>
-                </li>
               </ul>
             </navbar>
           </header>
@@ -284,6 +275,7 @@ blockquote {
   `,
   footerLinks: css`
     display: flex;
+    flex-wrap: wrap;
     gap: 1.5rem;
 
     a {
@@ -292,6 +284,7 @@ blockquote {
       text-decoration: none;
       opacity: 0.6;
       transition: opacity 0.2s ease;
+      white-space: nowrap;
 
       &:hover {
         opacity: 1;
