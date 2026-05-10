@@ -3,8 +3,8 @@ import { html } from "hono/html";
 export const generateFeed = async () =>
 	`<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-	<title>ValeriaVG Blog</title>
-	<subtitle>Blog about software, systems and people who build them.</subtitle>
+	<title>ValeriaVG</title>
+	<subtitle>Collection of tutorials, essays and articles about things I've learned along the way.</subtitle>
 	<link href="https://valeriavg.dev/feed.xml" rel="self" />
 	<link href="https://valeriavg.dev/" />
 	<id>urn:uuid:0623df77-4f14-442d-a72b-e7fd2f4ac96a</id>
