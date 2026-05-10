@@ -13,7 +13,7 @@ export const generateFeed = async () =>
 		.map(
 			(article) => `<entry>
 		<title>${html`${article.title}`}</title>
-		<link href="https://valeriavg.dev/${article.url}" />
+		<link href="https://valeriavg.dev${article.url}" />
 		<id>urn:uuid:${article.id}</id>
         <published>${article.date}</published>
 		<updated>${article.updatedAt}</updated>
