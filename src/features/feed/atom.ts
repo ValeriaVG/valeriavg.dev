@@ -15,8 +15,8 @@ export const generateFeed = async () =>
 		<title>${html`${article.title}`}</title>
 		<link href="https://valeriavg.dev${article.url}" />
 		<id>urn:uuid:${article.id}</id>
-        <published>${article.date}</published>
-		<updated>${article.updatedAt}</updated>
+        <published>${new Date(article.date).toISOString()}</published>
+		<updated>${article.updatedAt ? new Date(article.updatedAt).toISOString() : new Date(article.date).toISOString()}</updated>
 		<summary>${html`${article.summary}`}</summary>
 		<author>
 			<name>Valeria Viana Gusmao</name>
