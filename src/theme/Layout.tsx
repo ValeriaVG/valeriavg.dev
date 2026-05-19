@@ -53,18 +53,7 @@ export function Layout({
           {raw(JSON.stringify(siteSchemas))}
         </script>
 
-        {html`<script
-            async
-            src="https://www.googletagmanager.com/gtag/js?id=G-0K48DBJ4GD"
-          ></script>
-          <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag() {
-              dataLayer.push(arguments);
-            }
-            gtag("js", new Date());
-            gtag("config", "G-0K48DBJ4GD");
-          </script>`}
+        {html`<script src="https://nanolytica.org/nanolytica.js" data-site-id="afbd774c-c57b-46dd-a34a-af98bca6a834" defer></script>`}
 
         <Style />
       </head>
