@@ -52,9 +52,6 @@ export function Layout({
         <script type="application/ld+json">
           {raw(JSON.stringify(siteSchemas))}
         </script>
-
-        {html`<script src="https://nanolytica.org/nanolytica.js" data-site-id="afbd774c-c57b-46dd-a34a-af98bca6a834" defer></script>`}
-
         <Style />
       </head>
       <body class={styles.global}>
