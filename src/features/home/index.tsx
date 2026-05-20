@@ -9,6 +9,7 @@ app.get("/", async (c) => {
   // Get the 3 most recent articles
   const recentArticles = articlesByPubDate.slice(0, 3);
 
+  // @ts-expect-error Hono jsxRenderer passes second arg to renderer callback
   return c.render(<LandingPage recentArticles={recentArticles} />, { hideHeader: true });
 });
 

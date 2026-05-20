@@ -43,8 +43,11 @@ export const walkTokens = (options: { path: string, url: string }) => async (tok
 
     const component = await import(/* @vite-ignore */`${path.join(options.path, filename)}.tsx`)
     const fileName = path.join(options.url, filename) + '.tsx'
+    const componentAbsolutePath = path.resolve(path.join(options.path, filename) + '.tsx')
     encounteredSSIFiles.add(fileName);
-    const scriptSrc = import.meta.env?.DEV ? fileName : path.join('/js', options.url, filename) + '.js'
+    const scriptSrc = import.meta.env?.DEV
+      ? `/@fs${componentAbsolutePath}`
+      : path.join('/js', options.url, filename) + '.js'
     token.raw = `<script type="module" src="${scriptSrc}"></script>${await resolveCallback(component.ssr(), HtmlEscapedCallbackPhase.Stringify, false, {})}`
     token.text = token.raw
   }
