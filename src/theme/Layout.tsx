@@ -63,9 +63,7 @@ export function Layout({
             </a>
             <navbar class={styles.navbar}>
               <ul>
-                <li>
-                  <a href="/projects">Projects</a>
-                </li>
+
                 <li>
                   <a href="/blog">Blog</a>
                 </li>
@@ -101,9 +99,7 @@ export function Layout({
               </div>
             </div>
             <div class={styles.footerLinks}>
-              <a href="/projects">
-                Projects
-              </a>
+
               <a href="/feed.xml" title="RSS Feed">
                 RSS
               </a>
