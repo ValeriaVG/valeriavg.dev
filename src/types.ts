@@ -5,6 +5,7 @@ export interface Article {
   tags: string[];
   date: string;
   summary?: string;
+  quote?: string;
   content: string;
   dev_to?: string;
   twitter?: string;

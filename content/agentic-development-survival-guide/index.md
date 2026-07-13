@@ -5,6 +5,7 @@ tags: [development, genai, devx]
 draft: false
 summary: |
   A practical guide to navigating identity crisis and poor developer experience while trying to stay ahead of the curve of coding with AI agents.
+quote: When was the last time you were in the state of flow?
 id: "9536102c-dc56-434c-a788-239be09ae148"
 ---
 

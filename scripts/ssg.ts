@@ -1,6 +1,7 @@
 import app from '../src'
 import { mkdir, writeFile, cp, readdir, stat, copyFile } from 'fs/promises'
 import { getArticlesByPubDate } from 'lib/content'
+import { generateOgImage } from 'lib/og'
 import PageNotFound from 'theme/PageNotFound'
 import { join, relative, dirname } from 'path'
 import { build } from 'vite'
@@ -68,9 +69,16 @@ async function copyImages(sourceDir: string, destDir: string) {
     // Build all published articles
     const articles = (await getArticlesByPubDate()).filter(a => !a.draft);
     const tagsBuilt = new Set<string>()
+    // Ensure og directory exists
+    await mkdir('./build/og', { recursive: true })
     for (const article of articles) {
         const page = await app.request(article.url)
         await writeFile(`./build/${article.url}.html`, await page.text())
+        // Generate OG image (only if article has a curated quote)
+        if (article.quote) {
+            const ogImage = await generateOgImage(article)
+            await writeFile(`./build/og/${article.url.slice(1)}.png`, ogImage)
+        }
         for (const tag of article.tags) {
             if (tagsBuilt.has(tag)) continue;
             const page = await app.request(`/tags/${tag}`)

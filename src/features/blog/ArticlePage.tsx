@@ -18,6 +18,7 @@ export default function ArticlePage({
   relatedArticles: Omit<Article, "content">[];
 }) {
   const articleUrl = `${SITE_URL}${article.url}`;
+  const ogImageUrl = article.quote ? `${SITE_URL}/og${article.url}.png` : undefined;
   const datePublished = new Date(article.date).toISOString();
   const dateModified = new Date(article.updatedAt || article.date).toISOString();
   const articleBody = stripHtml(article.content);
@@ -51,6 +52,7 @@ export default function ArticlePage({
         title={article.title}
         description={article.summary || ""}
         canonical={articleUrl}
+        image={ogImageUrl}
         type="article"
         publishedTime={datePublished}
         modifiedTime={dateModified}
