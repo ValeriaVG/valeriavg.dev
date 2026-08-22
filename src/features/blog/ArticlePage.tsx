@@ -67,6 +67,16 @@ export default function ArticlePage({
       </script>
       <h1 style="margin-bottom: 0.5rem">{article.title}</h1>
       <Info tags={article.tags} date={new Date(article.date)} />
+      {ogImageUrl && (
+        <img
+          src={ogImageUrl}
+          alt={`Quote: ${article.quote ?? article.summary}`}
+          class={styles.quoteImage}
+          width={1200}
+          height={630}
+          loading="eager"
+        />
+      )}
       <div class={css`
         code>div {
           background:#22272e;
@@ -202,5 +212,13 @@ const styles = {
       font-size: 1.25rem;
       font-weight: bold;
     }
+  `,
+  quoteImage: css`
+    display: block;
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    margin: 1.5rem 0 2rem;
+    border-radius: 0.5rem;
   `,
 };
