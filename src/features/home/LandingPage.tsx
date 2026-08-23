@@ -12,7 +12,7 @@ export default function LandingPage({
     <main class={styles.main}>
       <Meta
         title="Valeria Viana Gusmao"
-        description="I build great little software and help others do the same."
+        description="Engineering leader, builder, writer and speaker with over 18 years of experience in the tech industry."
       />
 
       {/* Hero Section */}
@@ -34,7 +34,7 @@ export default function LandingPage({
           <div class={styles.heroText}>
             <p class={styles.heroGreeting}>Hi, I'm Valeria</p>
             <p class={styles.heroSubtitle}>
-              Engineering leader and builder, writer and speaker, and, since recently, a founder of Great Little Software.
+              Engineering leader, builder, writer and speaker with over 18 years of experience in the tech industry.
             </p>
           </div>
 
@@ -44,7 +44,7 @@ export default function LandingPage({
       {/* Philosophy Section */}
       <section class={styles.philosophy}>
         <h2 class={styles.philosophyTitle}>
-          Engineer → Leader → Founder
+          Engineer → Leader → Human
         </h2>
         <div class={styles.philosophyContent}>
           <p>
@@ -52,12 +52,8 @@ export default function LandingPage({
             The pressure to ship more and faster, learn faster, be everywhere at once.
           </p>
           <p>
-            Stepping up from individual contributor to leadership makes it even more challenging: suddenly you're expected to shield others from it without stiffling their growth.
+            Stepping up from individual contributor to leadership makes it even more challenging: suddenly you're expected to shield others from it without stifling their growth.
             And sound confident while figuring out as you go too.
-          </p>
-          <p>
-            And if you've managed to find your footing there and decided to step into enterpreneurship...
-            Well, that's where I'm at and I'm barely passed the "I have no idea what I'm doing" phase.
           </p>
           <p>
             This website is a collection of tutorials, essays and articles about things I've learned along the way.

@@ -117,13 +117,7 @@ export function Layout({
               >
                 LinkedIn
               </a>
-              <a
-                href="https://greatlittle.software"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Great Little Software
-              </a>
+
             </div>
           </div>
         </footer>
