@@ -4,6 +4,7 @@ import { raw } from "hono/html";
 import { Info } from "./Info";
 import { css } from "hono/css";
 import { List } from "./List";
+import { Newsletter } from "components";
 
 // Strip HTML tags for plain text content
 function stripHtml(html: string): string {
@@ -115,76 +116,15 @@ export default function ArticlePage({
           <List articles={relatedArticles} linkOnly />
         </section>
       )}
+
+      <Newsletter title="Subscribe">
+        Enjoyed this article? Get new ones straight to your inbox.
+      </Newsletter>
     </main>
   );
 }
 
 const styles = {
-  newsletter: css`
-    margin-top: 2rem;
-    padding: 1.5rem 0;
-    border-top: 1px solid #f0f0f0;
-    border-bottom: 1px solid #f0f0f0;
-    text-align: left;
-    p {
-      margin: 0.25rem 0 0;
-      opacity: 0.7;
-      font-size: 0.875rem;
-      line-height: 1.5;
-    }
-  `,
-  newsletterTitle: css`
-    &&&& {
-      font-size: 1.25rem;
-      font-weight: 600;
-      opacity: 1;
-      margin: 0 0 0.25rem;
-    }
-  `,
-  newsletterForm: css`
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 1rem;
-    @media (max-width: 640px) {
-      flex-direction: column;
-    }
-  `,
-  emailInput: css`
-    padding: 0.5rem 0.75rem;
-    border: 1px solid #e5e5e5;
-    border-radius: 0.25rem;
-    font-size: 0.9375rem;
-    font-family: inherit;
-    flex: 1;
-    max-width: 20rem;
-    &:focus {
-      outline: none;
-      border-color: #1a1a1a;
-    }
-  `,
-  submitButton: css`
-    padding: 0.5rem 1.5rem;
-    background: #1a1a1a;
-    color: white;
-    border: none;
-    border-radius: 0.25rem;
-    font-size: 0.9375rem;
-    font-family: inherit;
-    cursor: pointer;
-    &:hover {
-      opacity: 0.85;
-    }
-  `,
-  powered: css`
-    &&&& {
-      font-size: 0.75rem;
-      opacity: 0.5;
-      margin-top: 0.75rem;
-    }
-    a {
-      color: inherit;
-    }
-  `,
   links: css`
     display: flex;
     align-items: center;
