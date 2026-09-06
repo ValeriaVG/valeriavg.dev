@@ -28,8 +28,8 @@ export default function BookPage() {
         ctaLabel="Preorder the book"
         price={BOOK.preorderPrice}
         oldPrice={BOOK.price}
-        priceBadge="25% off"
-        benefits={[`Ships on or before ${BOOK.shipBy}`, "Full refund if it slips"]}
+        priceBadge="25% off until October 31st"
+        benefits={[`Will be available on or before ${BOOK.shipBy}`, "Full refund otherwise"]}
       />
 
       {/* The problem */}
@@ -141,17 +141,16 @@ export default function BookPage() {
               answer: "The book is an ebook for now, available in PDF and epub.",
             },
             {
-              question: "When will it ship?",
-              answer: `The book ships on or before ${BOOK.shipBy}.`,
+              question: "When will it be ready?",
+              answer: `The book will be available on or before ${BOOK.shipBy}.`,
             },
             {
               question: "What's the refund policy?",
               answer: (
                 <>
-                  If the book doesn't ship by {BOOK.shipBy}, you get a full refund, no
-                  questions asked. Returns are accepted within 60 days of delivery for a full
+                  If the book is not ready by {BOOK.shipBy}, you get a full refund automatically. Returns are accepted within 60 days of delivery for a full
                   refund. And you can cancel your preorder for a full refund any time before
-                  shipping.{" "}
+                  release date.{" "}
                   <a href={BOOK.refundPolicyUrl}>Refund policy</a>
                 </>
               ),
@@ -178,8 +177,8 @@ export default function BookPage() {
           priceSub="25% preorder discount"
           includes={[
             "PDF + epub ebook",
-            `Ships on or before ${BOOK.shipBy}`,
-            "Full refund if it slips",
+            `Will be available on or before ${BOOK.shipBy}`,
+            "Full refund otherwise",
             "Returns accepted within 60 days of delivery",
           ]}
           ctaHref={BOOK.stripeUrl}

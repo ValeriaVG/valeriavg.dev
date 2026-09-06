@@ -24,7 +24,7 @@ export default function RefundPolicy() {
 
         <h2>Preorders</h2>
         <p>
-          The book ships on or before {BOOK.shipBy}. If it doesn't, you get a full refund, no
+          The book will be available on or before {BOOK.shipBy}. If it doesn't, you get a full refund, no
           questions asked.
         </p>
         <p>You can cancel your preorder for a full refund any time before shipping.</p>
