@@ -85,6 +85,7 @@ const styles = {
 
     @media (max-width: 640px) {
       flex-direction: column;
+      align-items: stretch;
       gap: 2rem;
       padding: 2rem 1.5rem;
     }

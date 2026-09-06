@@ -2,9 +2,9 @@ import { css } from "hono/css";
 import type { PropsWithChildren } from "hono/jsx";
 
 /**
- * A person block: optional portrait on the left, free-form paragraphs
- * on the right. Pass plain <p> elements as children - spacing and color
- * are handled by the component.
+ * A person block: the portrait floats on the left and the free-form
+ * paragraphs wrap around it, continuing underneath it. Pass plain <p>
+ * elements as children - spacing and color are handled by the component.
  */
 export function About({
   image,
@@ -21,21 +21,17 @@ export function About({
 
 const styles = {
   about: css`
-    display: flex;
-    gap: 1.5rem;
-    align-items: flex-start;
-
-    @media (max-width: 640px) {
-      flex-direction: column;
-    }
+    display: flow-root;
   `,
   image: css`
+    float: left;
     width: 6rem;
     border-radius: 50%;
-    flex-shrink: 0;
+    margin: 0.25rem 1.5rem 1rem 0;
 
     @media (max-width: 640px) {
-      width: 5rem;
+      width: 4.5rem;
+      margin: 0.25rem 1rem 0.75rem 0;
     }
   `,
   text: css`

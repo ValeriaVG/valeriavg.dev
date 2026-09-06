@@ -4,6 +4,7 @@ export { Statement } from "./Statement";
 export { FeatureList } from "./FeatureList";
 export { Testimonial } from "./Testimonial";
 export { Checklist } from "./Checklist";
+export { Faq } from "./Faq";
 export { Comparison } from "./Comparison";
 export { PricingPanel } from "./PricingPanel";
 export { About } from "./About";

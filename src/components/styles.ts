@@ -18,6 +18,12 @@ export const button = css`
     background: #333333;
     opacity: 1;
   }
+
+  @media (max-width: 640px) {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
 `;
 
 /**

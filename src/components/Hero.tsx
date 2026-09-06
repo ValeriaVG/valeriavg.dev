@@ -1,5 +1,5 @@
 import { css } from "hono/css";
-import { button, ctaNote } from "./styles";
+import { button, ctaNote as ctaNoteClass } from "./styles";
 import type { RichText } from "./types";
 
 /**
@@ -31,7 +31,7 @@ export function Hero({
           {ctaLabel}
         </a>
       )}
-      {ctaNote && <p class={ctaNote}>{ctaNote}</p>}
+      {ctaNote && <p class={ctaNoteClass}>{ctaNote}</p>}
     </section>
   );
 }

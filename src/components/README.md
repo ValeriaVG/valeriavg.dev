@@ -35,9 +35,10 @@ import {
 | `FeatureList`  | `items: { title, text }[]`                                                                             | Stack of titled points, each a bold `<h3>` + paragraph.                                                                 |
 | `Testimonial`  | `quote`, `cite?`, `note?`                                                                              | A pull-quote with attribution, plus optional small print below.                                                         |
 | `Checklist`    | `items: string[]`, `note?`                                                                             | A list the reader should recognize themselves in, with em-dash markers.                                                 |
+| `Faq`          | `items: { question, answer }[]`                                                                        | Stack of question/answer pairs with hairline dividers.                                                                  |
 | `Comparison`   | `columns: { title, items }[]`                                                                          | Side-by-side mini-lists ("what it is / what it isn't"). 2 columns on desktop, stacks on mobile, adapts to column count. |
 | `PricingPanel` | `label?`, `price`, `oldPrice?`, `priceSub?`, `includes?`, `ctaHref?`, `ctaLabel?`, `ctaNote?`, `note?` | The prominent full-width dark offer: badge, big price, crossed-out old price, ✓ list, inverted button.                  |
-| `About`        | `image?`, `alt?`, children                                                                             | Portrait left, free-form `<p>` paragraphs right (spacing handled for you).                                              |
+| `About`        | `image?`, `alt?`, children                                                                             | Portrait floats left; free-form `<p>` paragraphs wrap around it and continue underneath (spacing handled for you).      |
 | `CallToAction` | `title`, `text?`, `ctaHref?`, `ctaLabel?`, `ctaNote?`                                                  | Closing band with top border: heading, paragraph, dark button, small print. Use once, at the end.                       |
 
 Slots that accept inline JSX (`lede`, and any children) are typed as

@@ -44,5 +44,9 @@ ${articles
     <loc>${BASE_URL}/blog</loc>
     <lastmod>${new Date(articles[0].date).toISOString()}</lastmod>
   </url>
+  <url>
+    <loc>${BASE_URL}/grounded-ai</loc>
+    <lastmod>${new Date().toISOString()}</lastmod>
+  </url>
 </urlset>`;
 };

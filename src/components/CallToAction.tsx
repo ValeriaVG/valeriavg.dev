@@ -1,5 +1,5 @@
 import { css } from "hono/css";
-import { button, ctaNote } from "./styles";
+import { button, ctaNote as ctaNoteClass } from "./styles";
 
 /**
  * Closing call-to-action band: heading, paragraph, button, small print.
@@ -27,7 +27,7 @@ export function CallToAction({
           {ctaLabel}
         </a>
       )}
-      {ctaNote && <p class={ctaNote}>{ctaNote}</p>}
+      {ctaNote && <p class={ctaNoteClass}>{ctaNote}</p>}
     </section>
   );
 }
