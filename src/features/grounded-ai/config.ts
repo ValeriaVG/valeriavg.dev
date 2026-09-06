@@ -14,7 +14,7 @@ export const BOOK = {
   cover: "/grounded-ai/book-cover.png",
   price: "$49",
   preorderPrice: "$36.75",
-  shipBy: "October 31, 2026",
+  shipBy: "January 20, 2027",
   refundPolicyUrl: "/policy/refund",
   /**
    * The 25% preorder discount is prefilled via the promo code in the link
