@@ -40,7 +40,8 @@ const siteSchemas = {
 export function Layout({
   children,
   hideHeader,
-}: PropsWithChildren<{ hideHeader?: boolean }>) {
+  hideBanner,
+}: PropsWithChildren<{ hideHeader?: boolean; hideBanner?: boolean }>) {
   return (
     <html lang="en">
       <head>
@@ -55,6 +56,11 @@ export function Layout({
         <Style />
       </head>
       <body class={styles.global}>
+        {!hideBanner && (
+          <a href="/grounded-ai" class={styles.bookBanner}>
+            I am writing a book! <span class={styles.bannerMore}>Click here</span>
+          </a>
+        )}
         {!hideHeader && (
           <header class={styles.header}>
             <a href="/" class={styles.logo}>
@@ -192,6 +198,37 @@ blockquote {
 }
 }
 `,
+  bookBanner: css`
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    background: #1a1a1a;
+    color: #ffffff;
+    text-align: center;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    opacity: 1;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: #000000;
+    }
+
+    @media (max-width: 640px) {
+      padding: 0.625rem 1rem;
+      font-size: 0.8125rem;
+    }
+  `,
+  bannerMore: css`
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  `,
   header: css`
     display: flex;
     margin: 0 auto;
