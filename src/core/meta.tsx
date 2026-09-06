@@ -3,6 +3,13 @@ const SITE_URL = "https://valeriavg.dev";
 const DEFAULT_IMAGE = `${SITE_URL}/valeria.png`;
 const AUTHOR_NAME = "Valeria Viana Gusmao";
 
+/**
+ * Canonical @id anchors for the site-wide schema.org graph declared in
+ * theme/Layout.tsx; other pages reference these to link their entities.
+ */
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const PERSON_ID = `${SITE_URL}/#person`;
+
 export const Meta = ({
   title,
   description,

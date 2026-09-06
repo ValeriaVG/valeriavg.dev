@@ -1,18 +1,19 @@
 import type { PropsWithChildren } from "hono/jsx";
 import { css, Style } from "hono/css";
-import { html, raw } from "hono/html";
+import { raw } from "hono/html";
+import { PERSON_ID, WEBSITE_ID } from "core/meta";
 
 const siteSchemas = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://valeriavg.dev/#website",
+      "@id": WEBSITE_ID,
       url: "https://valeriavg.dev",
       name: "ValeriaVG",
       description:
         "Engineering leader, builder, occasional writer sharing insights on web development and software engineering.",
-      publisher: { "@id": "https://valeriavg.dev/#person" },
+      publisher: { "@id": PERSON_ID },
       potentialAction: {
         "@type": "SearchAction",
         target: {
@@ -24,7 +25,7 @@ const siteSchemas = {
     },
     {
       "@type": "Person",
-      "@id": "https://valeriavg.dev/#person",
+      "@id": PERSON_ID,
       name: "Valeria Viana Gusmao",
       url: "https://valeriavg.dev",
       image: "https://valeriavg.dev/valeria.png",

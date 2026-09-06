@@ -13,7 +13,7 @@ export default function BookPage() {
     <main>
       <Meta
         title={BOOK.title}
-        description="An unbiased atlas of AI tools, frameworks and providers, a concrete and actionable plan, and everything you need to know to build your workflows deliberately. Get your flow back."
+        description={BOOK.description}
         canonical={CANONICAL}
         image={COVER_IMAGE}
       />

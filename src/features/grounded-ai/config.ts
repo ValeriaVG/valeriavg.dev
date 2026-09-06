@@ -8,6 +8,8 @@ export const BOOK = {
   title: "Grounded AI For Software Developers",
   subtitle:
     "Build your workflows deliberately on your own strengths and preferences. And get your flow back.",
+  description:
+    "An unbiased atlas of AI tools, frameworks and providers, a concrete and actionable plan, and everything you need to know to build your workflows deliberately. Get your flow back.",
   path: "/grounded-ai",
   cover: "/grounded-ai/book-cover.png",
   price: "$49",
