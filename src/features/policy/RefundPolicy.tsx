@@ -58,6 +58,7 @@ const styles = {
   `,
   prose: css`
     p {
+      font-size: 1.0625rem;
       color: #444;
       margin: 0 0 1rem;
     }

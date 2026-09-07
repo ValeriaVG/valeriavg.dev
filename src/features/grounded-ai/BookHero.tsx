@@ -11,6 +11,7 @@ export default function BookHero({
   coverAlt,
   title,
   subtitle,
+  subtitlePunch,
   ctaHref,
   ctaLabel,
   price,
@@ -22,6 +23,7 @@ export default function BookHero({
   coverAlt: string;
   title: string;
   subtitle: string;
+  subtitlePunch?: string;
   ctaHref?: string;
   ctaLabel?: string;
   price?: string;
@@ -34,7 +36,10 @@ export default function BookHero({
       <img class={styles.cover} src={cover} alt={coverAlt} />
       <div class={styles.content}>
         <h1 class={styles.title}>{title}</h1>
-        <p class={styles.subtitle}>{subtitle}</p>
+        <p class={styles.subtitle}>
+          {subtitle}
+          {subtitlePunch && <span class={styles.subtitlePunch}>{subtitlePunch}</span>}
+        </p>
         {ctaHref && ctaLabel && (
           <a class={button} href={ctaHref}>
             {ctaLabel}
@@ -111,6 +116,10 @@ const styles = {
     @media (max-width: 640px) {
       margin-bottom: 1.25rem;
     }
+  `,
+  subtitlePunch: css`
+    display: block;
+    margin-top: 0.75rem;
   `,
   priceRow: css`
     display: flex;

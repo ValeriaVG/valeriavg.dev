@@ -24,6 +24,7 @@ export default function BookPage() {
         coverAlt={`${BOOK.title} book cover`}
         title={BOOK.title}
         subtitle={BOOK.subtitle}
+        subtitlePunch={BOOK.subtitlePunch}
         ctaHref={BOOK.stripeUrl}
         ctaLabel="Preorder the book"
         price={BOOK.preorderPrice}
@@ -44,12 +45,13 @@ export default function BookPage() {
             AI tools. Yet they estimated the tools had made them 20% faster.
           </p>
           <p>
-            The AI industry told us we'll become obsolete, called software a commodity and now is
-            trying to "augment" us with piles of markdown skills and confusing tools.
+            The "AI-first mindset", which we all were forced to embrace, turned out to be "human in
+            the loop" of endless review of AI-generated slop. We never asked for it.
           </p>
           <p>
-            And it keeps telling us that the world is rapidly changing, chipping bit by bit at our
-            professional identity.
+            And yet stopping feels impossible, especially when a colleague excitedly shares his
+            new agent-powered pet project. Which makes you jump to a conclusion that you're not
+            good enough somehow.
           </p>
         </div>
       </section>
@@ -57,15 +59,16 @@ export default function BookPage() {
       {/* The turn */}
       <section class={styles.turn}>
         <div class={styles.prose}>
+          <p>There is nothing wrong with you, and AI is not the enemy either.</p>
           <p>
-            But it doesn't mean that AI is completely useless, though it needs to be grounded in
-            the reality of software development to reap the benefits of automation.
+            It can be a great tool, but it needs to be grounded in reality and used to automate
+            the parts of your workflow that you choose to automate.
           </p>
           <p>
-            Seasoned developers who lived through more than one transformation managed to adapt
-            to it easily and made AI yet another tool in their belt.
+            As a seasoned developer, I've lived through more than one transformation. And as a
+            manager I've coached more than a few developers out of this identity crisis. So believe
+            me when I say: you can get your confidence and joy back too.
           </p>
-          <p>And so can you.</p>
         </div>
       </section>
 
@@ -89,14 +92,12 @@ export default function BookPage() {
               title: "Who it's for",
               items: [
                 "This book is for developers who love the art of software development and want to keep enjoying their craft and gain confidence in their AI skills.",
-                "It's also a great read for anyone curious about how AI actually works.",
               ],
             },
             {
               title: "Who it's not for",
               items: [
                 "This book won't help you remove software development, or the developers doing it, from the product lifecycle.",
-                "If you'd rather not think about the how and just get the result, this book is not for you.",
               ],
             },
           ]}
@@ -125,9 +126,8 @@ export default function BookPage() {
             seniors.
           </p>
           <p>
-            But most importantly, I have witnessed firsthand what AI hype does to one's sense of
-            self and motivation. I gathered what I learned over the years and I hope that this
-            book will allow me to spread this knowledge further than my 1-1s can.
+            But most importantly, I want people to find their footing in AI just like I did mine,
+            stop being afraid of it, and use it deliberately and only when it makes sense.
           </p>
         </About>
       </Section>
@@ -157,7 +157,8 @@ export default function BookPage() {
             },
             {
               question: "Is this book anti-AI?",
-              answer: "The book is neither pro nor anti AI. It's the sane middle ground in between.",
+              answer:
+                "The book is neither pro nor anti AI. I'm a strong believer that high-quality software can only be created by people who have the autonomy to choose how they do it.",
             },
             {
               question: "Do I need a specific language or AI tool?",
