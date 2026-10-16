@@ -72,11 +72,6 @@ export function Layout({
         <Style />
       </head>
       <body class={styles.global}>
-        {!hideBanner && (
-          <a href="/grounded-ai" class={styles.bookBanner}>
-            I am writing a book! <span class={styles.bannerMore}>Click here</span>
-          </a>
-        )}
         {!hideHeader && (
           <header class={styles.header}>
             <a href="/" class={styles.logo}>

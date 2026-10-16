@@ -1,7 +1,6 @@
 import app from '../src'
-import { mkdir, writeFile, cp, readdir, stat, copyFile } from 'fs/promises'
+import { mkdir, writeFile, cp, readdir, copyFile } from 'fs/promises'
 import { getArticlesByPubDate } from 'lib/content'
-import { BOOK } from '../src/features/grounded-ai/config'
 import { generateOgImage } from 'lib/og'
 import PageNotFound from 'theme/PageNotFound'
 import { join, relative, dirname } from 'path'
@@ -53,15 +52,7 @@ async function copyImages(sourceDir: string, destDir: string) {
 
     await writeFile(`./build/404-page.html`, await PageNotFound().toString())
 
-    // Build the Grounded AI preorder landing page
-    const bookPage = await app.request(BOOK.path)
-    await mkdir(`./build${BOOK.path}`, { recursive: true })
-    await writeFile(`./build${BOOK.path}/index.html`, await bookPage.text())
 
-    // Build the refund policy page
-    const refundPolicyPage = await app.request(BOOK.refundPolicyUrl)
-    await mkdir(`./build${BOOK.refundPolicyUrl}`, { recursive: true })
-    await writeFile(`./build${BOOK.refundPolicyUrl}/index.html`, await refundPolicyPage.text())
 
     // Build blog list page
     const blogPage = await app.request('/blog')
