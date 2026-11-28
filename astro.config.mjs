@@ -55,6 +55,9 @@ export default defineConfig({
 			// Recommended with route caching: the edit pill loads client-side,
 			// so cached pages stay identical for every visitor.
 			toolbar: "client",
+			// Admin UI uses system fonts: no Google Fonts download at build time
+			// (it made CI builds flaky), matching the public site's font stack.
+			fonts: false,
 		}),
 	],
 	devToolbar: { enabled: false },
