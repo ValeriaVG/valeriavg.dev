@@ -1,0 +1,11 @@
+---
+/** The `talkList` ("Engagements") Portable Text block, defined in plugins/site-blocks. */
+import Talks from "../Talks.astro";
+
+interface Props {
+	node: { _type: "talkList"; _key: string; title?: string; intro?: string };
+}
+const { node } = Astro.props;
+---
+
+<Talks title={node.title || "Speaking"} intro={node.intro} />

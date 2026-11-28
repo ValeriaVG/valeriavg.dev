@@ -177,6 +177,11 @@
 					"searchable": true
 				},
 				{
+					"slug": "hide_title",
+					"label": "Hide title (when the page starts with a hero)",
+					"type": "boolean"
+				},
+				{
 					"slug": "content",
 					"label": "Content",
 					"type": "portableText",

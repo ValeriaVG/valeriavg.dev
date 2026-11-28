@@ -18,16 +18,17 @@ export default defineConfig({
 	// Every public route gets an explicit rule (see EmDash "Route Caching").
 	cache: { provider: cacheCloudflare() },
 	routeRules: {
-		"/": { maxAge: DAY, swr: DAY, tags: ["posts", "talks", "all"] },
+		// Pages (home included) can embed article and engagement lists.
+		"/": { maxAge: DAY, swr: DAY, tags: ["pages", "posts", "talks", "all"] },
 		"/[slug]": { maxAge: DAY, swr: DAY, tags: ["posts", "all"] },
 		"/blog/[...page]": { maxAge: DAY, swr: DAY, tags: ["posts", "all"] },
 		"/tags/[tag]/[...page]": { maxAge: DAY, swr: DAY, tags: ["posts", "emdash:taxonomy:tag", "all"] },
-		"/pages/[slug]": { maxAge: DAY, swr: DAY, tags: ["pages", "all"] },
+		"/pages/[slug]": { maxAge: DAY, swr: DAY, tags: ["pages", "posts", "talks", "all"] },
 		"/og/[slug].png": { maxAge: DAY, swr: DAY, tags: ["posts", "all"] },
 		"/feed.xml": { maxAge: DAY, swr: DAY, tags: ["posts", "all"] },
 		"/sitemap.xml": { maxAge: DAY, swr: DAY, tags: ["posts", "pages", "all"] },
 		"/sitemap-[collection].xml": { maxAge: DAY, swr: DAY, tags: ["posts", "pages", "all"] },
-		"/sitemap-pages.xml": { maxAge: DAY, swr: DAY, tags: ["posts", "emdash:taxonomy:tag", "all"] },
+		"/sitemap-pages.xml": { maxAge: DAY, swr: DAY, tags: ["posts", "pages", "emdash:taxonomy:tag", "all"] },
 	},
 	image: {
 		layout: "constrained",

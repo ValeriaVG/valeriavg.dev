@@ -11,6 +11,7 @@ export interface Page {
   status: string;
   title: string;
   content?: PortableTextBlock[];
+  hide_title?: boolean;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

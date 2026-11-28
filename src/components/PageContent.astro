@@ -1,0 +1,78 @@
+---
+/**
+ * Portable Text for pages: rich text plus the page-building blocks (hero,
+ * article list, engagements, newsletter) and the blocks posts use.
+ */
+import { PortableText } from "emdash/ui";
+import Code from "./blocks/Code.astro";
+import Hero from "./blocks/Hero.astro";
+import HtmlBlock from "./blocks/HtmlBlock.astro";
+import InteractiveDemo from "./blocks/InteractiveDemo.astro";
+import Link from "./blocks/Link.astro";
+import NewsletterBlock from "./blocks/NewsletterBlock.astro";
+import PostList from "./blocks/PostList.astro";
+import TalkList from "./blocks/TalkList.astro";
+
+interface Props {
+	value: unknown[];
+	/** Extra attributes for the wrapper, e.g. visual-editing refs (`{...page.edit.content}`). */
+	[attr: string]: unknown;
+}
+
+const { value, class: className, ...attrs } = Astro.props;
+---
+
+<link rel="stylesheet" href="/vendor/github-dim.css" />
+<div class:list={["page-content", className]} {...attrs}>
+	<PortableText
+		value={value as never}
+		components={{
+			type: {
+				code: Code,
+				htmlBlock: HtmlBlock,
+				interactiveDemo: InteractiveDemo,
+				hero: Hero,
+				postList: PostList,
+				talkList: TalkList,
+				newsletter: NewsletterBlock,
+			},
+			mark: { link: Link },
+		}}
+	/>
+</div>
+
+<style>
+	/* Rich text between blocks: same measure as the sections around it. */
+	.page-content > :global(:is(h1, h2, h3, p, ul, ol, blockquote, pre)) {
+		max-width: 48rem;
+		margin-left: auto;
+		margin-right: auto;
+	}
+	.page-content > :global(h2) {
+		font-size: 2.25rem;
+		font-weight: 600;
+		margin-top: 4rem;
+		margin-bottom: 2rem;
+		line-height: 1.2;
+		letter-spacing: -0.015em;
+
+		@media (max-width: 768px) {
+			font-size: 2rem;
+			margin-bottom: 1.75rem;
+		}
+		@media (max-width: 640px) {
+			margin-top: 3rem;
+		}
+	}
+	.page-content > :global(p) {
+		font-size: 1.125rem;
+		line-height: 1.8;
+
+		@media (max-width: 768px) {
+			font-size: 1.0625rem;
+		}
+		@media (max-width: 640px) {
+			font-size: 1rem;
+		}
+	}
+</style>

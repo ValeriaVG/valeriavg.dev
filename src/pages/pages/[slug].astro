@@ -1,12 +1,15 @@
 ---
-/** Standalone CMS pages at /pages/:slug (none yet; kept for future use). */
+/** CMS pages at /pages/:slug, built from rich text and blocks. "home" is served at /. */
 import { decodeSlug, getEmDashEntry } from "emdash";
 import Layout from "../../layouts/Layout.astro";
-import PostContent from "../../components/PostContent.astro";
+import PageContent from "../../components/PageContent.astro";
+import { HOME_SLUG } from "../../lib/home-defaults";
 import { SITE_URL } from "../../lib/site";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
+// Keep the query: the admin's preview links (/pages/home?_preview=…) must still preview.
+if (slug === HOME_SLUG) return Astro.redirect("/" + Astro.url.search, Astro.url.searchParams.has("_preview") ? 302 : 301);
 const { entry: page, cacheHint } = await getEmDashEntry("pages", slug);
 if (!page) return Astro.rewrite("/404");
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
@@ -14,7 +17,7 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 <Layout title={page.data.title} canonical={`${SITE_URL}/pages/${slug}`} content={{ collection: "pages", id: page.data.id, slug }}>
 	<main>
-		<h1>{page.data.title}</h1>
-		<PostContent value={page.data.content ?? []} />
+		{!page.data.hide_title && <h1 {...page.edit.title}>{page.data.title}</h1>}
+		<PageContent value={page.data.content ?? []} {...page.edit.content} />
 	</main>
 </Layout>

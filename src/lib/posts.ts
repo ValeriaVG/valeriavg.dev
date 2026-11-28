@@ -1,4 +1,4 @@
-import { getEmDashCollection, getTermsForEntries } from "emdash";
+import { getEmDashCollection, getTermsForEntries, type EditProxy } from "emdash";
 
 export interface PostSummary {
 	slug: string;
@@ -6,6 +6,8 @@ export interface PostSummary {
 	summary: string;
 	date: Date;
 	tags: { slug: string; label: string }[];
+	/** Visual-editing attributes; spread `{...post.edit.title}` etc. (no-op for visitors). */
+	edit: EditProxy;
 }
 
 type CacheHint = Parameters<NonNullable<typeof Astro.cache>["set"]>[0];
@@ -33,6 +35,7 @@ export async function getPublishedPosts(options: { tag?: string } = {}) {
 			summary: p.data.excerpt ?? "",
 			date: p.data.publishedAt!,
 			tags: (tagsByEntry.get(p.data.id) ?? []).map((t) => ({ slug: t.slug, label: t.label })),
+			edit: p.edit,
 		}));
 	return { posts, cacheHint: cacheHint as CacheHint };
 }

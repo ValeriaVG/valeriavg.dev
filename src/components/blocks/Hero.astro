@@ -1,0 +1,135 @@
+---
+/**
+ * The `hero` Portable Text block (defined in plugins/site-blocks): a round
+ * image, optionally with a small badge on its corner, next to a short intro.
+ */
+interface Props {
+	node: { _type: "hero"; _key: string; image?: string; alt?: string; badge?: string; badgeAlt?: string; eyebrow?: string; text?: string };
+}
+const { node } = Astro.props;
+
+/** Media picker values are URLs; serve EmDash's internal file URLs from /media. */
+const src = (url?: string) => url?.replace("/_emdash/api/media/file/", "/media/");
+const lines = (node.text ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
+---
+
+<section class="hero">
+	<div class="heroContent">
+		{
+			node.image && (
+				<div class="heroImageWrapper">
+					<img src={src(node.image)} alt={node.alt ?? ""} class="heroImage" />
+					{node.badge && <img src={src(node.badge)} alt={node.badgeAlt ?? ""} class="heroLogo" />}
+				</div>
+			)
+		}
+		<div class="heroText">
+			{node.eyebrow && <p class="heroGreeting">{node.eyebrow}</p>}
+			{lines.map((line) => <p class="heroSubtitle">{line}</p>)}
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero {
+    margin: 1rem auto 2rem;
+    max-width: 48rem;
+
+    @media (max-width: 640px) {
+      margin: 0.5rem auto 1.5rem;
+    }
+	}
+	.heroContent {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      gap: 1.5rem;
+      text-align: left;
+    }
+	}
+	.heroImageWrapper {
+    flex-shrink: 0;
+    position: relative;
+
+    @media (max-width: 768px) {
+      order: -1;
+    }
+	}
+	.heroImage {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #f5f5f5;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+
+    @media (max-width: 768px) {
+      width: 180px;
+      height: 180px;
+    }
+
+    @media (max-width: 480px) {
+      width: 160px;
+      height: 160px;
+    }
+	}
+	.heroLogo {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: 3px solid #fff;
+
+    @media (max-width: 768px) {
+      width: 50px;
+      height: 50px;
+      padding: 6px;
+      bottom: 8px;
+      right: 8px;
+    }
+
+    @media (max-width: 480px) {
+      width: 45px;
+      height: 45px;
+      padding: 5px;
+      bottom: 5px;
+      right: 5px;
+    }
+	}
+	.heroText {
+    flex: 1;
+	}
+	.heroGreeting {
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0 0 0.75rem;
+    opacity: 0.6;
+    letter-spacing: 0.02em;
+
+    @media (max-width: 768px) {
+      font-size: 0.9375rem;
+    }
+	}
+	.heroSubtitle {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    margin: 0 0 0.5rem;
+    opacity: 0.7;
+
+    @media (max-width: 768px) {
+      font-size: 1.0625rem;
+    }
+
+    @media (max-width: 640px) {
+      font-size: 1rem;
+    }
+	}
+</style>
