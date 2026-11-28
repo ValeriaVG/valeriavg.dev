@@ -58,6 +58,7 @@ export function splitVenue(venue: string): [string, string | undefined] {
 /** schema.org node for a talk: PodcastEpisode for podcast panels, Event otherwise. */
 export function talkSchemaNode(talk: Talk) {
 	const [show, badge] = splitVenue(talk.venue);
+	const image = talk.image ? new URL(talk.image, SITE_URL).href : undefined;
 	if (talk.type === "Podcast panel") {
 		return {
 			"@type": "PodcastEpisode",
@@ -65,6 +66,7 @@ export function talkSchemaNode(talk: Talk) {
 			name: badge ? `${badge} - ${talk.title}` : talk.title,
 			datePublished: talk.date,
 			...(talk.externalUrl ? { url: talk.externalUrl } : {}),
+			...(image ? { image } : {}),
 			partOfSeries: { "@type": "PodcastSeries", name: show },
 			contributor: { "@id": PERSON_ID },
 		};
@@ -73,9 +75,17 @@ export function talkSchemaNode(talk: Talk) {
 		"@type": "Event",
 		"@id": `${SITE_URL}/#talk-${talk.id}`,
 		name: talk.title,
+		description: `${talk.type} by Valeria Viana Gusmao at ${talk.venue}.`,
+		...(image ? { image } : {}),
+		// Talks are single sessions: they end the day they start.
 		startDate: talk.date,
+		endDate: talk.date,
+		eventStatus: "https://schema.org/EventScheduled",
 		location: talk.venue,
+		// "LeadDev × H&M meetup, Stockholm" → "LeadDev × H&M"
+		organizer: { "@type": "Organization", name: show.replace(/\s+meetup$/i, "") },
 		performer: { "@id": PERSON_ID },
+		...(talk.externalUrl ? { url: talk.externalUrl } : {}),
 	};
 }
 
