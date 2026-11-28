@@ -20,34 +20,36 @@ export const LINKEDIN_URL = "https://www.linkedin.com/in/valeria-viana-gusmao-80
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const PERSON_ID = `${SITE_URL}/#person`;
 
-export const siteSchema = {
-	"@context": "https://schema.org",
-	"@graph": [
-		{
-			"@type": "WebSite",
-			"@id": WEBSITE_ID,
-			url: SITE_URL,
-			name: SITE_NAME,
-			description:
-				"Engineering leader, builder, occasional writer sharing insights on web development and software engineering.",
-			publisher: { "@id": PERSON_ID },
-			potentialAction: {
-				"@type": "SearchAction",
-				target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/tags/{search_term}` },
-				"query-input": "required name=search_term",
-			},
-		},
-		{
-			"@type": "Person",
-			"@id": PERSON_ID,
-			name: AUTHOR_NAME,
-			url: SITE_URL,
-			image: DEFAULT_IMAGE,
-			sameAs: [GITHUB_URL, LINKEDIN_URL],
-			jobTitle: "Engineering Leader",
-		},
-	],
+/** Evolution Exchange Nordics, the podcast Valeria appears on as a panelist. */
+export const PODCAST_URL = "https://shows.acast.com/evolution-exchange-nordics-podcast";
+export const JOB_TITLE = "Head of Web at Strawberry · CTO at Fynn";
+
+/** The site's author and publisher: every page's graph includes this node. */
+export const personNode = {
+	"@type": "Person",
+	"@id": PERSON_ID,
+	name: AUTHOR_NAME,
+	url: SITE_URL,
+	image: DEFAULT_IMAGE,
+	jobTitle: JOB_TITLE,
+	sameAs: [GITHUB_URL, LINKEDIN_URL, PODCAST_URL],
 };
+
+export const websiteNode = {
+	"@type": "WebSite",
+	"@id": WEBSITE_ID,
+	url: SITE_URL,
+	name: SITE_NAME,
+	description: "Writing on engineering leadership, AI-assisted development and building web software, from 18+ years in tech.",
+	inLanguage: "en",
+	publisher: { "@id": PERSON_ID },
+};
+
+/** One schema.org graph for a page: WebSite + Person, plus the page's own nodes. */
+export const siteGraph = (nodes: object[] = []) => ({
+	"@context": "https://schema.org",
+	"@graph": [websiteNode, personNode, ...nodes],
+});
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 

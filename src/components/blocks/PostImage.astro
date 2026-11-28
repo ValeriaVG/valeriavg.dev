@@ -1,0 +1,76 @@
+---
+/**
+ * Image blocks in post bodies. Like EmDash's own image block, but always with
+ * width/height (from the media library, passed in by PostContent as
+ * `_width`/`_height`), so images don't shift the layout while loading.
+ * EmDash's block switches to /_image transforms once it knows the
+ * dimensions, which needs Cloudflare Images (see src/lib/images.ts).
+ */
+import { imageSources } from "../../lib/images";
+import { mediaUrl } from "../../lib/site";
+
+interface Props {
+	node: {
+		alt?: string;
+		caption?: string;
+		title?: string;
+		alignment?: string;
+		link?: { href?: string; blank?: boolean } | string;
+		asset?: { _ref?: string; url?: string; src?: string; alt?: string; meta?: { storageKey?: string } };
+		width?: number;
+		height?: number;
+		_width?: number;
+		_height?: number;
+	};
+}
+const { node } = Astro.props;
+const src = mediaUrl({ ...node.asset, id: node.asset?._ref });
+const alt = node.alt ?? node.asset?.alt ?? "";
+const width = node.width ?? node._width;
+const height = node.height ?? node._height;
+const href = typeof node.link === "string" ? node.link : node.link?.href;
+const safeHref = href && /^(https?:\/\/|\/|#)/.test(href) ? href : undefined;
+const blank = typeof node.link === "object" && node.link?.blank && !safeHref?.startsWith("#");
+// The post body column is 48rem minus padding: at most 720px wide.
+const sources = width ? imageSources(src, [Math.min(width, 720)]) : [];
+---
+
+{
+	src && (
+		<figure class:list={["post-image", node.alignment && `post-image--${node.alignment}`]}>
+			{safeHref ? (
+				<a href={safeHref} target={blank ? "_blank" : undefined} rel={blank ? "noopener noreferrer" : undefined}>
+					<picture>
+						{sources.map((s) => <source type={s.type} srcset={s.srcset} sizes="(max-width: 768px) 100vw, 720px" />)}
+						<img src={src} alt={alt} title={node.title} width={width} height={height} loading="lazy" decoding="async" />
+					</picture>
+				</a>
+			) : (
+				<picture>
+					{sources.map((s) => <source type={s.type} srcset={s.srcset} sizes="(max-width: 768px) 100vw, 720px" />)}
+					<img src={src} alt={alt} title={node.title} width={width} height={height} loading="lazy" decoding="async" />
+				</picture>
+			)}
+			{node.caption && <figcaption>{node.caption}</figcaption>}
+		</figure>
+	)
+}
+
+<style>
+	.post-image {
+		margin: 1.5rem 0;
+	}
+	.post-image picture {
+		display: block;
+	}
+	.post-image img {
+		max-width: 100%;
+		height: auto;
+	}
+	figcaption {
+		color: #666;
+		text-align: center;
+		margin-top: 0.5rem;
+		font-size: 0.875rem;
+	}
+</style>

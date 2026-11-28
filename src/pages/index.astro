@@ -7,6 +7,7 @@ import Layout from "../layouts/Layout.astro";
 import PageContent from "../components/PageContent.astro";
 import { getHome } from "../lib/home";
 import { HOME_DESCRIPTION, HOME_SLUG } from "../lib/home-defaults";
+import { blockSchema } from "../lib/talks";
 
 const { entry, title, content, cacheHint } = await getHome();
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
@@ -16,6 +17,7 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 	markdownUrl="/index.md"
 	title={title}
 	description={HOME_DESCRIPTION}
+	schema={await blockSchema(content)}
 	hideHeader
 	content={entry ? { collection: "pages", id: entry.data.id, slug: HOME_SLUG } : undefined}
 >

@@ -1,5 +1,5 @@
 import { getEmDashCollection, type EditProxy } from "emdash";
-import { mediaUrl } from "./site";
+import { mediaUrl, PERSON_ID, SITE_URL } from "./site";
 
 export interface Talk {
 	id: string;
@@ -47,4 +47,44 @@ export function formatTalkDate(date: string): string {
 		year: "numeric",
 		timeZone: "UTC",
 	});
+}
+
+/** venue "Show Name, Episode Badge" → [show, badge] */
+export function splitVenue(venue: string): [string, string | undefined] {
+	const i = venue.indexOf(", ");
+	return i === -1 ? [venue, undefined] : [venue.slice(0, i), venue.slice(i + 2)];
+}
+
+/** schema.org node for a talk: PodcastEpisode for podcast panels, Event otherwise. */
+export function talkSchemaNode(talk: Talk) {
+	const [show, badge] = splitVenue(talk.venue);
+	if (talk.type === "Podcast panel") {
+		return {
+			"@type": "PodcastEpisode",
+			"@id": `${SITE_URL}/#episode-${talk.id}`,
+			name: badge ? `${badge} - ${talk.title}` : talk.title,
+			datePublished: talk.date,
+			...(talk.externalUrl ? { url: talk.externalUrl } : {}),
+			partOfSeries: { "@type": "PodcastSeries", name: show },
+			contributor: { "@id": PERSON_ID },
+		};
+	}
+	return {
+		"@type": "Event",
+		"@id": `${SITE_URL}/#talk-${talk.id}`,
+		name: talk.title,
+		startDate: talk.date,
+		location: talk.venue,
+		performer: { "@id": PERSON_ID },
+	};
+}
+
+/**
+ * schema.org nodes for the blocks on a page, merged into its JSON-LD graph by
+ * the layout: the talks, when the page has an Engagements (talkList) block.
+ */
+export async function blockSchema(content: unknown): Promise<object[]> {
+	if (!Array.isArray(content) || !content.some((b) => b?._type === "talkList")) return [];
+	const { talks } = await getTalks();
+	return talks.map(talkSchemaNode);
 }

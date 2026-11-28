@@ -6,7 +6,8 @@ import Info from "../components/Info.astro";
 import Newsletter from "../components/Newsletter.astro";
 import PostContent from "../components/PostContent.astro";
 import PostList from "../components/PostList.astro";
-import { getPublishedPosts } from "../lib/posts";
+import { getPublishedPosts, relatedPosts } from "../lib/posts";
+import { firstParagraph, metaDescription, postModified } from "../lib/seo";
 import { mediaUrl, SITE_URL } from "../lib/site";
 
 const slug = decodeSlug(Astro.params.slug);
@@ -18,27 +19,29 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 const tags = (post.data.terms?.tag ?? []).map((t) => ({ slug: t.slug, label: t.label }));
 const date: Date = post.data.publishedAt;
+const modified = postModified({ slug, publishedAt: date, updated: post.data.updated, updatedAt: post.data.updatedAt });
+const description = metaDescription(post.data.excerpt || firstParagraph(post.data.content));
 const quoteImage = mediaUrl(post.data.featured_image);
-// Absolute URL on the host serving this page: media lives in this site's
-// library, so it must not point at another deployment (e.g. preview vs live).
-const ogImage = quoteImage ? new URL(`/og/${slug}.png`, Astro.url.origin).href : undefined;
+// Every post has a share image: its quote image, or a rendered title card
+// (src/pages/og/[slug].png.ts). Absolute URL on the host serving this page,
+// so it never points at another deployment (e.g. preview vs live).
+const ogImage = new URL(`/og/${slug}.png`, Astro.url.origin).href;
 
-// Up to 3 other posts sharing a tag (legacy getRelatedArticles)
+// 3 other posts: most shared tags first, then the newest
 const { posts, cacheHint: listHint } = await getPublishedPosts();
 if (Astro.cache?.enabled) Astro.cache.set(listHint);
-const tagSlugs = new Set(tags.map((t) => t.slug));
-const related = posts.filter((p) => p.slug !== slug && p.tags.some((t) => tagSlugs.has(t.slug))).slice(0, 3);
+const related = relatedPosts(posts, slug, tags.map((t) => t.slug));
 ---
 
 <Layout
 	markdownUrl={`/${slug}.md`}
 	title={post.data.title}
-	description={post.data.excerpt ?? ""}
+	description={description}
 	canonical={`${SITE_URL}/${slug}`}
 	image={ogImage}
 	type="article"
 	publishedTime={date.toISOString()}
-	modifiedTime={(post.data.updatedAt ?? date).toISOString()}
+	modifiedTime={modified.toISOString()}
 	tags={tags.map((t) => t.slug)}
 	content={{ collection: "posts", id: post.data.id, slug }}
 >

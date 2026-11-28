@@ -1,10 +1,13 @@
 import { getEmDashCollection, getTermsForEntries, type EditProxy } from "emdash";
+import { postModified } from "./seo";
 
 export interface PostSummary {
 	slug: string;
 	title: string;
 	summary: string;
 	date: Date;
+	/** Last real change (see postModified) */
+	modified: Date;
 	tags: { slug: string; label: string }[];
 	/** Visual-editing attributes; spread `{...post.edit.title}` etc. (no-op for visitors). */
 	edit: EditProxy;
@@ -34,10 +37,25 @@ export async function getPublishedPosts(options: { tag?: string } = {}) {
 			title: p.data.title,
 			summary: p.data.excerpt ?? "",
 			date: p.data.publishedAt!,
+			modified: postModified({ slug: p.id, publishedAt: p.data.publishedAt!, updated: p.data.updated, updatedAt: p.data.updatedAt }),
 			tags: (tagsByEntry.get(p.data.id) ?? []).map((t) => ({ slug: t.slug, label: t.label })),
 			edit: p.edit,
 		}));
 	return { posts, cacheHint: cacheHint as CacheHint };
+}
+
+/**
+ * Up to `count` other posts: those sharing the most tags first, newest first
+ * among equals, then the newest remaining posts to fill the list.
+ */
+export function relatedPosts(posts: PostSummary[], slug: string, tagSlugs: string[], count = 3) {
+	const tags = new Set(tagSlugs);
+	return posts
+		.filter((p) => p.slug !== slug)
+		.map((p, i) => ({ p, i, shared: p.tags.filter((t) => tags.has(t.slug)).length }))
+		.sort((a, b) => b.shared - a.shared || a.i - b.i)
+		.slice(0, count)
+		.map(({ p }) => p);
 }
 
 export const PAGE_SIZE = 3;

@@ -3,13 +3,23 @@
  * The `hero` Portable Text block (defined in plugins/site-blocks): a round
  * image, optionally with a small badge on its corner, next to a short intro.
  */
+import { imageSources } from "../../lib/images";
+
 interface Props {
 	node: { _type: "hero"; _key: string; image?: string; alt?: string; badge?: string; badgeAlt?: string; eyebrow?: string; text?: string };
 }
 const { node } = Astro.props;
 
+// The first hero's small line is the page's <h1> unless the page already
+// shows its own title (pages set locals.h1Rendered before rendering content).
+const locals = Astro.locals as { h1Rendered?: boolean };
+const asH1 = Boolean(node.eyebrow) && !locals.h1Rendered;
+if (asH1) locals.h1Rendered = true;
+
 /** Media picker values are URLs; serve EmDash's internal file URLs from /media. */
 const src = (url?: string) => url?.replace("/_emdash/api/media/file/", "/media/");
+// Shown at 240px (180px / 160px on small screens): the largest image above the fold.
+const heroSources = imageSources(src(node.image), [160, 180, 240]);
 const lines = (node.text ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
 ---
 
@@ -18,13 +28,16 @@ const lines = (node.text ?? "").split("\n").map((l) => l.trim()).filter(Boolean)
 		{
 			node.image && (
 				<div class="heroImageWrapper">
-					<img src={src(node.image)} alt={node.alt ?? ""} class="heroImage" />
-					{node.badge && <img src={src(node.badge)} alt={node.badgeAlt ?? ""} class="heroLogo" />}
+					<picture>
+						{heroSources.map((s) => <source type={s.type} srcset={s.srcset} sizes="(max-width: 480px) 160px, (max-width: 768px) 180px, 240px" />)}
+						<img src={src(node.image)} alt={node.alt ?? ""} class="heroImage" width="240" height="240" loading="eager" fetchpriority="high" decoding="async" />
+					</picture>
+					{node.badge && <img src={src(node.badge)} alt={node.badgeAlt ?? ""} class="heroLogo" width="60" height="60" />}
 				</div>
 			)
 		}
 		<div class="heroText">
-			{node.eyebrow && <p class="heroGreeting">{node.eyebrow}</p>}
+			{node.eyebrow && (asH1 ? <h1 class="heroGreeting">{node.eyebrow}</h1> : <p class="heroGreeting">{node.eyebrow}</p>)}
 			{lines.map((line) => <p class="heroSubtitle">{line}</p>)}
 		</div>
 	</div>
@@ -49,6 +62,9 @@ const lines = (node.text ?? "").split("\n").map((l) => l.trim()).filter(Boolean)
       gap: 1.5rem;
       text-align: left;
     }
+	}
+	.heroImageWrapper picture {
+    display: block;
 	}
 	.heroImageWrapper {
     flex-shrink: 0;
@@ -109,6 +125,7 @@ const lines = (node.text ?? "").split("\n").map((l) => l.trim()).filter(Boolean)
 	}
 	.heroGreeting {
     font-size: 1rem;
+    line-height: inherit;
     font-weight: 500;
     margin: 0 0 0.75rem;
     opacity: 0.6;

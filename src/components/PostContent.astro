@@ -1,9 +1,12 @@
 ---
+import { getEditMeta } from "emdash";
+import { getDb } from "emdash/runtime";
 import { PortableText } from "emdash/ui";
 import Code from "./blocks/Code.astro";
 import HtmlBlock from "./blocks/HtmlBlock.astro";
 import InteractiveDemo from "./blocks/InteractiveDemo.astro";
 import Link from "./blocks/Link.astro";
+import PostImage from "./blocks/PostImage.astro";
 
 interface Props {
 	value: unknown[];
@@ -12,14 +15,34 @@ interface Props {
 }
 
 const { value, ...attrs } = Astro.props;
+// The page title is the only <h1>: headings written as "#" in the body render
+// as <h2>. Not while visual editing (getEditMeta), where the editor needs the
+// original value.
+const editing = Boolean(getEditMeta(value));
+type Block = { _type?: string; style?: string; asset?: { _ref?: string } };
+let blocks = editing
+	? value
+	: (value as Block[]).map((b) => (b?._type === "block" && b.style === "h1" ? { ...b, style: "h2" } : b));
+
+// Image blocks don't store their size; take it from the media library.
+const imageIds = editing ? [] : (blocks as Block[]).filter((b) => b?._type === "image" && b.asset?._ref).map((b) => b.asset!._ref!);
+if (imageIds.length) {
+	const db = await getDb();
+	const rows = await db.selectFrom("media").select(["id", "width", "height"]).where("id", "in", imageIds).execute();
+	const size = new Map(rows.map((r) => [r.id, r]));
+	blocks = (blocks as Block[]).map((b) => {
+		const s = b?._type === "image" ? size.get(b.asset?._ref ?? "") : undefined;
+		return s?.width && s.height ? { ...b, _width: s.width, _height: s.height } : b;
+	});
+}
 ---
 
 <link rel="stylesheet" href="/vendor/github-dim.css" />
 <div class="post-content" {...attrs}>
 	<PortableText
-		value={value as never}
+		value={blocks as never}
 		components={{
-			type: { code: Code, htmlBlock: HtmlBlock, interactiveDemo: InteractiveDemo },
+			type: { code: Code, htmlBlock: HtmlBlock, interactiveDemo: InteractiveDemo, image: PostImage },
 			mark: { link: Link },
 		}}
 	/>
