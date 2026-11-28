@@ -4,6 +4,9 @@
 	// VVG account, same as the legacy valeriavg-dev Worker
 	"account_id": "ad211ef1f2ac4c66ad8558cb80872459",
 	"main": "./src/worker.ts",
+	// valeriavg.dev serves this Worker (switched from the legacy valeriavg-dev
+	// Worker on 2026-11-28; rollback = point the custom domain back at it).
+	"routes": [{ "pattern": "valeriavg.dev", "custom_domain": true }],
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
 	"d1_databases": [
