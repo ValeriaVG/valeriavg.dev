@@ -218,11 +218,52 @@ async function toPortableText(body: string, slug: string, postDir: string) {
 			if (b._type === "image" && b.asset?.url && !b.asset._ref) {
 				const media = await upload(b.asset.url, b.alt, postDir);
 				b.asset = { _ref: media.id, url: media.url };
+				// The legacy site served ./img.png at /<slug>/img.png; keep that URL working.
+				if (b.asset.url && !String(block.asset?.url ?? "").startsWith("http")) {
+					legacyMedia.set(`/${slug}/${path.basename(String((block as any).asset.url))}`, media.url);
+				}
 			}
 			blocks.push(b);
 		}
 	}
 	return blocks;
+}
+
+// ---------------------------------------------------------------------------
+// Redirects for legacy in-post image URLs (/<slug>/<file>.png → /media/<key>)
+// ---------------------------------------------------------------------------
+
+const legacyMedia = new Map<string, string>();
+
+/** EmDash media URL → the site's friendly /media/<key> path. */
+const friendlyMediaPath = (url: string) => url.replace(/^.*\/_emdash\/api\/media\/file\//, "/media/");
+
+async function createLegacyRedirects() {
+	if (DRY_RUN || legacyMedia.size === 0) return 0;
+	const list = await http.fetch(new Request(`${BASE_URL}/_emdash/api/redirects?limit=100&group=${encodeURIComponent("Legacy media")}`));
+	if (!list.ok) throw new Error(`Listing redirects failed (${list.status}): ${await list.text()}`);
+	const existing = new Map<string, { id: string; destination: string }>(
+		((await list.json()) as { data: { items: Array<{ id: string; source: string; destination: string }> } }).data.items.map(
+			(r) => [r.source, r] as const,
+		),
+	);
+	let created = 0;
+	for (const [source, url] of legacyMedia) {
+		const destination = friendlyMediaPath(url);
+		const current = existing.get(source);
+		if (current?.destination === destination) continue;
+		const res = await http.fetch(
+			new Request(`${BASE_URL}/_emdash/api/redirects${current ? `/${current.id}` : ""}`, {
+				method: current ? "PUT" : "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ source, destination, type: 301, groupName: "Legacy media" }),
+			}),
+		);
+		if (!res.ok) throw new Error(`Redirect ${source} failed (${res.status}): ${await res.text()}`);
+		console.log(`  ↪ ${source} → ${destination}`);
+		created++;
+	}
+	return created;
 }
 
 // ---------------------------------------------------------------------------
@@ -273,6 +314,23 @@ async function existingSlugs(collection: string) {
 	return slugs;
 }
 
+/**
+ * For a post that's already imported, find where its local legacy images
+ * ended up (matching the Markdown image alt text to the stored image block),
+ * so their old URLs can be redirected without uploading anything again.
+ */
+async function mapExistingImages(id: string, slug: string, body: string) {
+	const local = [...body.matchAll(/!\[([^\]]*)\]\((\.\/[^)\s]+)\)/g)];
+	if (!local.length || DRY_RUN) return;
+	const item = (await client.get("posts", id, { raw: true })) as unknown as { data: { content?: Array<Record<string, any>> } };
+	const images = (item.data.content ?? []).filter((b) => b._type === "image");
+	for (const [, alt, src] of local) {
+		const block = images.find((b) => b.alt === alt);
+		if (block?.asset?.url) legacyMedia.set(`/${slug}/${path.basename(src)}`, block.asset.url);
+		else warn(`${slug}: no stored image found for legacy ${src}`);
+	}
+}
+
 async function importPosts() {
 	const entries = await readdir(CONTENT_DIR);
 	const existing = DRY_RUN ? new Map<string, string>() : await existingSlugs("posts");
@@ -290,6 +348,7 @@ async function importPosts() {
 		const existingId = existing.get(slug);
 		if (existingId && !REPLACE) {
 			console.log("  exists, skipped");
+			await mapExistingImages(existingId, slug, body);
 			continue;
 		}
 
@@ -386,5 +445,6 @@ async function importTalks() {
 console.log(`${DRY_RUN ? "[dry run] " : ""}Importing into ${BASE_URL}\n`);
 const posts = ONLY === "talks" ? 0 : await importPosts();
 const talks = ONLY === "posts" ? 0 : await importTalks();
-console.log(`\nDone: ${posts} posts, ${talks} talks, ${uploaded.size} media files.`);
+const redirects = await createLegacyRedirects();
+console.log(`\nDone: ${posts} posts, ${talks} talks, ${uploaded.size} media files, ${redirects} redirects.`);
 if (warnings.length) console.log(`\n${warnings.length} warning(s):\n${warnings.map((w) => `- ${w}`).join("\n")}`);

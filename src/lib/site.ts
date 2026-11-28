@@ -57,8 +57,10 @@ export const jsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u
 export function mediaUrl(img: unknown): string | undefined {
 	if (!img || typeof img !== "object") return undefined;
 	const i = img as { src?: string; url?: string; id?: string; meta?: { storageKey?: string } };
-	if (i.src) return i.src;
-	if (i.url) return i.url;
-	const key = i.meta?.storageKey ?? i.id;
-	return key ? `/_emdash/api/media/file/${key.split("/").map(encodeURIComponent).join("/")}` : undefined;
+	const key = i.meta?.storageKey;
+	if (key) return `/media/${encodeURIComponent(key)}`;
+	const url = i.src ?? i.url;
+	// Older values may carry EmDash's internal URL; serve them from /media too.
+	if (url?.startsWith("/_emdash/api/media/file/")) return url.replace("/_emdash/api/media/file/", "/media/");
+	return url ?? (i.id ? `/media/${encodeURIComponent(i.id)}` : undefined);
 }

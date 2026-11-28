@@ -39,7 +39,9 @@ export default defineConfig({
 		preact({ include: ["**/src/demos/**/*.tsx"] }),
 		emdash({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
-			storage: r2({ binding: "MEDIA" }),
+			// Media is served at /media/<key> (src/pages/media/[...key].ts) instead
+			// of EmDash's internal /_emdash/api/media/file/<key>.
+			storage: r2({ binding: "MEDIA", publicUrl: "/media" }),
 			plugins: [
 				siteBlocks(),
 				// Magic links, invites, account recovery. Sends through Cloudflare
