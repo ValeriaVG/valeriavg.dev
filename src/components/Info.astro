@@ -1,0 +1,36 @@
+---
+import { shortDate } from "../lib/site";
+interface Props {
+	tags: { slug: string; label: string }[];
+	date: Date;
+}
+const { tags, date } = Astro.props;
+---
+
+<section class="info">
+	<span>
+		{tags.map((tag, i) => <>{i > 0 && ", "}<a href={`/tags/${tag.slug}`}>#{tag.slug}</a></>)}
+	</span>
+	<span class="date"><time datetime={date.toISOString()}>{shortDate(date)}</time></span>
+</section>
+
+<style>
+	.info {
+		display: flex;
+		flex-direction: column-reverse;
+		margin-bottom: 2rem;
+	}
+	.date {
+		font-size: 0.8rem;
+		opacity: 0.75;
+		padding: 0.25rem 0;
+	}
+	@media screen and (min-width: 800px) {
+		.info {
+			flex-direction: row;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 1rem;
+		}
+	}
+</style>

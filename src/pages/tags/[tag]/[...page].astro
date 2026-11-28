@@ -1,0 +1,32 @@
+---
+/** /tags/:tag and /tags/:tag/N, 3 posts per page. */
+import Layout from "../../../layouts/Layout.astro";
+import Pagination from "../../../components/Pagination.astro";
+import PostList from "../../../components/PostList.astro";
+import { getPublishedPosts, paginate, parsePage } from "../../../lib/posts";
+import { SITE_URL } from "../../../lib/site";
+
+const tag = Astro.params.tag ?? "";
+if (Astro.params.page === "1") return Astro.redirect(`/tags/${tag}`, 301);
+const page = parsePage(Astro.params.page);
+const { posts, cacheHint } = await getPublishedPosts({ tag });
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const paginated = posts.length ? paginate(posts, page) : null;
+if (!paginated) return Astro.rewrite("/404");
+
+const baseUrl = `/tags/${tag}`;
+const url = (n: number) => `${SITE_URL}${baseUrl}/${n}`;
+---
+
+<Layout
+	title={`#${tag}`}
+	description={`Blog posts about ${tag}`}
+	canonical={`${SITE_URL}${baseUrl}`}
+	prev={page > 1 ? url(page - 1) : undefined}
+	next={page < paginated.totalPages ? url(page + 1) : undefined}
+>
+	<main>
+		<PostList posts={paginated.items} />
+		<Pagination current={page} total={paginated.totalPages} baseUrl={baseUrl} />
+	</main>
+</Layout>

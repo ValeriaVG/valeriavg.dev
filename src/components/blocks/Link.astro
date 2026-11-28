@@ -1,0 +1,11 @@
+---
+/** External links open in a new tab, like the legacy Markdown renderer did. */
+interface Props {
+	node: { markDef: { href: string; blank?: boolean; title?: string } };
+}
+const { href = "", blank, title } = Astro.props.node?.markDef ?? {};
+const safe = /^(https?:|mailto:|\/|#)/i.test(href) ? href : "#";
+const external = /^https?:/i.test(safe) || blank;
+---
+
+<a href={safe} title={title} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}><slot /></a>

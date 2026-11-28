@@ -1,0 +1,20 @@
+---
+/** Standalone CMS pages at /pages/:slug (none yet; kept for future use). */
+import { decodeSlug, getEmDashEntry } from "emdash";
+import Layout from "../../layouts/Layout.astro";
+import PostContent from "../../components/PostContent.astro";
+import { SITE_URL } from "../../lib/site";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+const { entry: page, cacheHint } = await getEmDashEntry("pages", slug);
+if (!page) return Astro.rewrite("/404");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+---
+
+<Layout title={page.data.title} canonical={`${SITE_URL}/pages/${slug}`} content={{ collection: "pages", id: page.data.id, slug }}>
+	<main>
+		<h1>{page.data.title}</h1>
+		<PostContent value={page.data.content ?? []} />
+	</main>
+</Layout>

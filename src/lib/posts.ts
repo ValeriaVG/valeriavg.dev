@@ -1,0 +1,50 @@
+import { getEmDashCollection, getTermsForEntries } from "emdash";
+
+export interface PostSummary {
+	slug: string;
+	title: string;
+	summary: string;
+	date: Date;
+	tags: { slug: string; label: string }[];
+}
+
+type CacheHint = Parameters<NonNullable<typeof Astro.cache>["set"]>[0];
+
+/**
+ * All published posts, newest first, with their tags. The blog is small
+ * (tens of posts), so lists and pagination work on the full set in memory.
+ */
+export async function getPublishedPosts(options: { tag?: string } = {}) {
+	const { entries, cacheHint } = await getEmDashCollection("posts", {
+		...(options.tag ? { where: { tag: options.tag } } : {}),
+		orderBy: { published_at: "desc" },
+		limit: 1000,
+	});
+	const tagsByEntry = await getTermsForEntries(
+		"posts",
+		entries.map((p) => p.data.id),
+		"tag",
+	);
+	const posts: PostSummary[] = entries
+		.filter((p) => p.data.publishedAt)
+		.map((p) => ({
+			slug: p.id,
+			title: p.data.title,
+			summary: p.data.excerpt ?? "",
+			date: p.data.publishedAt!,
+			tags: (tagsByEntry.get(p.data.id) ?? []).map((t) => ({ slug: t.slug, label: t.label })),
+		}));
+	return { posts, cacheHint: cacheHint as CacheHint };
+}
+
+export const PAGE_SIZE = 3;
+
+/** Legacy pagination: 3 per page, null when the page is out of range. */
+export function paginate<T>(items: T[], page: number, pageSize = PAGE_SIZE) {
+	const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
+	if (!Number.isInteger(page) || page < 1 || page > totalPages) return null;
+	return { items: items.slice((page - 1) * pageSize, page * pageSize), totalPages };
+}
+
+/** Parse the optional "/N" rest param. Returns 1 for none, NaN for junk. */
+export const parsePage = (param: string | undefined) => (param ? Number(param) : 1);

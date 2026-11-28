@@ -1,0 +1,22 @@
+---
+import { PortableText } from "emdash/ui";
+import Code from "./blocks/Code.astro";
+import HtmlBlock from "./blocks/HtmlBlock.astro";
+import InteractiveDemo from "./blocks/InteractiveDemo.astro";
+import Link from "./blocks/Link.astro";
+
+interface Props {
+	value: unknown[];
+}
+---
+
+<link rel="stylesheet" href="/vendor/github-dim.css" />
+<div class="post-content">
+	<PortableText
+		value={Astro.props.value as never}
+		components={{
+			type: { code: Code, htmlBlock: HtmlBlock, interactiveDemo: InteractiveDemo },
+			mark: { link: Link },
+		}}
+	/>
+</div>

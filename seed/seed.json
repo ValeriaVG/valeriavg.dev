@@ -1,0 +1,339 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "valeriavg.dev",
+		"description": "Valeria Viana Gusmao's blog and speaking",
+		"author": "Valeria Viana Gusmao"
+	},
+	"settings": {
+		"title": "ValeriaVG",
+		"tagline": "Engineering leader, builder, writer and speaker"
+	},
+	"collections": [
+		{
+			"slug": "posts",
+			"label": "Posts",
+			"labelSingular": "Post",
+			"urlPattern": "/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"scheduling",
+				"search",
+				"seo"
+			],
+			"commentsEnabled": false,
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "excerpt",
+					"label": "Summary",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "quote",
+					"label": "Quote",
+					"type": "text"
+				},
+				{
+					"slug": "featured_image",
+					"label": "Quote image",
+					"type": "image"
+				},
+				{
+					"slug": "dev_to",
+					"label": "dev.to discussion URL",
+					"type": "url"
+				},
+				{
+					"slug": "twitter",
+					"label": "Twitter thread ID",
+					"type": "string"
+				},
+				{
+					"slug": "legacy_id",
+					"label": "Feed ID (legacy)",
+					"type": "string",
+					"unique": true
+				}
+			]
+		},
+		{
+			"slug": "talks",
+			"label": "Talks",
+			"labelSingular": "Talk",
+			"routable": false,
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"commentsEnabled": false,
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "talk_type",
+					"label": "Type",
+					"type": "select",
+					"required": true,
+					"validation": {
+						"options": [
+							"Talk",
+							"Podcast panel"
+						]
+					}
+				},
+				{
+					"slug": "venue",
+					"label": "Venue",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "date",
+					"label": "Date (YYYY-MM-DD or YYYY-MM)",
+					"type": "string",
+					"required": true,
+					"validation": {
+						"pattern": "^\\d{4}-\\d{2}(-\\d{2})?$"
+					}
+				},
+				{
+					"slug": "image",
+					"label": "Card image",
+					"type": "image"
+				},
+				{
+					"slug": "slides",
+					"label": "Slides (PDF)",
+					"type": "file"
+				},
+				{
+					"slug": "external_url",
+					"label": "Canonical external URL",
+					"type": "url"
+				},
+				{
+					"slug": "links",
+					"label": "Links",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "label",
+								"label": "Label",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "href",
+								"label": "URL",
+								"type": "string",
+								"required": true
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"urlPattern": "/pages/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "tag",
+			"label": "Tags",
+			"labelSingular": "Tag",
+			"hierarchical": false,
+			"collections": [
+				"posts"
+			],
+			"terms": [
+				{
+					"slug": "webdev",
+					"label": "Web Development"
+				},
+				{
+					"slug": "tutorial",
+					"label": "Tutorial"
+				},
+				{
+					"slug": "javascript",
+					"label": "JavaScript"
+				},
+				{
+					"slug": "node",
+					"label": "Node.js"
+				},
+				{
+					"slug": "beginners",
+					"label": "Beginners"
+				},
+				{
+					"slug": "leadership",
+					"label": "Leadership"
+				},
+				{
+					"slug": "react",
+					"label": "React"
+				},
+				{
+					"slug": "genai",
+					"label": "GenAI"
+				},
+				{
+					"slug": "development",
+					"label": "Development"
+				},
+				{
+					"slug": "webassembly",
+					"label": "WebAssembly"
+				},
+				{
+					"slug": "svelte",
+					"label": "Svelte"
+				},
+				{
+					"slug": "redis",
+					"label": "Redis"
+				},
+				{
+					"slug": "preact",
+					"label": "Preact"
+				},
+				{
+					"slug": "philosophy",
+					"label": "Philosophy"
+				},
+				{
+					"slug": "performance",
+					"label": "Performance"
+				},
+				{
+					"slug": "management",
+					"label": "Management"
+				},
+				{
+					"slug": "jsx",
+					"label": "JSX"
+				},
+				{
+					"slug": "irony",
+					"label": "Irony"
+				},
+				{
+					"slug": "go",
+					"label": "Go"
+				},
+				{
+					"slug": "git",
+					"label": "Git"
+				},
+				{
+					"slug": "frontend",
+					"label": "Frontend"
+				},
+				{
+					"slug": "esm",
+					"label": "ES Modules"
+				},
+				{
+					"slug": "entrepreneurship",
+					"label": "Entrepreneurship"
+				},
+				{
+					"slug": "devx",
+					"label": "DevX"
+				},
+				{
+					"slug": "database",
+					"label": "Database"
+				},
+				{
+					"slug": "craftsmanship",
+					"label": "Craftsmanship"
+				},
+				{
+					"slug": "architecture",
+					"label": "Architecture"
+				}
+			]
+		}
+	],
+	"bylines": [
+		{
+			"id": "byline-valeria",
+			"slug": "valeria",
+			"displayName": "Valeria Viana Gusmao"
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Primary Navigation",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Blog",
+					"url": "/blog"
+				},
+				{
+					"type": "custom",
+					"label": "GitHub",
+					"url": "https://github.com/ValeriaVG"
+				},
+				{
+					"type": "custom",
+					"label": "LinkedIn",
+					"url": "https://www.linkedin.com/in/valeria-viana-gusmao-80b210b6/"
+				}
+			]
+		}
+	]
+}

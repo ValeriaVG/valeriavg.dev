@@ -1,0 +1,37 @@
+---
+import { highlight, resolveLanguage } from "../../lib/highlight";
+
+interface Props {
+	node: { _type: "code"; _key: string; code: string; language?: string; filename?: string };
+}
+const { node } = Astro.props;
+if (!node?.code) return null;
+const lang = resolveLanguage(node.language);
+const html = await highlight(node.code, node.language);
+---
+
+<figure class="code">
+	{node.filename && <figcaption>{node.filename}</figcaption>}
+	<div class={`shj-lang-${lang}`} tabindex="0" role="region" aria-label={node.filename ?? `Code: ${node.language ?? "text"}`} set:html={html} />
+</figure>
+
+<style>
+	.code {
+		margin: 1.5rem 0;
+	}
+	figcaption {
+		font: 0.8rem/1.4 ui-monospace, monospace;
+		opacity: 0.7;
+		margin-bottom: 0.25rem;
+	}
+	/* Legacy ArticlePage: dark rounded panel around speed-highlight output */
+	.code > div {
+		background: #22272e;
+		color: white;
+		border-radius: 0.25rem;
+		padding: 1rem;
+		overflow-x: auto;
+		font: 13px/1.6 monospace; /* matches the live site */
+		white-space: pre;
+	}
+</style>

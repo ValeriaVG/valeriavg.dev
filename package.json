@@ -1,33 +1,45 @@
 {
   "name": "valeriavg.dev",
+  "version": "2.0.0",
+  "private": true,
   "type": "module",
+  "emdash": {
+    "label": "Blog",
+    "seed": "seed/seed.json"
+  },
   "scripts": {
-    "test": "vitest",
-    "dev": "vite",
-    "build": "tsx scripts/ssg.ts",
-    "preview": "wrangler dev",
-    "deploy": "wrangler deploy --minify",
-    "cf-typegen": "wrangler types --env-interface CloudflareBindings",
-    "create": "tsx scripts/create.ts",
-    "generate-talk-images": "tsx scripts/generate-talk-images.ts",
-    "wrangler": "wrangler"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check",
+    "import:legacy": "tsx scripts/import-legacy.ts",
+    "schema:sync": "tsx scripts/schema-sync.ts"
   },
   "dependencies": {
-    "@resvg/resvg-js": "^2.6.2",
-    "@speed-highlight/core": "^1.2.15",
-    "front-matter": "^4.0.2",
-    "hono": "^4.10.3",
-    "marked": "^18.0.4",
-    "satori": "^0.26.0"
+    "@astrojs/cloudflare": "^14.3.1",
+    "@astrojs/preact": "^6.1.6",
+    "@astrojs/react": "^7.0.0",
+    "@emdash-cms/cloudflare": "1.6.0",
+    "@speed-highlight/core": "^2.2.3",
+    "@valeriavg/site-blocks": "workspace:*",
+    "astro": "^7.3.2",
+    "emdash": "1.6.0",
+    "preact": "^11.2.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
-    "@hono/vite-build": "^1.11.1",
-    "@hono/vite-dev-server": "^0.25.3",
-    "@types/node": "^25.9.1",
-    "tsx": "^4.22.3",
-    "typescript": "^6.0.3",
-    "vite": "^8.0.13",
-    "vitest": "^4.1.7",
-    "wrangler": "^4.4.0"
-  }
+    "@astrojs/check": "^0.9.10",
+    "@cloudflare/workers-types": "^5.20260820.1",
+    "front-matter": "^4.0.2",
+    "marked": "^18.3.0",
+    "tsx": "^4.23.15",
+    "wrangler": "^4.125.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261123.1": true,
+    "workerd@1.20261127.1": true
+  },
+  "packageManager": "pnpm@12.18.0"
 }

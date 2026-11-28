@@ -1,0 +1,60 @@
+/* Ported from the :-hono-global block in legacy/src/theme/Layout.tsx */
+html,
+body {
+	margin: 0;
+	padding: 0;
+	width: 100vw;
+	min-height: 100vh;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif;
+	line-height: 1.6;
+	color: #1a1a1a;
+}
+body {
+	display: flex;
+	flex-direction: column;
+	flex-wrap: wrap;
+	background: #ffffff;
+}
+img {
+	max-width: 100%;
+	height: auto;
+}
+main {
+	margin: 0 auto;
+	padding: 2rem 1.5rem;
+	max-width: 48rem;
+	width: 100%;
+	box-sizing: border-box;
+	min-height: calc(100vh - 200px);
+	flex: 1;
+}
+@media (max-width: 640px) {
+	main {
+		padding: 1.5rem 1rem;
+	}
+}
+main > p > img,
+.post-content figure img {
+	margin: 0 auto;
+	display: block;
+}
+a {
+	color: inherit;
+	opacity: 0.75;
+	transition: opacity 0.2s ease;
+}
+a:hover {
+	opacity: 1;
+}
+blockquote {
+	border-left: 0.25rem solid #e5e5e5;
+	padding-left: 1.5rem;
+	margin-left: 0;
+	color: #666;
+}
+:not(pre) > code {
+	font-size: 0.9em;
+}
+iframe {
+	max-width: 100%;
+}

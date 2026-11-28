@@ -1,0 +1,35 @@
+---
+interface Props {
+	current: number;
+	total: number;
+	baseUrl: string;
+}
+const { current, total, baseUrl } = Astro.props;
+---
+
+{
+	total > 1 && (
+		<nav>
+			<ul class="list">
+				{Array.from({ length: total }, (_, i) => i + 1).map((page) => (
+					<li>{page === current ? <span>{page}</span> : <a href={`${baseUrl}/${page}`}>{page}</a>}</li>
+				))}
+			</ul>
+		</nav>
+	)
+}
+
+<style>
+	.list {
+		margin: 2rem 0 0;
+		padding: 0;
+		display: inline-flex;
+		gap: 0.25rem;
+		list-style-type: none;
+	}
+	a,
+	span {
+		display: inline-flex;
+		padding: 0.25rem;
+	}
+</style>

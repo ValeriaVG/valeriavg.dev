@@ -1,9 +1,42 @@
 {
-  "name": "valeriavg-dev",
-  "compatibility_date": "2025-10-24",
-  "assets": {
-    "directory": "./build/",
-    "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
-  }
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "valeriavg-dev-cms",
+	// VVG account, same as the legacy valeriavg-dev Worker
+	"account_id": "ad211ef1f2ac4c66ad8558cb80872459",
+	"main": "./src/worker.ts",
+	// valeriavg.dev serves this Worker (switched from the legacy valeriavg-dev
+	// Worker on 2026-11-28; rollback = point the custom domain back at it).
+	"routes": [{ "pattern": "valeriavg.dev", "custom_domain": true }],
+	"compatibility_date": "2026-02-24",
+	"compatibility_flags": ["nodejs_compat"],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "valeriavg-dev-cms",
+		},
+	],
+	// Session store (EmDash auth). Created by the first deploy; pinned so later
+	// deploys reuse it instead of trying to provision a new one.
+	"kv_namespaces": [{ "binding": "SESSION", "id": "7cd1d9ccb0614db0a04556325944d841" }],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "valeriavg-dev-media",
+		},
+	],
+	// Co-editing rooms, one Durable Object per entry being edited
+	"durable_objects": {
+		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
+	},
+	"exports": {
+		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
+	},
+	// Sandboxed plugins require Worker Loader, available on Workers paid plans.
+	"worker_loaders": [{ "binding": "LOADER" }],
+	// Outgoing CMS email via Cloudflare Email Sending, from mail.valeriavg.dev
+	"send_email": [{ "name": "EMAIL" }],
+	// General maintenance cron trigger
+	"triggers": {
+		"crons": ["* * * * *"],
+	},
 }

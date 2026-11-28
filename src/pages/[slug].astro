@@ -1,0 +1,133 @@
+---
+/** Article page at /:slug, as on the legacy site. Ported from legacy/src/features/blog/ArticlePage.tsx. */
+import { decodeSlug, getEmDashEntry } from "emdash";
+import Layout from "../layouts/Layout.astro";
+import Info from "../components/Info.astro";
+import Newsletter from "../components/Newsletter.astro";
+import PostContent from "../components/PostContent.astro";
+import PostList from "../components/PostList.astro";
+import { getPublishedPosts } from "../lib/posts";
+import { mediaUrl, SITE_URL } from "../lib/site";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry: post, cacheHint } = await getEmDashEntry("posts", slug);
+if (!post || !post.data.publishedAt) return Astro.rewrite("/404");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const tags = (post.data.terms?.tag ?? []).map((t) => ({ slug: t.slug, label: t.label }));
+const date: Date = post.data.publishedAt;
+const quoteImage = mediaUrl(post.data.featured_image);
+// Absolute URL on the host serving this page: media lives in this site's
+// library, so it must not point at another deployment (e.g. preview vs live).
+const ogImage = quoteImage ? new URL(`/og/${slug}.png`, Astro.url.origin).href : undefined;
+
+// Up to 3 other posts sharing a tag (legacy getRelatedArticles)
+const { posts, cacheHint: listHint } = await getPublishedPosts();
+if (Astro.cache?.enabled) Astro.cache.set(listHint);
+const tagSlugs = new Set(tags.map((t) => t.slug));
+const related = posts.filter((p) => p.slug !== slug && p.tags.some((t) => tagSlugs.has(t.slug))).slice(0, 3);
+---
+
+<Layout
+	markdownUrl={`/${slug}.md`}
+	title={post.data.title}
+	description={post.data.excerpt ?? ""}
+	canonical={`${SITE_URL}/${slug}`}
+	image={ogImage}
+	type="article"
+	publishedTime={date.toISOString()}
+	modifiedTime={(post.data.updatedAt ?? date).toISOString()}
+	tags={tags.map((t) => t.slug)}
+	content={{ collection: "posts", id: post.data.id, slug }}
+>
+	<main>
+		<h1 style="margin-bottom: 0.5rem">{post.data.title}</h1>
+		<Info tags={tags} date={date} />
+		{
+			quoteImage && (
+				<img
+					src={quoteImage}
+					alt={`Quote: ${post.data.quote ?? post.data.excerpt ?? ""}`}
+					class="quoteImage"
+					width="1200"
+					height="630"
+					loading="eager"
+				/>
+			)
+		}
+		<PostContent value={post.data.content ?? []} />
+
+		<section class="links">
+			{
+				post.data.dev_to && (
+					<a href={`${post.data.dev_to}#comments`} target="_blank" rel="noopener noreferrer" class="devToLink">
+						Discuss on Dev
+					</a>
+				)
+			}
+			{
+				post.data.twitter && (
+					<a
+						href={`https://twitter.com/intent/tweet?in_reply_to=${post.data.twitter}`}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="twitterLink"
+					>
+						Discuss on Twitter
+					</a>
+				)
+			}
+		</section>
+		{
+			related.length > 0 && (
+				<section class="related">
+					<header>Related articles</header>
+					<PostList posts={related} linkOnly />
+				</section>
+			)
+		}
+
+		<Newsletter title="Subscribe">Enjoyed this article? Get new ones straight to your inbox.</Newsletter>
+	</main>
+</Layout>
+
+<style>
+	.links {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: wrap;
+		& > * {
+			margin: 0.5rem;
+		}
+	}
+	.devToLink {
+		color: white;
+		background: black;
+		padding: 0.5rem 1rem;
+		text-decoration: none;
+	}
+	.twitterLink {
+		color: white;
+		background: #1da1f2;
+		padding: 0.5rem 1rem;
+		text-decoration: none;
+	}
+	.related {
+		margin-top: 2rem;
+		header {
+			font-size: 1.25rem;
+			font-weight: bold;
+		}
+	}
+	.quoteImage {
+		display: block;
+		width: 100%;
+		max-width: 1200px;
+		height: auto;
+		margin: 1.5rem 0 2rem;
+		border-radius: 0.5rem;
+	}
+</style>
