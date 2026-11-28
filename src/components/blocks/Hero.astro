@@ -3,7 +3,7 @@
  * The `hero` Portable Text block (defined in plugins/site-blocks): a round
  * image, optionally with a small badge on its corner, next to a short intro.
  */
-import { imageSources } from "../../lib/images";
+import { imageSrcset } from "../../lib/images";
 
 interface Props {
 	node: { _type: "hero"; _key: string; image?: string; alt?: string; badge?: string; badgeAlt?: string; eyebrow?: string; text?: string };
@@ -19,7 +19,7 @@ if (asH1) locals.h1Rendered = true;
 /** Media picker values are URLs; serve EmDash's internal file URLs from /media. */
 const src = (url?: string) => url?.replace("/_emdash/api/media/file/", "/media/");
 // Shown at 240px (180px / 160px on small screens): the largest image above the fold.
-const heroSources = imageSources(src(node.image), [160, 180, 240]);
+const heroSrcset = imageSrcset(src(node.image), [160, 180, 240]);
 const lines = (node.text ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
 ---
 
@@ -28,10 +28,18 @@ const lines = (node.text ?? "").split("\n").map((l) => l.trim()).filter(Boolean)
 		{
 			node.image && (
 				<div class="heroImageWrapper">
-					<picture>
-						{heroSources.map((s) => <source type={s.type} srcset={s.srcset} sizes="(max-width: 480px) 160px, (max-width: 768px) 180px, 240px" />)}
-						<img src={src(node.image)} alt={node.alt ?? ""} class="heroImage" width="240" height="240" loading="eager" fetchpriority="high" decoding="async" />
-					</picture>
+					<img
+						src={src(node.image)}
+						srcset={heroSrcset}
+						sizes={heroSrcset && "(max-width: 480px) 160px, (max-width: 768px) 180px, 240px"}
+						alt={node.alt ?? ""}
+						class="heroImage"
+						width="240"
+						height="240"
+						loading="eager"
+						fetchpriority="high"
+						decoding="async"
+					/>
 					{node.badge && <img src={src(node.badge)} alt={node.badgeAlt ?? ""} class="heroLogo" width="60" height="60" />}
 				</div>
 			)
@@ -62,9 +70,6 @@ const lines = (node.text ?? "").split("\n").map((l) => l.trim()).filter(Boolean)
       gap: 1.5rem;
       text-align: left;
     }
-	}
-	.heroImageWrapper picture {
-    display: block;
 	}
 	.heroImageWrapper {
     flex-shrink: 0;

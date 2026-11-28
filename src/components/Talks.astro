@@ -5,7 +5,7 @@
  * JSON-LD graph (blockSchema in src/lib/talks.ts). Ported from the pre-CMS
  * site's src/components/Talks.tsx.
  */
-import { imageSources } from "../lib/images";
+import { imageSrcset } from "../lib/images";
 import { formatTalkDate, getTalks } from "../lib/talks";
 
 interface Props {
@@ -29,10 +29,18 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 				{talks.map((talk) => (
 					<article class="card">
 						{talk.image ? (
-							<picture>
-								{imageSources(talk.image, [384]).map((s) => <source type={s.type} srcset={s.srcset} sizes="min(24rem, 85vw)" />)}
-								<img class="image" src={talk.image} alt={talk.title} width="384" height="216" loading="lazy" decoding="async" {...talk.edit.image} />
-							</picture>
+							<img
+								class="image"
+								src={talk.image}
+								srcset={imageSrcset(talk.image, [384])}
+								sizes="min(24rem, 85vw)"
+								alt={talk.title}
+								width="384"
+								height="216"
+								loading="lazy"
+								decoding="async"
+								{...talk.edit.image}
+							/>
 						) : (
 							<div class="imageFallback" aria-hidden="true">{talk.type}</div>
 						)}
@@ -139,9 +147,6 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
     @media (max-width: 640px) {
       flex-basis: 85vw;
     }
-	}
-	.card picture {
-    display: block;
 	}
 	.image {
     display: block;
