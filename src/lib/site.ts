@@ -64,3 +64,23 @@ export function mediaUrl(img: unknown): string | undefined {
 	if (url?.startsWith("/_emdash/api/media/file/")) return url.replace("/_emdash/api/media/file/", "/media/");
 	return url ?? (i.id ? `/media/${encodeURIComponent(i.id)}` : undefined);
 }
+
+/** Storage keys EmDash generates: ULID + extension. Anything else is rejected. */
+const SAFE_MEDIA_KEY = /^[A-Za-z0-9._-]{1,200}$/;
+
+/**
+ * Internal EmDash file route for a site media URL ("/media/<key>"), or
+ * undefined when the key isn't a plain storage key (no "/", "..", "%" or
+ * other characters that could steer an internal rewrite elsewhere).
+ */
+export function internalMediaPath(url: string | undefined): string | undefined {
+	if (!url?.startsWith("/media/")) return undefined;
+	let key: string;
+	try {
+		key = decodeURIComponent(url.slice("/media/".length));
+	} catch {
+		return undefined;
+	}
+	if (!SAFE_MEDIA_KEY.test(key) || key.includes("..")) return undefined;
+	return `/_emdash/api/media/file/${key}`;
+}
