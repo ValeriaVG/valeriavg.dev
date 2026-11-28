@@ -9,7 +9,7 @@ import PageNotFound from "theme/PageNotFound";
 
 const app = new Hono();
 
-app.use('/:filename{.+\\.(webp|png|svg|jpeg|jpg|txt|css|js)$}', serveStatic({
+app.use('/:filename{.+\.(webp|png|svg|jpeg|jpg|txt|css|js|pdf)$}', serveStatic({
     root: './static',
 }))
 // Technical

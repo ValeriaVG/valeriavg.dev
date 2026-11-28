@@ -1,7 +1,7 @@
 import { Meta } from "core/meta";
 import { css } from "hono/css";
 import { raw } from "hono/html";
-import { Newsletter } from "components";
+import { Newsletter, Talks } from "components";
 import type { Article } from "types";
 
 export default function LandingPage({
@@ -131,6 +131,9 @@ export default function LandingPage({
           Read all articles →
         </a>
       </section>
+
+      {/* Speaking */}
+      <Talks />
 
       {/* Newsletter */}
       <Newsletter title="Subscribe">

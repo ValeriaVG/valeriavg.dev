@@ -10,4 +10,5 @@ export { PricingPanel } from "./PricingPanel";
 export { About } from "./About";
 export { CallToAction } from "./CallToAction";
 export { Newsletter, NEWSLETTER } from "./Newsletter";
+export { Talks } from "./Talks";
 export type { RichText } from "./types";
