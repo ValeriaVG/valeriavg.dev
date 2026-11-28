@@ -1,7 +1,6 @@
 node_modules
 dist
 .astro
-.emdash/migrations.json
 uploads
 data.db
 data.db-*
@@ -17,4 +16,6 @@ data.db-*
 # misc
 .DS_Store
 .playwright-mcp
-.emdash/import
+
+# EmDash local cache (types, schema snapshot, import data)
+.emdash/
