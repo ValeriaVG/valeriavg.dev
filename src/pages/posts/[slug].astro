@@ -8,6 +8,7 @@ import {
 	getSiteSettings,
 } from "emdash";
 import { Image, PortableText, WidgetArea } from "emdash/ui";
+import InteractiveDemo from "../../components/blocks/InteractiveDemo.astro";
 import { Comments, CommentForm } from "emdash/ui/comments";
 import Base from "../../layouts/Base.astro";
 import Byline from "../../components/Byline.astro";
@@ -234,7 +235,7 @@ const hasHeadings = (post.data.content ?? []).some(
 
 				<div class="post-main">
 					<div class="prose" data-post-content>
-						<PortableText value={post.data.content} />
+						<PortableText value={post.data.content} components={{ type: { interactiveDemo: InteractiveDemo } }} />
 					</div>
 
 					<section class="post-comments" aria-labelledby="comments-title">

@@ -1,0 +1,81 @@
+/* Ported 1:1 from the hono/css styles in legacy/content/custom-calendar-component */
+.example {
+	display: flex;
+	gap: 1rem;
+	flex-direction: column;
+	align-items: center;
+	margin: 2rem 0;
+}
+@media screen and (min-width: 800px) {
+	.example {
+		flex-direction: row;
+		align-items: flex-start;
+	}
+}
+.result {
+	min-height: 4rem;
+}
+
+.wrapper {
+	width: min-content;
+}
+.wrapper table {
+	border-spacing: 0;
+	border-collapse: collapse;
+	margin: 0;
+}
+.wrapper th {
+	font-size: 1rem;
+	padding: 0;
+	border: 0;
+}
+.wrapper td {
+	padding: 0;
+	border: 0;
+}
+.header {
+	text-align: center;
+}
+.day {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	min-width: 2.5rem;
+	min-height: 2.5rem;
+	border-radius: 0.5rem;
+	border: 1px solid transparent;
+	background: transparent;
+	padding: 0;
+	color: black;
+	font: inherit;
+}
+.day:hover {
+	cursor: pointer;
+	background: gainsboro;
+}
+.today {
+	border-color: black;
+	border-style: dashed;
+}
+.selected {
+	border-color: black;
+	color: white;
+	background: black;
+}
+.selected:hover {
+	background: black;
+}
+.hovered {
+	background: pink;
+	border-radius: 0;
+}
+.isFirstSelected {
+	border-top-left-radius: 0.5rem;
+	border-bottom-left-radius: 0.5rem;
+}
+.isLastSelected {
+	border-top-right-radius: 0.5rem;
+	border-bottom-right-radius: 0.5rem;
+}

@@ -1,0 +1,16 @@
+---
+/**
+ * Renders the `interactiveDemo` Portable Text block (defined in
+ * plugins/site-blocks) as a Preact island that hydrates when scrolled into view.
+ */
+import CalendarExample from "../../demos/calendar/CalendarExample";
+
+interface Props {
+	node: { _type: "interactiveDemo"; _key: string; demo?: string };
+}
+
+const { node } = Astro.props;
+---
+
+{node.demo === "calendar" && <CalendarExample client:visible />}
+{node.demo !== "calendar" && import.meta.env.DEV && <p><strong>Unknown interactive demo: {node.demo}</strong></p>}

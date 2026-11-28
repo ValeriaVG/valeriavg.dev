@@ -1,5 +1,7 @@
 import cloudflare from "@astrojs/cloudflare";
+import preact from "@astrojs/preact";
 import react from "@astrojs/react";
+import { siteBlocks } from "@valeriavg/site-blocks";
 import { d1, r2 } from "@emdash-cms/cloudflare";
 import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
@@ -24,10 +26,13 @@ export default defineConfig({
 		},
 	},
 	integrations: [
-		react(),
+		// Admin UI is React; interactive post demos are Preact islands.
+		react({ exclude: ["**/src/demos/**/*.tsx"] }),
+		preact({ include: ["**/src/demos/**/*.tsx"] }),
 		emdash({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),
+			plugins: [siteBlocks()],
 		}),
 	],
 	fonts: [

@@ -69,6 +69,9 @@ const warn = (msg: string) => {
 // converted into EmDash's iframe / htmlBlock types.
 // ---------------------------------------------------------------------------
 
+/** Legacy `<!--render:X-->` component names → demo keys in plugins/site-blocks. */
+const LEGACY_DEMOS: Record<string, string> = { CalendarExample: "calendar" };
+
 type Segment = { kind: "markdown"; text: string } | { kind: "block"; block: Record<string, unknown> };
 
 const attr = (html: string, name: string) =>
@@ -149,15 +152,10 @@ function segment(body: string, slug: string): Segment[] {
 
 		const render = /<!--\s*render:\s*([\w-]+)\s*-->/.exec(html);
 		if (render) {
-			// Interactive demo (legacy Hono island). Placeholder until it's ported.
-			segments.push({
-				kind: "block",
-				block: {
-					_type: "htmlBlock",
-					html: `<!-- emdash-migration: interactive demo "${render[1]}" not ported yet -->`,
-				},
-			});
-			warn(`${slug}: interactive demo "${render[1]}" replaced with a placeholder`);
+			// Interactive demo (legacy Hono island) → site-blocks plugin block.
+			const demo = LEGACY_DEMOS[render[1]];
+			if (demo) segments.push({ kind: "block", block: { _type: "interactiveDemo", demo } });
+			else warn(`${slug}: unknown interactive demo "${render[1]}" dropped`);
 		} else if (/class="codepen"/.test(html)) {
 			segments.push({ kind: "block", block: codepenBlock(html) });
 		} else if (/^\s*<iframe/i.test(html)) {

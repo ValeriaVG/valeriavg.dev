@@ -1,0 +1,13 @@
+{
+  "name": "@valeriavg/site-blocks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Site-specific EmDash blocks and admin extensions for valeriavg.dev",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "peerDependencies": {
+    "emdash": "*"
+  }
+}
