@@ -5,6 +5,8 @@
  * from EmDashHead, which also applies anything set in a post's SEO panel.
  */
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import WebMcpSearch from "emdash/ui/webmcp-search";
+import { AGENT_INSTRUCTIONS, SEARCH_DOCS, searchEndpoint } from "../lib/agents";
 import { createPublicPageContext } from "emdash/page";
 import {
 	AUTHOR_NAME,
@@ -33,9 +35,11 @@ interface Props {
 	/** rel=prev/next for paginated lists */
 	prev?: string;
 	next?: string;
+	/** Markdown twin of this page (for agents) */
+	markdownUrl?: string;
 }
 
-const { title, description, canonical, image, type = "website", publishedTime, modifiedTime, tags, hideHeader, content, prev, next } =
+const { title, description, canonical, image, type = "website", publishedTime, modifiedTime, tags, hideHeader, content, prev, next, markdownUrl } =
 	Astro.props;
 const fullTitle = `${title} - ${SITE_NAME}`;
 // Social images must be fetchable from the host serving the page.
@@ -71,6 +75,12 @@ const year = new Date().getFullYear();
 		{prev && <link rel="prev" href={prev} />}
 		{next && <link rel="next" href={next} />}
 		<link href="/feed.xml" type="application/atom+xml" rel="alternate" title="ValeriaVG Blog feed" />
+		{markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
+		{/* Search for Agents discovery */}
+		<meta name="agent:instructions" content={AGENT_INSTRUCTIONS} />
+		<meta name="agent:endpoint" content={searchEndpoint(Astro.url.origin)} />
+		<meta name="agent:method" content="GET" />
+		<meta name="agent:documentation" content={SEARCH_DOCS} />
 		<script type="application/ld+json" set:html={jsonLd(siteSchema)} />
 		<script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
 		<script is:inline define:vars={{ GA_ID }}>
@@ -115,6 +125,8 @@ const year = new Date().getFullYear();
 				</div>
 			</div>
 		</footer>
+		{/* WebMCP: lets AI agents in the visitor's browser search posts */}
+		<WebMcpSearch collections={["posts"]} routeMap={{ posts: "/:slug" }} />
 		<EmDashBodyEnd page={page} />
 	</body>
 </html>
