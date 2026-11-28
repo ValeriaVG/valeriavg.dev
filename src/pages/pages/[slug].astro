@@ -8,7 +8,8 @@ import { SITE_URL } from "../../lib/site";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
-if (slug === HOME_SLUG) return Astro.redirect("/", 301);
+// Keep the query: the admin's preview links (/pages/home?_preview=…) must still preview.
+if (slug === HOME_SLUG) return Astro.redirect("/" + Astro.url.search, Astro.url.searchParams.has("_preview") ? 302 : 301);
 const { entry: page, cacheHint } = await getEmDashEntry("pages", slug);
 if (!page) return Astro.rewrite("/404");
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
