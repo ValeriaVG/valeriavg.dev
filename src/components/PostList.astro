@@ -1,0 +1,56 @@
+---
+import type { PostSummary } from "../lib/posts";
+import Info from "./Info.astro";
+interface Props {
+	posts: PostSummary[];
+	linkOnly?: boolean;
+}
+const { posts, linkOnly } = Astro.props;
+---
+
+{
+	posts.map((post) => (
+		<article class="article">
+			<a href={`/${post.slug}`} class="title">{linkOnly ? post.title : <h2>{post.title}</h2>}</a>
+			<Info tags={post.tags} date={post.date} />
+			<p>{post.summary}</p>
+			<a href={`/${post.slug}`}>[read more]</a>
+		</article>
+	))
+}
+
+<style>
+	.article {
+		padding: 2rem 0;
+	}
+	.article + .article {
+		border-top: 1px solid #e5e5e5;
+	}
+	h2 {
+		margin: 0 0 0.75rem;
+		font-size: 1.5rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		line-height: 1.3;
+	}
+	p {
+		line-height: 1.7;
+		margin: 0.75rem 0;
+		opacity: 0.75;
+	}
+	.article > a:last-child {
+		font-size: 0.9375rem;
+		font-weight: 500;
+		opacity: 0.7;
+	}
+	.article > a:last-child:hover {
+		opacity: 1;
+	}
+	.title {
+		text-decoration: none;
+		opacity: 1;
+	}
+	.title:hover {
+		opacity: 0.75;
+	}
+</style>

@@ -1,0 +1,39 @@
+---
+/**
+ * Inline HTML blocks render as written. Content comes only from the site's
+ * own editors, as on the legacy site, which passed Markdown HTML through
+ * untouched. (EmDash's default sanitizer strips <details>/<summary>, which
+ * the collapsible hints in posts rely on.) Isolated blocks keep EmDash's
+ * sandboxed renderer.
+ */
+import { HtmlBlock as EmDashHtmlBlock } from "emdash/ui";
+
+interface Props {
+	node: { _type: "htmlBlock"; _key: string; html: string; css?: string; js?: string; isolated?: boolean };
+}
+const { node } = Astro.props;
+---
+
+{node.isolated ? <EmDashHtmlBlock node={node} /> : node.html && <div class="html-block" set:html={node.html} />}
+
+<style>
+	.html-block {
+		margin: 1.5rem 0;
+	}
+	.html-block :global(details) {
+		border: 1px solid #e5e5e5;
+		border-radius: 0.25rem;
+		padding: 0.5rem 1rem;
+	}
+	.html-block :global(summary) {
+		cursor: pointer;
+		font-weight: 500;
+	}
+	.html-block :global(pre) {
+		background: #22272e;
+		color: white;
+		border-radius: 0.25rem;
+		padding: 1rem;
+		overflow-x: auto;
+	}
+</style>
