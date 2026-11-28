@@ -1,29 +1,36 @@
 import cloudflare from "@astrojs/cloudflare";
+import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 import preact from "@astrojs/preact";
 import react from "@astrojs/react";
 import { siteBlocks } from "@valeriavg/site-blocks";
 import { d1, r2 } from "@emdash-cms/cloudflare";
-import { defineConfig, fontProviders } from "astro/config";
+import { defineConfig } from "astro/config";
 import emdash from "emdash/astro";
-import { Features } from "lightningcss";
+
+const DAY = 86_400;
 
 export default defineConfig({
 	output: "server",
 	adapter: cloudflare(),
+	// Edge caching: a hit never runs the Worker. EmDash purges these tags when
+	// content is published, so long lifetimes still update within seconds.
+	// Every public route gets an explicit rule (see EmDash "Route Caching").
+	cache: { provider: cacheCloudflare() },
+	routeRules: {
+		"/": { maxAge: DAY, swr: DAY, tags: ["posts", "talks", "all"] },
+		"/[slug]": { maxAge: DAY, swr: DAY, tags: ["posts", "all"] },
+		"/blog/[...page]": { maxAge: DAY, swr: DAY, tags: ["posts", "all"] },
+		"/tags/[tag]/[...page]": { maxAge: DAY, swr: DAY, tags: ["posts", "emdash:taxonomy:tag", "all"] },
+		"/pages/[slug]": { maxAge: DAY, swr: DAY, tags: ["pages", "all"] },
+		"/og/[slug].png": { maxAge: DAY, swr: DAY, tags: ["posts", "all"] },
+		"/feed.xml": { maxAge: DAY, swr: DAY, tags: ["posts", "all"] },
+		"/sitemap.xml": { maxAge: DAY, swr: DAY, tags: ["posts", "pages", "all"] },
+		"/sitemap-[collection].xml": { maxAge: DAY, swr: DAY, tags: ["posts", "pages", "all"] },
+		"/sitemap-pages.xml": { maxAge: DAY, swr: DAY, tags: ["posts", "emdash:taxonomy:tag", "all"] },
+	},
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,
-	},
-	vite: {
-		css: {
-			// Keep light-dark() native so the footer theme switcher works in
-			// production. For older browsers, Lightning CSS otherwise rewrites
-			// it into variables that follow only prefers-color-scheme, which the
-			// :root.light / :root.dark color-scheme rules in Base.astro can't
-			// reach. Browsers without light-dark() get the light fallback in
-			// tokens.css.
-			lightningcss: { exclude: Features.LightDark },
-		},
 	},
 	integrations: [
 		// Admin UI is React; interactive post demos are Preact islands.
@@ -33,23 +40,10 @@ export default defineConfig({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),
 			plugins: [siteBlocks()],
+			// Recommended with route caching: the edit pill loads client-side,
+			// so cached pages stay identical for every visitor.
+			toolbar: "client",
 		}),
-	],
-	fonts: [
-		{
-			provider: fontProviders.google(),
-			name: "Inter",
-			cssVariable: "--font-body",
-			weights: [400, 500, 600, 700],
-			fallbacks: ["sans-serif"],
-		},
-		{
-			provider: fontProviders.google(),
-			name: "JetBrains Mono",
-			cssVariable: "--font-mono",
-			weights: [400, 500],
-			fallbacks: ["monospace"],
-		},
 	],
 	devToolbar: { enabled: false },
 });

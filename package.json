@@ -31,7 +31,6 @@
     "@astrojs/check": "^0.9.10",
     "@cloudflare/workers-types": "^5.20260820.1",
     "front-matter": "^4.0.2",
-    "lightningcss": "^1.33.0",
     "marked": "^18.3.0",
     "tsx": "^4.23.15",
     "wrangler": "^4.125.0"
