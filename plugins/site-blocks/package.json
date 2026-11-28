@@ -6,7 +6,8 @@
   "description": "Site-specific EmDash blocks and admin extensions for valeriavg.dev",
   "exports": {
     ".": "./src/index.ts",
-    "./admin": "./src/admin/index.tsx"
+    "./admin": "./src/admin/index.tsx",
+    "./og": "./src/og-layout.ts"
   },
   "peerDependencies": {
     "emdash": "*"

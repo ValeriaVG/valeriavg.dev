@@ -46,6 +46,11 @@
 					"searchable": true
 				},
 				{
+					"slug": "updated",
+					"label": "Last substantial update (optional, shown to search engines)",
+					"type": "datetime"
+				},
+				{
 					"slug": "quote",
 					"label": "Quote",
 					"type": "text"

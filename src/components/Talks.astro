@@ -1,12 +1,12 @@
 ---
 /**
  * Speaking section: a horizontal slider of talk and podcast cards, newest
- * first, from the "talks" collection. Emits schema.org JSON-LD
- * (PodcastEpisode for podcast panels, Event for talks) linked to the site's
- * Person entity. Ported from the pre-CMS site's src/components/Talks.tsx.
+ * first, from the "talks" collection. Their schema.org nodes go in the page's
+ * JSON-LD graph (blockSchema in src/lib/talks.ts). Ported from the pre-CMS
+ * site's src/components/Talks.tsx.
  */
-import { formatTalkDate, getTalks, type Talk } from "../lib/talks";
-import { jsonLd, PERSON_ID, SITE_URL } from "../lib/site";
+import { imageSrcset } from "../lib/images";
+import { formatTalkDate, getTalks } from "../lib/talks";
 
 interface Props {
 	title?: string;
@@ -16,36 +16,6 @@ const { title = "Speaking", intro } = Astro.props;
 
 const { talks, cacheHint } = await getTalks();
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
-
-/** venue "Show Name, Episode Badge" → [show, badge] */
-function splitVenue(venue: string): [string, string | undefined] {
-	const i = venue.indexOf(", ");
-	return i === -1 ? [venue, undefined] : [venue.slice(0, i), venue.slice(i + 2)];
-}
-
-function schemaNode(talk: Talk) {
-	const [show, badge] = splitVenue(talk.venue);
-	if (talk.type === "Podcast panel") {
-		return {
-			"@type": "PodcastEpisode",
-			"@id": `${SITE_URL}/#episode-${talk.id}`,
-			name: badge ? `${badge} - ${talk.title}` : talk.title,
-			datePublished: talk.date,
-			...(talk.externalUrl ? { url: talk.externalUrl } : {}),
-			partOfSeries: { "@type": "PodcastSeries", name: show },
-			contributor: { "@id": PERSON_ID },
-		};
-	}
-	return {
-		"@type": "Event",
-		"@id": `${SITE_URL}/#talk-${talk.id}`,
-		name: talk.title,
-		startDate: talk.date,
-		location: talk.venue,
-		performer: { "@id": PERSON_ID },
-	};
-}
-const schema = { "@context": "https://schema.org", "@graph": talks.map(schemaNode) };
 ---
 
 {
@@ -55,12 +25,22 @@ const schema = { "@context": "https://schema.org", "@graph": talks.map(schemaNod
 				<h2 class="sectionTitle">{title}</h2>
 			</div>
 			{intro && <p class="intro">{intro}</p>}
-			<script type="application/ld+json" set:html={jsonLd(schema)} />
 			<div class="slider">
 				{talks.map((talk) => (
 					<article class="card">
 						{talk.image ? (
-							<img class="image" src={talk.image} alt={talk.title} loading="lazy" decoding="async" {...talk.edit.image} />
+							<img
+								class="image"
+								src={talk.image}
+								srcset={imageSrcset(talk.image, [384])}
+								sizes="min(24rem, 85vw)"
+								alt={talk.title}
+								width="384"
+								height="216"
+								loading="lazy"
+								decoding="async"
+								{...talk.edit.image}
+							/>
 						) : (
 							<div class="imageFallback" aria-hidden="true">{talk.type}</div>
 						)}

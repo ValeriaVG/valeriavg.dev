@@ -5,6 +5,7 @@
  */
 import type { APIRoute } from "astro";
 import { getEmDashCollection } from "emdash";
+import { postModified } from "../lib/seo";
 import { AUTHOR_EMAIL, AUTHOR_NAME, CONTENT_LICENSE, SITE_URL } from "../lib/site";
 
 const escape = (s: string) =>
@@ -18,7 +19,8 @@ export const GET: APIRoute = async ({ cache }) => {
 	if (cache?.enabled) cache.set(cacheHint);
 	const posts = entries.filter((p) => p.data.publishedAt);
 	const updated = posts.reduce(
-		(max, p) => Math.max(max, (p.data.updatedAt ?? p.data.publishedAt!).getTime()),
+		(max, p) =>
+			Math.max(max, postModified({ slug: p.id, publishedAt: p.data.publishedAt!, updated: p.data.updated, updatedAt: p.data.updatedAt }).getTime()),
 		0,
 	);
 

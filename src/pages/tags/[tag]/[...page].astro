@@ -1,5 +1,8 @@
 ---
-/** /tags/:tag and /tags/:tag/N, 3 posts per page. */
+/**
+ * /tags/:tag and /tags/:tag/N, 3 posts per page. Kept out of search results
+ * (noindex, follow) and the sitemap: they only repeat the posts.
+ */
 import Layout from "../../../layouts/Layout.astro";
 import Pagination from "../../../components/Pagination.astro";
 import PostList from "../../../components/PostList.astro";
@@ -19,13 +22,15 @@ const url = (n: number) => `${SITE_URL}${baseUrl}/${n}`;
 ---
 
 <Layout
-	title={`#${tag}`}
-	description={`Blog posts about ${tag}`}
-	canonical={`${SITE_URL}${baseUrl}`}
+	title={page > 1 ? `#${tag} / Page ${page}` : `#${tag}`}
+	description={page > 1 ? `Blog posts about ${tag} – page ${page}` : `Blog posts about ${tag}`}
+	canonical={page > 1 ? url(page) : `${SITE_URL}${baseUrl}`}
+	robots="noindex, follow"
 	prev={page > 1 ? url(page - 1) : undefined}
 	next={page < paginated.totalPages ? url(page + 1) : undefined}
 >
 	<main>
+		<h1 class="pageTitle">#{tag}</h1>
 		<PostList posts={paginated.items} />
 		<Pagination current={page} total={paginated.totalPages} baseUrl={baseUrl} />
 	</main>

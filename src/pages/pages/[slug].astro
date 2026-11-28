@@ -4,6 +4,8 @@ import { decodeSlug, getEmDashEntry } from "emdash";
 import Layout from "../../layouts/Layout.astro";
 import PageContent from "../../components/PageContent.astro";
 import { HOME_SLUG } from "../../lib/home-defaults";
+import { blockSchema } from "../../lib/talks";
+import { firstParagraph, metaDescription } from "../../lib/seo";
 import { SITE_URL } from "../../lib/site";
 
 const slug = decodeSlug(Astro.params.slug);
@@ -13,9 +15,16 @@ if (slug === HOME_SLUG) return Astro.redirect("/" + Astro.url.search, Astro.url.
 const { entry: page, cacheHint } = await getEmDashEntry("pages", slug);
 if (!page) return Astro.rewrite("/404");
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+// The title is the page's <h1>; a hero block then keeps its line as a <p>.
+if (!page.data.hide_title) (Astro.locals as { h1Rendered?: boolean }).h1Rendered = true;
 ---
 
-<Layout title={page.data.title} canonical={`${SITE_URL}/pages/${slug}`} content={{ collection: "pages", id: page.data.id, slug }}>
+<Layout
+	title={page.data.title}
+	description={metaDescription(firstParagraph(page.data.content))}
+	schema={await blockSchema(page.data.content)}
+	canonical={`${SITE_URL}/pages/${slug}`}
+	content={{ collection: "pages", id: page.data.id, slug }}>
 	<main>
 		{!page.data.hide_title && <h1 {...page.edit.title}>{page.data.title}</h1>}
 		<PageContent value={page.data.content ?? []} {...page.edit.content} />

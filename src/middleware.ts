@@ -1,5 +1,17 @@
 import { defineMiddleware } from "astro:middleware";
 import { CONTENT_SIGNAL } from "./lib/agents";
+import { SITE_URL } from "./lib/site";
+
+const SITE_HOST = new URL(SITE_URL).host;
+
+/** Old URLs that still get requested, with or without a trailing slash. */
+const REDIRECTS: Record<string, string> = {
+	"/index.xml": "/feed.xml", // the pre-2024 RSS feed URL
+	"/grounded-ai": "/", // the book's landing page, removed 2026-10-16
+};
+
+/** One year; no includeSubDomains, so other subdomains are left alone. */
+const HSTS = "max-age=31536000";
 
 /** Top-level paths that aren't posts, so never rewritten to /<slug>.md. */
 const NOT_POSTS = new Set(["blog", "tags", "pages", "media", "og", "mcp", "feed", "search"]);
@@ -25,6 +37,20 @@ function markdownPath(pathname: string) {
 
 export const onRequest = defineMiddleware(async (context, next) => {
 	const { pathname, search } = context.url;
+
+	// Plain-HTTP requests to the live site: one 301 to the HTTPS URL. (The
+	// zone's "Always Use HTTPS" setting does this before the cache; this
+	// covers it being off.)
+	if (context.url.protocol === "http:" && context.url.host === SITE_HOST) {
+		context.cache?.set(false);
+		return context.redirect(`https://${SITE_HOST}${pathname}${search}`, 301);
+	}
+
+	const moved = REDIRECTS[pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname];
+	if (moved) {
+		context.cache?.set(false);
+		return context.redirect(moved, 301);
+	}
 
 	// Match the legacy site: /some-path/ → /some-path. Leading slashes are
 	// collapsed so "//evil.com/" can't become a protocol-relative redirect,
@@ -59,6 +85,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
 		response.headers.append("Link", links.join(", "));
 		response.headers.set("Vary", "Accept");
 		response.headers.set("Content-Signal", CONTENT_SIGNAL);
+		if (context.url.protocol === "https:" && context.url.host === SITE_HOST) {
+			response.headers.set("Strict-Transport-Security", HSTS);
+		}
 	}
 	return response;
 });

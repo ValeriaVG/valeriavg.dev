@@ -1,8 +1,11 @@
 ---
 /**
  * Site layout, ported from the pre-CMS site's src/theme/Layout.tsx + core/meta.tsx.
- * SEO tags (description, canonical, OG, Twitter, BlogPosting JSON-LD) come
- * from EmDashHead, which also applies anything set in a post's SEO panel.
+ * EmDashHead renders the description, Open Graph, Twitter and article:* tags
+ * (and applies anything set in an entry's SEO panel). The canonical link,
+ * og:url, og:site_name and the page's single JSON-LD graph are rendered here
+ * instead: EmDash would add its own WebSite block and an Organization
+ * publisher, so it is given neither a canonical URL nor a site name.
  */
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import WebMcpSearch from "emdash/ui/webmcp-search";
@@ -15,22 +18,29 @@ import {
 	jsonLd,
 	LINKEDIN_URL,
 	CONTENT_LICENSE,
+	PERSON_ID,
 	SITE_NAME,
 	SITE_URL,
-	siteSchema,
+	siteGraph,
+	WEBSITE_ID,
 } from "../lib/site";
 import "../styles/global.css";
 
 interface Props {
 	title: string;
 	description?: string;
-	canonical?: string;
+	/** Absolute canonical URL; defaults to this page's own URL on SITE_URL. `false` for none (404). */
+	canonical?: string | false;
 	image?: string;
 	type?: "website" | "article";
 	publishedTime?: string;
 	modifiedTime?: string;
 	tags?: string[];
 	hideHeader?: boolean;
+	/** e.g. "noindex, follow" */
+	robots?: string;
+	/** Extra schema.org nodes for this page's graph (e.g. talks on the home page). */
+	schema?: object[];
 	/** Content entry being rendered, so EmDash can apply its SEO panel and plugin contributions. */
 	content?: { collection: string; id: string; slug?: string };
 	/** rel=prev/next for paginated lists */
@@ -40,8 +50,23 @@ interface Props {
 	markdownUrl?: string;
 }
 
-const { title, description, canonical, image, type = "website", publishedTime, modifiedTime, tags, hideHeader, content, prev, next, markdownUrl } =
-	Astro.props;
+const {
+	title,
+	description,
+	image,
+	type = "website",
+	publishedTime,
+	modifiedTime,
+	tags,
+	hideHeader,
+	robots,
+	schema = [],
+	content,
+	prev,
+	next,
+	markdownUrl,
+} = Astro.props;
+const canonical = Astro.props.canonical === false ? undefined : (Astro.props.canonical ?? new URL(Astro.url.pathname, SITE_URL).href);
 const fullTitle = `${title} - ${SITE_NAME}`;
 // Social images must be fetchable from the host serving the page.
 const ogImage = image ?? new URL("/valeria.png", Astro.url.origin).href;
@@ -53,14 +78,42 @@ const page = createPublicPageContext({
 	title: fullTitle,
 	pageTitle: title,
 	description,
-	canonical,
 	image: ogImage,
 	content,
-	seo: { ogImage },
+	seo: { ogImage, robots },
 	articleMeta: { publishedTime, modifiedTime, author: AUTHOR_NAME },
-	siteName: SITE_NAME,
 	siteUrl: SITE_URL,
 });
+
+const pageNode =
+	type === "article"
+		? {
+				"@type": "BlogPosting",
+				"@id": `${canonical}#article`,
+				headline: title,
+				description,
+				image: ogImage,
+				url: canonical,
+				datePublished: publishedTime,
+				dateModified: modifiedTime ?? publishedTime,
+				keywords: tags?.length ? tags.join(", ") : undefined,
+				inLanguage: "en",
+				license: CONTENT_LICENSE.url,
+				author: { "@id": PERSON_ID },
+				publisher: { "@id": PERSON_ID },
+				isPartOf: { "@id": WEBSITE_ID },
+				mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+			}
+		: {
+				"@type": "WebPage",
+				"@id": canonical,
+				url: canonical,
+				name: title,
+				description,
+				isPartOf: { "@id": WEBSITE_ID },
+				about: Astro.url.pathname === "/" ? { "@id": PERSON_ID } : undefined,
+			};
+const graph = siteGraph(canonical ? [pageNode, ...schema] : schema);
 const year = new Date().getFullYear();
 ---
 
@@ -72,6 +125,9 @@ const year = new Date().getFullYear();
 		<link rel="icon" href="/favicon.png" />
 		<title>{fullTitle}</title>
 		<EmDashHead page={page} />
+		{canonical && <link rel="canonical" href={canonical} />}
+		{canonical && <meta property="og:url" content={canonical} />}
+		<meta property="og:site_name" content={SITE_NAME} />
 		{type === "article" && tags?.map((tag) => <meta property="article:tag" content={tag} />)}
 		{type === "article" && <link rel="license" href={CONTENT_LICENSE.url} />}
 		{prev && <link rel="prev" href={prev} />}
@@ -83,7 +139,7 @@ const year = new Date().getFullYear();
 		<meta name="agent:endpoint" content={searchEndpoint(Astro.url.origin)} />
 		<meta name="agent:method" content="GET" />
 		<meta name="agent:documentation" content={SEARCH_DOCS} />
-		<script type="application/ld+json" set:html={jsonLd(siteSchema)} />
+		<script type="application/ld+json" set:html={jsonLd(graph)} />
 		<script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
 		<script is:inline define:vars={{ GA_ID }}>
 			window.dataLayer = window.dataLayer || [];
@@ -100,7 +156,7 @@ const year = new Date().getFullYear();
 			!hideHeader && (
 				<header class="header">
 					<a href="/" class="logo">
-						<img src="/logo.svg" alt="Female behind a laptop with a heart" />
+						<img src="/logo.svg" alt="Female behind a laptop with a heart" width="37" height="40" />
 						<span>ValeriaVG</span>
 					</a>
 					<nav class="navbar">
@@ -117,7 +173,7 @@ const year = new Date().getFullYear();
 		<footer class="footer">
 			<div class="footer-content">
 				<div class="footer-left">
-					<img src="/logo.svg" alt="Female behind a laptop with a heart" class="footer-logo" />
+					<img src="/logo.svg" alt="Female behind a laptop with a heart" class="footer-logo" width="32" height="32" loading="lazy" />
 					<div class="footer-copyright">
 						© {year} {AUTHOR_NAME} · Articles under{" "}
 						<a href={CONTENT_LICENSE.url} target="_blank" rel="license noopener noreferrer" title={CONTENT_LICENSE.attribution}>{CONTENT_LICENSE.name}</a>

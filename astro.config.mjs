@@ -28,7 +28,8 @@ export default defineConfig({
 		"/feed.xml": { maxAge: DAY, swr: DAY, tags: ["posts", "all"] },
 		"/sitemap.xml": { maxAge: DAY, swr: DAY, tags: ["posts", "pages", "all"] },
 		"/sitemap-[collection].xml": { maxAge: DAY, swr: DAY, tags: ["posts", "pages", "all"] },
-		"/sitemap-pages.xml": { maxAge: DAY, swr: DAY, tags: ["posts", "pages", "emdash:taxonomy:tag", "all"] },
+		"/sitemap-pages.xml": { maxAge: DAY, swr: DAY, tags: ["posts", "pages", "all"] },
+		"/sitemap-posts.xml": { maxAge: DAY, swr: DAY, tags: ["posts", "all"] },
 	},
 	image: {
 		layout: "constrained",

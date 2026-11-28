@@ -58,3 +58,12 @@ blockquote {
 iframe {
 	max-width: 100%;
 }
+/* The <h1> of list pages (/blog, /tags/x): a small label, like the home page's section titles */
+.pageTitle {
+	font-size: 0.875rem;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	opacity: 0.75;
+	margin: 0;
+}
