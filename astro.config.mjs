@@ -4,6 +4,7 @@ import preact from "@astrojs/preact";
 import react from "@astrojs/react";
 import { siteBlocks } from "@valeriavg/site-blocks";
 import { d1, r2 } from "@emdash-cms/cloudflare";
+import { cloudflareEmail } from "@emdash-cms/cloudflare/plugins";
 import { defineConfig } from "astro/config";
 import emdash from "emdash/astro";
 
@@ -39,7 +40,16 @@ export default defineConfig({
 		emdash({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),
-			plugins: [siteBlocks()],
+			plugins: [
+				siteBlocks(),
+				// Magic links, invites, account recovery. Sends through Cloudflare
+				// Email Sending (send_email binding "EMAIL" in wrangler.jsonc); the
+				// sender domain must be onboarded in the Cloudflare dashboard first.
+				cloudflareEmail({
+					from: { email: "cms@mail.valeriavg.dev", name: "ValeriaVG" },
+					replyTo: "mail@valeriavg.dev",
+				}),
+			],
 			// Recommended with route caching: the edit pill loads client-side,
 			// so cached pages stay identical for every visitor.
 			toolbar: "client",

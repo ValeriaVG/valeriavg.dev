@@ -25,7 +25,11 @@ export async function getTalks() {
 			date: t.data.date,
 			externalUrl: t.data.external_url || undefined,
 			image: mediaUrl(t.data.image),
-			links: (t.data.links ?? []) as Talk["links"],
+			links: [
+				// Uploaded slides (PDF in the media library) come first
+				...(mediaUrl(t.data.slides) ? [{ label: "Slides", href: mediaUrl(t.data.slides)! }] : []),
+				...((t.data.links ?? []) as Talk["links"]),
+			],
 		}))
 		.sort((a, b) => b.date.localeCompare(a.date));
 	return { talks, cacheHint };

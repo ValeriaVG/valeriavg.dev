@@ -12,7 +12,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "typecheck": "astro check",
-    "import:legacy": "tsx scripts/import-legacy.ts"
+    "import:legacy": "tsx scripts/import-legacy.ts",
+    "schema:sync": "tsx scripts/schema-sync.ts"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.3.1",

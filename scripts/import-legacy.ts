@@ -4,6 +4,7 @@
  *   pnpm import:legacy                      # local dev server (dev bypass auth)
  *   pnpm import:legacy --dry-run            # write converted JSON, change nothing
  *   EMDASH_TOKEN=ec_pat_… pnpm import:legacy --url https://…   # remote instance
+ *   pnpm import:legacy --only talks --replace   # re-import just one collection
  *
  * Idempotent: entries whose slug already exists are skipped (pass --replace to
  * overwrite them in place). Uploaded media is not deduplicated across runs.
@@ -36,6 +37,7 @@ const option = (name: string) => {
 const BASE_URL = option("url") ?? "http://localhost:4321";
 const DRY_RUN = flag("dry-run");
 const REPLACE = flag("replace");
+const ONLY = option("only"); // "posts" | "talks"
 const TOKEN = process.env.EMDASH_TOKEN;
 const OUT_DIR = path.join(ROOT, ".emdash", "import");
 
@@ -335,6 +337,8 @@ async function importPosts() {
 // Talks
 // ---------------------------------------------------------------------------
 
+const isLocalPdf = (href: string) => href.startsWith("/") && href.endsWith(".pdf");
+
 async function importTalks() {
 	const { talks } = await import("../legacy/src/lib/talks.ts");
 	const existing = DRY_RUN ? new Map<string, string>() : await existingSlugs("talks");
@@ -353,9 +357,14 @@ async function importTalks() {
 			venue: talk.venue,
 			date: talk.date,
 			external_url: talk.externalUrl,
-			// Slide PDFs stay at /talks/*.pdf (served from public/), so hrefs are unchanged.
-			links: (talk.links ?? []).map((l) => ({ label: l.label, href: l.href })),
+			// Local slide PDFs (/talks/*.pdf) move to the media library (slides field).
+			links: (talk.links ?? []).filter((l) => !isLocalPdf(l.href)).map((l) => ({ label: l.label, href: l.href })),
 		};
+		const slides = (talk.links ?? []).find((l) => isLocalPdf(l.href));
+		if (slides) {
+			const media = await upload(path.join(LEGACY, "static", slides.href), `${talk.title} (slides)`, LEGACY);
+			data.slides = { id: media.id, url: media.url, filename: path.basename(slides.href), mimeType: "application/pdf" };
+		}
 		if (talk.image) {
 			const media = await upload(path.join(LEGACY, "static", talk.image), talk.title, LEGACY);
 			data.image = { id: media.id, src: media.url, alt: talk.title };
@@ -375,7 +384,7 @@ async function importTalks() {
 }
 
 console.log(`${DRY_RUN ? "[dry run] " : ""}Importing into ${BASE_URL}\n`);
-const posts = await importPosts();
-const talks = await importTalks();
+const posts = ONLY === "talks" ? 0 : await importPosts();
+const talks = ONLY === "posts" ? 0 : await importTalks();
 console.log(`\nDone: ${posts} posts, ${talks} talks, ${uploaded.size} media files.`);
 if (warnings.length) console.log(`\n${warnings.length} warning(s):\n${warnings.map((w) => `- ${w}`).join("\n")}`);

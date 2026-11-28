@@ -30,6 +30,8 @@
 	},
 	// Sandboxed plugins require Worker Loader, available on Workers paid plans.
 	"worker_loaders": [{ "binding": "LOADER" }],
+	// Outgoing CMS email via Cloudflare Email Sending, from mail.valeriavg.dev
+	"send_email": [{ "name": "EMAIL" }],
 	// General maintenance cron trigger
 	"triggers": {
 		"crons": ["* * * * *"],

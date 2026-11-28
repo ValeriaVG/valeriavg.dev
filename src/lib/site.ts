@@ -53,11 +53,12 @@ export const longDate = (d: Date) =>
 /** JSON for a <script type="application/ld+json">, safe against "</script>" in values. */
 export const jsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
 
-/** URL of an EmDash image/file field value ({ id, src?, meta.storageKey? }). */
+/** URL of an EmDash image/file field value ({ id, src?, url?, meta.storageKey? }). */
 export function mediaUrl(img: unknown): string | undefined {
 	if (!img || typeof img !== "object") return undefined;
-	const i = img as { src?: string; id?: string; meta?: { storageKey?: string } };
+	const i = img as { src?: string; url?: string; id?: string; meta?: { storageKey?: string } };
 	if (i.src) return i.src;
+	if (i.url) return i.url;
 	const key = i.meta?.storageKey ?? i.id;
 	return key ? `/_emdash/api/media/file/${key.split("/").map(encodeURIComponent).join("/")}` : undefined;
 }
