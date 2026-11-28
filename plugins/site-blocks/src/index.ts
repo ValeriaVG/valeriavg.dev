@@ -16,6 +16,7 @@ export function siteBlocks(): PluginDescriptor {
 		version: VERSION,
 		format: "native",
 		entrypoint: "@valeriavg/site-blocks",
+		adminEntry: "@valeriavg/site-blocks/admin",
 	};
 }
 
@@ -24,6 +25,8 @@ export function createPlugin() {
 		id: ID,
 		version: VERSION,
 		admin: {
+			// React admin extensions: the "Social image" editor panel
+			entry: "@valeriavg/site-blocks/admin",
 			portableTextBlocks: [
 				{
 					// Rendered on the site by src/components/blocks/InteractiveDemo.astro
