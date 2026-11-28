@@ -3,9 +3,10 @@
  * discovery metadata advertised in HTML (<meta name="agent:*">), Markdown
  * front matter, HTTP Link headers, robots.txt and /.well-known.
  */
-import { getEmDashEntry, search } from "emdash";
+import { getEmDashEntry, getSeoMeta, search } from "emdash";
 import { portableTextToMarkdown } from "emdash/client";
 import { getHome } from "./home";
+import { HOME_DESCRIPTION } from "./home-defaults";
 import { getPublishedPosts } from "./posts";
 import { getTalks, formatTalkDate } from "./talks";
 import { AUTHOR_NAME, CONTENT_LICENSE, SITE_NAME, SITE_URL, mediaUrl } from "./site";
@@ -107,40 +108,77 @@ export async function postMarkdown(slug: string, origin: string) {
 	return { markdown, cacheHint };
 }
 
+/**
+ * Page content (rich text + page blocks) as Markdown. Article lists include
+ * every matching post, not just the block's count: for agents the home page
+ * is the site index.
+ */
+async function pageToMarkdown(content: unknown[], origin: string) {
+	const out: string[] = [];
+	let run: unknown[] = [];
+	const flush = () => {
+		if (run.length) out.push(contentToMarkdown(run, origin).trim());
+		run = [];
+	};
+	const abs = (url?: string) => (url?.startsWith("/") ? origin + url.replace("/_emdash/api/media/file/", "/media/") : url);
+	for (const b of content as Array<Record<string, any>>) {
+		switch (b._type) {
+			case "hero": {
+				flush();
+				const text = String(b.text ?? "").split("\n").map((l) => l.trim()).filter(Boolean).join(" ");
+				out.push([b.eyebrow?.trim(), text].filter(Boolean).join("\n\n"));
+				break;
+			}
+			case "postList": {
+				flush();
+				const { posts } = await getPublishedPosts({ tag: b.tag?.trim() || undefined });
+				out.push(
+					[`## ${b.title || "Articles"}`, "", ...posts.map((p) => `- [${p.title}](${SITE_URL}/${p.slug}) (${p.date.toISOString().slice(0, 10)}): ${p.summary.trim()}`)].join("\n"),
+				);
+				break;
+			}
+			case "talkList": {
+				flush();
+				const { talks } = await getTalks();
+				const items = talks.map((t) => {
+					const links = t.links.map((l) => `[${l.label}](${abs(l.href)})`).join(", ");
+					return `- **${t.title}**, ${t.type} at ${t.venue}, ${formatTalkDate(t.date)}${links ? `. ${links}` : ""}`;
+				});
+				out.push([`## ${b.title || "Speaking"}`, "", ...(b.intro ? [b.intro, ""] : []), ...items].join("\n"));
+				break;
+			}
+			case "newsletter":
+				flush();
+				break; // a form: nothing to read
+			default:
+				run.push(b);
+		}
+	}
+	flush();
+	return out.filter(Boolean).join("\n\n");
+}
+
 /** Markdown for the home page: who Valeria is, every post, and talks. */
 export async function homeMarkdown(origin: string) {
-	const [{ posts, cacheHint }, { talks }, { home }] = await Promise.all([getPublishedPosts(), getTalks(), getHome()]);
-	const lines = [
+	const { entry, title, content, cacheHint } = await getHome();
+	const markdown = [
 		frontMatter(
 			{
-				title: `${AUTHOR_NAME} - ${SITE_NAME}`,
-				description: home.description,
+				title: `${title} - ${SITE_NAME}`,
+				description: (entry && getSeoMeta(entry, { defaultDescription: HOME_DESCRIPTION }).description) || HOME_DESCRIPTION,
 				image: `${origin}/valeria.png`,
 				url: `${SITE_URL}/`,
 			},
 			origin,
 		),
-		`# ${AUTHOR_NAME}`,
+		`# ${title}`,
 		"",
-		[home.tagline, home.roles].filter(Boolean).join(" "),
-		"",
-		...(home.philosophy.length ? [`## ${home.philosophyTitle}`, "", contentToMarkdown(home.philosophy, origin).trim(), ""] : []),
-		"## Articles",
-		"",
-		...posts.map((p) => `- [${p.title}](${SITE_URL}/${p.slug}) (${p.date.toISOString().slice(0, 10)}): ${p.summary.trim()}`),
-		"",
-		"## Speaking",
-		"",
-		...(home.talksIntro ? [home.talksIntro, ""] : []),
-		...talks.map((t) => {
-			const links = t.links.map((l) => `[${l.label}](${l.href.startsWith("/") ? origin + l.href : l.href})`).join(", ");
-			return `- **${t.title}**, ${t.type} at ${t.venue}, ${formatTalkDate(t.date)}${links ? `. ${links}` : ""}`;
-		}),
+		await pageToMarkdown(content, origin),
 		"",
 		`Feed: ${SITE_URL}/feed.xml`,
 		"",
 	];
-	return { markdown: lines.join("\n"), cacheHint };
+	return { markdown: markdown.join("\n"), cacheHint };
 }
 
 /** Search published posts and render results as Markdown (Search for Agents). */

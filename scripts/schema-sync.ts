@@ -1,6 +1,7 @@
 /**
  * Add collections and fields that exist in seed/seed.json but not on an
- * EmDash instance, and create the home page entry if it's missing.
+ * EmDash instance, and create the home page (the `pages` entry "home") if
+ * it's missing.
  * The seed is only applied to an empty database, so schema changes made in
  * the seed afterwards need this to reach existing sites. Additive only: it
  * never changes or removes existing collections, fields or content.
@@ -10,9 +11,9 @@
  *
  * CI runs it against production after every deploy (.github/workflows/ci.yml).
  */
-import { EmDashClient, markdownToPortableText } from "emdash/client";
+import { EmDashClient } from "emdash/client";
 import seed from "../seed/seed.json" with { type: "json" };
-import { HOME_DEFAULTS, HOME_SLUG } from "../src/lib/home-defaults";
+import { HOME_CONTENT, HOME_SLUG, HOME_TITLE } from "../src/lib/home-defaults";
 
 const args = process.argv.slice(2);
 const urlIdx = args.indexOf("--url");
@@ -38,13 +39,21 @@ for (const collection of seed.collections) {
 		added++;
 	}
 }
-// The home page copy is a single entry; create it from the defaults once.
-const { items: homeEntries } = await client.list("home", { limit: 1 });
-if (homeEntries.length === 0) {
-	const { philosophy, ...rest } = HOME_DEFAULTS;
-	const item = await client.create("home", { slug: HOME_SLUG, data: { ...rest, philosophy: markdownToPortableText(philosophy) } });
-	await client.publish("home", item.id);
-	console.log(`+ home/${HOME_SLUG} (published)`);
+// The home page is the `pages` entry "home"; create it from the defaults once.
+const homeExists = await client.get("pages", HOME_SLUG).then(
+	() => true,
+	(error: { status?: number }) => {
+		if (error?.status === 404) return false;
+		throw error;
+	},
+);
+if (!homeExists) {
+	const item = await client.create("pages", {
+		slug: HOME_SLUG,
+		data: { title: HOME_TITLE, hide_title: true, content: HOME_CONTENT },
+	});
+	await client.publish("pages", item.id);
+	console.log(`+ pages/${HOME_SLUG} (published)`);
 	added++;
 }
 

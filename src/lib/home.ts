@@ -1,32 +1,13 @@
-import { getEmDashEntry, type EditProxy } from "emdash";
-import { markdownToPortableText } from "emdash/client";
-import { HOME_DEFAULTS, HOME_SLUG } from "./home-defaults";
+import { getEmDashEntry } from "emdash";
+import { HOME_CONTENT, HOME_SLUG, HOME_TITLE } from "./home-defaults";
 
-export interface HomeCopy {
-	greeting: string;
-	tagline: string;
-	roles: string;
-	description: string;
-	philosophyTitle: string;
-	philosophy: unknown[];
-	talksIntro: string;
-	/** Visual-editing attributes (no-op for visitors, and when the entry is missing). */
-	edit: Partial<EditProxy>;
-}
-
-/** The editable home page copy (the single `home` entry), falling back to the defaults. */
+/** The home page: the `pages` entry "home", or the built-in default until it exists. */
 export async function getHome() {
-	const { entry, cacheHint } = await getEmDashEntry("home", HOME_SLUG);
-	const d = entry?.data;
-	const home: HomeCopy = {
-		greeting: d?.greeting || HOME_DEFAULTS.greeting,
-		tagline: d?.tagline ?? HOME_DEFAULTS.tagline,
-		roles: d?.roles ?? HOME_DEFAULTS.roles,
-		description: d?.description || HOME_DEFAULTS.description,
-		philosophyTitle: d?.philosophy_title ?? HOME_DEFAULTS.philosophy_title,
-		philosophy: (d ? d.philosophy : markdownToPortableText(HOME_DEFAULTS.philosophy)) ?? [],
-		talksIntro: d?.talks_intro ?? HOME_DEFAULTS.talks_intro,
-		edit: entry?.edit ?? {},
+	const { entry, cacheHint } = await getEmDashEntry("pages", HOME_SLUG);
+	return {
+		entry,
+		title: entry?.data.title || HOME_TITLE,
+		content: (entry ? entry.data.content : HOME_CONTENT) ?? [],
+		cacheHint,
 	};
-	return { home, cacheHint };
 }

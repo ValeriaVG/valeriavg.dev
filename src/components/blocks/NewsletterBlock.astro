@@ -1,0 +1,18 @@
+---
+/** The `newsletter` Portable Text block, defined in plugins/site-blocks. */
+import Newsletter from "../Newsletter.astro";
+
+interface Props {
+	node: { _type: "newsletter"; _key: string; title?: string; text?: string };
+}
+const { node } = Astro.props;
+const lines = (node.text ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
+---
+
+{
+	lines.length > 0 ? (
+		<Newsletter title={node.title || "Subscribe"}>{lines.map((line, i) => (i ? <><br />{line}</> : line))}</Newsletter>
+	) : (
+		<Newsletter title={node.title || "Subscribe"} />
+	)
+}

@@ -5,31 +5,13 @@
 
 import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
 
-export interface Home {
-  id: string;
-  slug: string | null;
-  status: string;
-  greeting: string;
-  tagline?: string;
-  roles?: string;
-  description?: string;
-  philosophy_title?: string;
-  philosophy?: PortableTextBlock[];
-  talks_intro?: string;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
 export interface Page {
   id: string;
   slug: string | null;
   status: string;
   title: string;
   content?: PortableTextBlock[];
+  hide_title?: boolean;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -80,7 +62,6 @@ export interface Talk {
 
 declare module "emdash" {
   interface EmDashCollections {
-    home: Home;
     pages: Page;
     posts: Post;
     talks: Talk;

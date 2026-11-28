@@ -9,11 +9,10 @@ import { formatTalkDate, getTalks, type Talk } from "../lib/talks";
 import { jsonLd, PERSON_ID, SITE_URL } from "../lib/site";
 
 interface Props {
-	intro: string;
-	/** Visual-editing attributes for the intro (from the home entry). */
-	introEdit?: Record<string, unknown>;
+	title?: string;
+	intro?: string;
 }
-const { intro, introEdit } = Astro.props;
+const { title = "Speaking", intro } = Astro.props;
 
 const { talks, cacheHint } = await getTalks();
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
@@ -53,9 +52,9 @@ const schema = { "@context": "https://schema.org", "@graph": talks.map(schemaNod
 	talks.length > 0 && (
 		<section class="section">
 			<div class="sectionHeader">
-				<h2 class="sectionTitle">Speaking</h2>
+				<h2 class="sectionTitle">{title}</h2>
 			</div>
-			{intro && <p class="intro" {...introEdit}>{intro}</p>}
+			{intro && <p class="intro">{intro}</p>}
 			<script type="application/ld+json" set:html={jsonLd(schema)} />
 			<div class="slider">
 				{talks.map((talk) => (
