@@ -1,4 +1,4 @@
-/** Site identity, ported from legacy/src/core/meta.tsx and theme/Layout.tsx. */
+/** Site identity, ported from the pre-CMS site's src/core/meta.tsx and theme/Layout.tsx. */
 export const SITE_NAME = "ValeriaVG";
 export const SITE_URL = "https://valeriavg.dev";
 export const AUTHOR_NAME = "Valeria Viana Gusmao";
