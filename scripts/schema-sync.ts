@@ -7,6 +7,8 @@
  *
  *   pnpm schema:sync                                        # local dev server
  *   EMDASH_TOKEN=… pnpm schema:sync --url https://…         # remote instance
+ *
+ * CI runs it against production after every deploy (.github/workflows/ci.yml).
  */
 import { EmDashClient, markdownToPortableText } from "emdash/client";
 import seed from "../seed/seed.json" with { type: "json" };
