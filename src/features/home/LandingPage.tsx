@@ -52,7 +52,7 @@ export default function LandingPage({
         </h2>
         <div class={styles.philosophyContent}>
           <p>
-            The part that I like the most is the moment everything makes sense.<br/>
+            The part that I like the most is the moment everything finally makes sense.<br/>
             Early in my career it used to be about solving a tricky coding problem.
           </p>
           <p>
