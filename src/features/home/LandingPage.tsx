@@ -35,7 +35,7 @@ export default function LandingPage({
           <div class={styles.heroText}>
             <p class={styles.heroGreeting}>Hi, I'm Valeria</p>
             <p class={styles.heroSubtitle}>
-              Engineering leader, builder, writer and speaker with over 18 years of experience in the tech industry.
+              Engineering leader, builder, writer and speaker with 18+ years in tech. Head of Web at Strawberry, CTO at Fynn.
             </p>
           </div>
 
@@ -49,16 +49,13 @@ export default function LandingPage({
         </h2>
         <div class={styles.philosophyContent}>
           <p>
-            There's a lot of noise out there. New frameworks every week. AI that's going to replace us all (it won't).
-            The pressure to ship more and faster, learn faster, be everywhere at once.
+            The part that I like the most is the moment everything makes sense.
           </p>
           <p>
-            Stepping up from individual contributor to leadership makes it even more challenging: suddenly you're expected to shield others from it without stifling their growth.
-            And sound confident while figuring out as you go too.
+            Early in my career it used to be about solving a tricky coding problem. Nowadays it's almost entirely about matching the right problem with the right person, and nudging both in the right direction.
           </p>
           <p>
-            This website is a collection of tutorials, essays and articles about things I've learned along the way.
-            I update it when I have something worth sharing with no particular schedule.
+            This website is where I write about these moments.
           </p>
         </div>
       </section>
