@@ -1,11 +1,11 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "valeriavg-dev-cms",
-	// VVG account, same as the legacy valeriavg-dev Worker
+	// VVG account
 	"account_id": "ad211ef1f2ac4c66ad8558cb80872459",
 	"main": "./src/worker.ts",
-	// valeriavg.dev serves this Worker (switched from the legacy valeriavg-dev
-	// Worker on 2026-11-28; rollback = point the custom domain back at it).
+	// valeriavg.dev serves this Worker (since 2026-11-28; the legacy
+	// valeriavg-dev Worker has been deleted, its code is in the legacy-site tag).
 	"routes": [{ "pattern": "valeriavg.dev", "custom_domain": true }],
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
