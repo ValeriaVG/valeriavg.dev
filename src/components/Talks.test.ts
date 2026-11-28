@@ -34,14 +34,16 @@ describe("Talks", () => {
     expect(positions).toEqual([...positions].sort((a, b) => a - b));
   });
 
-  it("links external episodes in a new tab and slides on site", async () => {
+  it("links to episodes and slides, all opening in a new tab", async () => {
     const output = await render(createElement(Talks, {}));
 
     expect(output).toContain(
       "https://shows.acast.com/evolution-exchange-nordics-podcast/episodes/evo-nordics-705-future-of-productivity-with-ai"
     );
     expect(output).toContain("/talks/how-do-I-delegate.pdf");
-    expect(output).toMatch(/target=["']?_blank/);
+
+    const expectedLinks = talks.reduce((n, t) => n + (t.links?.length ?? 0), 0);
+    expect((output.match(/target=["']?_blank/g) ?? []).length).toBe(expectedLinks);
     expect(output).toMatch(/rel=["']?noopener/);
   });
 

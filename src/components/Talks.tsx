@@ -93,9 +93,8 @@ export function Talks() {
                       <a
                         class={styles.link}
                         href={link.href}
-                        {...(link.href.startsWith("http")
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
+                        target="_blank"
+                        rel="noopener noreferrer"
                       >
                         {link.label} →
                       </a>
