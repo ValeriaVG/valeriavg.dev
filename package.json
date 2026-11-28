@@ -8,7 +8,8 @@
     "preview": "wrangler dev",
     "deploy": "wrangler deploy --minify",
     "cf-typegen": "wrangler types --env-interface CloudflareBindings",
-    "create": "tsx scripts/create.ts"
+    "create": "tsx scripts/create.ts",
+    "wrangler": "wrangler"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
