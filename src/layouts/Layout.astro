@@ -8,7 +8,6 @@ import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import {
 	AUTHOR_NAME,
-	DEFAULT_IMAGE,
 	GA_ID,
 	GITHUB_URL,
 	jsonLd,
@@ -39,6 +38,8 @@ interface Props {
 const { title, description, canonical, image, type = "website", publishedTime, modifiedTime, tags, hideHeader, content, prev, next } =
 	Astro.props;
 const fullTitle = `${title} - ${SITE_NAME}`;
+// Social images must be fetchable from the host serving the page.
+const ogImage = image ?? new URL("/valeria.png", Astro.url.origin).href;
 
 const page = createPublicPageContext({
 	Astro,
@@ -48,9 +49,9 @@ const page = createPublicPageContext({
 	pageTitle: title,
 	description,
 	canonical,
-	image: image ?? DEFAULT_IMAGE,
+	image: ogImage,
 	content,
-	seo: { ogImage: image ?? DEFAULT_IMAGE },
+	seo: { ogImage },
 	articleMeta: { publishedTime, modifiedTime, author: AUTHOR_NAME },
 	siteName: SITE_NAME,
 	siteUrl: SITE_URL,

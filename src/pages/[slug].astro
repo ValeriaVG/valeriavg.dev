@@ -19,7 +19,9 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 const tags = (post.data.terms?.tag ?? []).map((t) => ({ slug: t.slug, label: t.label }));
 const date: Date = post.data.publishedAt;
 const quoteImage = mediaUrl(post.data.featured_image);
-const ogImage = quoteImage ? new URL(quoteImage, SITE_URL).href : undefined;
+// Absolute URL on the host serving this page: media lives in this site's
+// library, so it must not point at another deployment (e.g. preview vs live).
+const ogImage = quoteImage ? new URL(quoteImage, Astro.url.origin).href : undefined;
 
 // Up to 3 other posts sharing a tag (legacy getRelatedArticles)
 const { posts, cacheHint: listHint } = await getPublishedPosts();
