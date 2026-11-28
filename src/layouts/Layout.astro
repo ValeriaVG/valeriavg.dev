@@ -14,6 +14,7 @@ import {
 	GITHUB_URL,
 	jsonLd,
 	LINKEDIN_URL,
+	CONTENT_LICENSE,
 	SITE_NAME,
 	SITE_URL,
 	siteSchema,
@@ -72,6 +73,7 @@ const year = new Date().getFullYear();
 		<title>{fullTitle}</title>
 		<EmDashHead page={page} />
 		{type === "article" && tags?.map((tag) => <meta property="article:tag" content={tag} />)}
+		{type === "article" && <link rel="license" href={CONTENT_LICENSE.url} />}
 		{prev && <link rel="prev" href={prev} />}
 		{next && <link rel="next" href={next} />}
 		<link href="/feed.xml" type="application/atom+xml" rel="alternate" title="ValeriaVG Blog feed" />
@@ -116,7 +118,10 @@ const year = new Date().getFullYear();
 			<div class="footer-content">
 				<div class="footer-left">
 					<img src="/logo.svg" alt="Female behind a laptop with a heart" class="footer-logo" />
-					<div class="footer-copyright">© {year} {AUTHOR_NAME}</div>
+					<div class="footer-copyright">
+						© {year} {AUTHOR_NAME} · Articles under{" "}
+						<a href={CONTENT_LICENSE.url} target="_blank" rel="license noopener noreferrer" title={CONTENT_LICENSE.attribution}>{CONTENT_LICENSE.name}</a>
+					</div>
 				</div>
 				<div class="footer-links">
 					<a href="/feed.xml" title="RSS Feed">RSS</a>

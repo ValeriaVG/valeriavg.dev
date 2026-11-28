@@ -7,7 +7,7 @@ import { getEmDashEntry, search } from "emdash";
 import { portableTextToMarkdown } from "emdash/client";
 import { getPublishedPosts } from "./posts";
 import { getTalks, formatTalkDate } from "./talks";
-import { AUTHOR_NAME, SITE_NAME, SITE_URL, mediaUrl } from "./site";
+import { AUTHOR_NAME, CONTENT_LICENSE, SITE_NAME, SITE_URL, mediaUrl } from "./site";
 
 /** robots.txt + response header: AI training, search and AI input all allowed. */
 export const CONTENT_SIGNAL = "ai-train=yes, search=yes, ai-input=yes";
@@ -93,6 +93,8 @@ export async function postMarkdown(slug: string, origin: string) {
 				image: image ? `${origin}/og/${slug}.png` : undefined,
 				url: `${SITE_URL}/${slug}`,
 				author: AUTHOR_NAME,
+				license: `${CONTENT_LICENSE.id} (${CONTENT_LICENSE.url})`,
+				attribution: CONTENT_LICENSE.attribution,
 				published: entry.data.publishedAt.toISOString(),
 				tags,
 			},

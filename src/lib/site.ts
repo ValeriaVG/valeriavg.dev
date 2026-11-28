@@ -5,6 +5,14 @@ export const AUTHOR_NAME = "Valeria Viana Gusmao";
 export const AUTHOR_EMAIL = "mail@valeriavg.dev";
 export const DEFAULT_IMAGE = `${SITE_URL}/valeria.png`;
 export const GA_ID = "G-0K48DBJ4GD";
+
+/** Articles are CC BY 4.0: free to share and adapt, with credit. (Code is MIT; see README.) */
+export const CONTENT_LICENSE = {
+	id: "CC-BY-4.0",
+	name: "CC BY 4.0",
+	url: "https://creativecommons.org/licenses/by/4.0/",
+	attribution: "Credit Valeria Viana Gusmao and link to the original article.",
+};
 export const GITHUB_URL = "https://github.com/ValeriaVG";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/valeria-viana-gusmao-80b210b6/";
 
