@@ -8,6 +8,13 @@
 import { formatTalkDate, getTalks, type Talk } from "../lib/talks";
 import { jsonLd, PERSON_ID, SITE_URL } from "../lib/site";
 
+interface Props {
+	intro: string;
+	/** Visual-editing attributes for the intro (from the home entry). */
+	introEdit?: Record<string, unknown>;
+}
+const { intro, introEdit } = Astro.props;
+
 const { talks, cacheHint } = await getTalks();
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
@@ -48,18 +55,18 @@ const schema = { "@context": "https://schema.org", "@graph": talks.map(schemaNod
 			<div class="sectionHeader">
 				<h2 class="sectionTitle">Speaking</h2>
 			</div>
-			<p class="intro">Talks and podcast panels on engineering leadership, delegation, scaling teams and AI productivity.</p>
+			{intro && <p class="intro" {...introEdit}>{intro}</p>}
 			<script type="application/ld+json" set:html={jsonLd(schema)} />
 			<div class="slider">
 				{talks.map((talk) => (
 					<article class="card">
 						{talk.image ? (
-							<img class="image" src={talk.image} alt={talk.title} loading="lazy" decoding="async" />
+							<img class="image" src={talk.image} alt={talk.title} loading="lazy" decoding="async" {...talk.edit.image} />
 						) : (
 							<div class="imageFallback" aria-hidden="true">{talk.type}</div>
 						)}
 						<div class="content">
-							<h3 class="title">{talk.title}</h3>
+							<h3 class="title" {...talk.edit.title}>{talk.title}</h3>
 							<p class="venue">{talk.type} · {talk.venue}</p>
 							<div class="meta">
 								<time class="date" datetime={talk.date}>{formatTalkDate(talk.date)}</time>

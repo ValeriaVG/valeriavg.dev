@@ -7,13 +7,17 @@ import Link from "./blocks/Link.astro";
 
 interface Props {
 	value: unknown[];
+	/** Extra attributes for the wrapper, e.g. visual-editing refs (`{...entry.edit.content}`). */
+	[attr: string]: unknown;
 }
+
+const { value, ...attrs } = Astro.props;
 ---
 
 <link rel="stylesheet" href="/vendor/github-dim.css" />
-<div class="post-content">
+<div class="post-content" {...attrs}>
 	<PortableText
-		value={Astro.props.value as never}
+		value={value as never}
 		components={{
 			type: { code: Code, htmlBlock: HtmlBlock, interactiveDemo: InteractiveDemo },
 			mark: { link: Link },

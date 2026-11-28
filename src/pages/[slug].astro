@@ -43,7 +43,7 @@ const related = posts.filter((p) => p.slug !== slug && p.tags.some((t) => tagSlu
 	content={{ collection: "posts", id: post.data.id, slug }}
 >
 	<main>
-		<h1 style="margin-bottom: 0.5rem">{post.data.title}</h1>
+		<h1 style="margin-bottom: 0.5rem" {...post.edit.title}>{post.data.title}</h1>
 		<Info tags={tags} date={date} />
 		{
 			quoteImage && (
@@ -51,13 +51,14 @@ const related = posts.filter((p) => p.slug !== slug && p.tags.some((t) => tagSlu
 					src={quoteImage}
 					alt={`Quote: ${post.data.quote ?? post.data.excerpt ?? ""}`}
 					class="quoteImage"
+					{...post.edit.featured_image}
 					width="1200"
 					height="630"
 					loading="eager"
 				/>
 			)
 		}
-		<PostContent value={post.data.content ?? []} />
+		<PostContent value={post.data.content ?? []} {...post.edit.content} />
 
 		<section class="links">
 			{

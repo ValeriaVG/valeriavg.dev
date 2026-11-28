@@ -5,6 +5,7 @@
  */
 import { getEmDashEntry, search } from "emdash";
 import { portableTextToMarkdown } from "emdash/client";
+import { getHome } from "./home";
 import { getPublishedPosts } from "./posts";
 import { getTalks, formatTalkDate } from "./talks";
 import { AUTHOR_NAME, CONTENT_LICENSE, SITE_NAME, SITE_URL, mediaUrl } from "./site";
@@ -108,12 +109,12 @@ export async function postMarkdown(slug: string, origin: string) {
 
 /** Markdown for the home page: who Valeria is, every post, and talks. */
 export async function homeMarkdown(origin: string) {
-	const [{ posts, cacheHint }, { talks }] = await Promise.all([getPublishedPosts(), getTalks()]);
+	const [{ posts, cacheHint }, { talks }, { home }] = await Promise.all([getPublishedPosts(), getTalks(), getHome()]);
 	const lines = [
 		frontMatter(
 			{
 				title: `${AUTHOR_NAME} - ${SITE_NAME}`,
-				description: "Engineering leader, builder, writer and speaker with over 18 years of experience in the tech industry.",
+				description: home.description,
 				image: `${origin}/valeria.png`,
 				url: `${SITE_URL}/`,
 			},
@@ -121,14 +122,16 @@ export async function homeMarkdown(origin: string) {
 		),
 		`# ${AUTHOR_NAME}`,
 		"",
-		"Engineering leader, builder, writer and speaker with 18+ years in tech. Head of Web at Strawberry, CTO at Fynn.",
+		[home.tagline, home.roles].filter(Boolean).join(" "),
 		"",
+		...(home.philosophy.length ? [`## ${home.philosophyTitle}`, "", contentToMarkdown(home.philosophy, origin).trim(), ""] : []),
 		"## Articles",
 		"",
 		...posts.map((p) => `- [${p.title}](${SITE_URL}/${p.slug}) (${p.date.toISOString().slice(0, 10)}): ${p.summary.trim()}`),
 		"",
 		"## Speaking",
 		"",
+		...(home.talksIntro ? [home.talksIntro, ""] : []),
 		...talks.map((t) => {
 			const links = t.links.map((l) => `[${l.label}](${l.href.startsWith("/") ? origin + l.href : l.href})`).join(", ");
 			return `- **${t.title}**, ${t.type} at ${t.venue}, ${formatTalkDate(t.date)}${links ? `. ${links}` : ""}`;

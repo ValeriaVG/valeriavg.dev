@@ -14,7 +14,7 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 <Layout title={page.data.title} canonical={`${SITE_URL}/pages/${slug}`} content={{ collection: "pages", id: page.data.id, slug }}>
 	<main>
-		<h1>{page.data.title}</h1>
-		<PostContent value={page.data.content ?? []} />
+		<h1 {...page.edit.title}>{page.data.title}</h1>
+		<PostContent value={page.data.content ?? []} {...page.edit.content} />
 	</main>
 </Layout>

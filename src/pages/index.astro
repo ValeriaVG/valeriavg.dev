@@ -1,20 +1,24 @@
 ---
 /** Home page, ported from the pre-CMS site's src/features/home/LandingPage.tsx. */
+import { PortableText } from "emdash/ui";
 import Layout from "../layouts/Layout.astro";
 import Newsletter from "../components/Newsletter.astro";
 import Talks from "../components/Talks.astro";
+import { getHome } from "../lib/home";
 import { getPublishedPosts } from "../lib/posts";
 import { longDate } from "../lib/site";
 
 const { posts, cacheHint } = await getPublishedPosts();
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const { home, cacheHint: homeHint } = await getHome();
+if (Astro.cache?.enabled) Astro.cache.set(homeHint);
 const [featured, ...rest] = posts.slice(0, 3);
 ---
 
 <Layout
 	markdownUrl="/index.md"
 	title="Valeria Viana Gusmao"
-	description="Engineering leader, builder, writer and speaker with over 18 years of experience in the tech industry."
+	description={home.description}
 	hideHeader
 >
 	<main class="main">
@@ -25,22 +29,17 @@ const [featured, ...rest] = posts.slice(0, 3);
 					<img src="/logo.svg" alt="Female behind a laptop with a heart" class="heroLogo" />
 				</div>
 				<div class="heroText">
-					<p class="heroGreeting">Hi, I'm Valeria</p>
-					<p class="heroSubtitle">Engineering leader, builder, writer and speaker with 18+ years in tech.</p>
-					<p class="heroSubtitle">Head of Web at Strawberry, CTO at Fynn.</p>
+					<p class="heroGreeting" {...home.edit.greeting}>{home.greeting}</p>
+					<p class="heroSubtitle" {...home.edit.tagline}>{home.tagline}</p>
+					<p class="heroSubtitle" {...home.edit.roles}>{home.roles}</p>
 				</div>
 			</div>
 		</section>
 
 		<section class="philosophy">
-			<h2 class="philosophyTitle">Engineer → Leader → Human</h2>
-			<div class="philosophyContent">
-				<p>
-					The part that I like the most is the moment everything finally makes sense.<br />
-					Early in my career it used to be about solving a tricky coding problem.
-				</p>
-				<p>Nowadays it's almost entirely about matching the right problem with the right person, and nudging both in the right direction.</p>
-				<p>This website is where I write about these moments.</p>
+			<h2 class="philosophyTitle" {...home.edit.philosophy_title}>{home.philosophyTitle}</h2>
+			<div class="philosophyContent" {...home.edit.philosophy}>
+				<PortableText value={home.philosophy as never} />
 			</div>
 		</section>
 
@@ -52,14 +51,14 @@ const [featured, ...rest] = posts.slice(0, 3);
 				featured && (
 					<article class="featuredArticle">
 						<a href={`/${featured.slug}`} class="articleTitleLink">
-							<h3 class="featuredArticleTitle">{featured.title}</h3>
+							<h3 class="featuredArticleTitle" {...featured.edit.title}>{featured.title}</h3>
 						</a>
 						{featured.tags.length > 0 && (
 							<div class="articleTags">
 								{featured.tags.map((tag) => <a href={`/tags/${encodeURIComponent(tag.slug)}`} class="tag">#{tag.slug}</a>)}
 							</div>
 						)}
-						<p class="featuredArticleSummary">{featured.summary}</p>
+						<p class="featuredArticleSummary" {...featured.edit.excerpt}>{featured.summary}</p>
 						<div class="articleMeta">
 							<time class="articleDate">{longDate(featured.date)}</time>
 						</div>
@@ -72,14 +71,14 @@ const [featured, ...rest] = posts.slice(0, 3);
 						{rest.map((article) => (
 							<article class="articlePreview">
 								<a href={`/${article.slug}`} class="articleTitleLink">
-									<h3 class="articleTitle">{article.title}</h3>
+									<h3 class="articleTitle" {...article.edit.title}>{article.title}</h3>
 								</a>
 								{article.tags.length > 0 && (
 									<div class="articleTags">
 										{article.tags.map((tag) => <a href={`/tags/${encodeURIComponent(tag.slug)}`} class="tag">#{tag.slug}</a>)}
 									</div>
 								)}
-								<p class="articleSummary">{article.summary}</p>
+								<p class="articleSummary" {...article.edit.excerpt}>{article.summary}</p>
 								<div class="articleMeta">
 									<time class="articleDate">{longDate(article.date)}</time>
 								</div>
@@ -91,7 +90,7 @@ const [featured, ...rest] = posts.slice(0, 3);
 			<a href="/blog" class="viewAllLink">Read all articles →</a>
 		</section>
 
-		<Talks />
+		<Talks intro={home.talksIntro} introEdit={home.edit.talks_intro} />
 
 		<Newsletter title="Subscribe">
 			Get a digest of new and trending articles, tips &amp; tricks straight to your inbox.
@@ -241,7 +240,8 @@ const [featured, ...rest] = posts.slice(0, 3);
     flex-direction: column;
     gap: 0;
 
-    p {
+    /* Rendered by <PortableText>, so outside this component's scope */
+    :global(p) {
       font-size: 1.125rem;
       line-height: 1.8;
       margin: 0;

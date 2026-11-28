@@ -183,6 +183,55 @@
 					"searchable": true
 				}
 			]
+		},
+		{
+			"slug": "home",
+			"label": "Home page",
+			"labelSingular": "Home page",
+			"routable": false,
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"commentsEnabled": false,
+			"fields": [
+				{
+					"slug": "greeting",
+					"label": "Greeting",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "tagline",
+					"label": "Tagline",
+					"type": "text"
+				},
+				{
+					"slug": "roles",
+					"label": "Current roles",
+					"type": "text"
+				},
+				{
+					"slug": "description",
+					"label": "Meta description",
+					"type": "text"
+				},
+				{
+					"slug": "philosophy_title",
+					"label": "Philosophy heading",
+					"type": "string"
+				},
+				{
+					"slug": "philosophy",
+					"label": "Philosophy",
+					"type": "portableText"
+				},
+				{
+					"slug": "talks_intro",
+					"label": "Speaking intro",
+					"type": "text"
+				}
+			]
 		}
 	],
 	"taxonomies": [

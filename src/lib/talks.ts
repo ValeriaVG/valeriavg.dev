@@ -1,4 +1,4 @@
-import { getEmDashCollection } from "emdash";
+import { getEmDashCollection, type EditProxy } from "emdash";
 import { mediaUrl } from "./site";
 
 export interface Talk {
@@ -11,6 +11,8 @@ export interface Talk {
 	externalUrl?: string;
 	image?: string;
 	links: { label: string; href: string }[];
+	/** Visual-editing attributes (no-op for visitors). */
+	edit: EditProxy;
 }
 
 /** Published talks, newest first. */
@@ -30,6 +32,7 @@ export async function getTalks() {
 				...(mediaUrl(t.data.slides) ? [{ label: "Slides", href: mediaUrl(t.data.slides)! }] : []),
 				...((t.data.links ?? []) as Talk["links"]),
 			],
+			edit: t.edit,
 		}))
 		.sort((a, b) => b.date.localeCompare(a.date));
 	return { talks, cacheHint };
