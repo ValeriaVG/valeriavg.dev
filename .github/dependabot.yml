@@ -1,7 +1,11 @@
 version: 2
 updates:
-  # Keeps the SHA-pinned GitHub Actions in .github/workflows up to date.
+  # Keeps the SHA-pinned GitHub Actions in .github/workflows up to date,
+  # as one grouped PR per week instead of one PR per action.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
