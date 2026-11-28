@@ -11,7 +11,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "typecheck": "astro check"
+    "typecheck": "astro check",
+    "import:legacy": "tsx scripts/import-legacy.ts"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.3.1",
@@ -25,7 +26,10 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@cloudflare/workers-types": "^5.20260820.1",
+    "front-matter": "^4.0.2",
     "lightningcss": "^1.33.0",
+    "marked": "^18.3.0",
+    "tsx": "^4.23.15",
     "wrangler": "^4.125.0"
   },
   "allowScripts": {
