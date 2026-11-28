@@ -5,8 +5,8 @@
  * The admin's Content-Security-Policy forbids WebAssembly on the page itself,
  * but this worker is served from its own bundled file under /_astro/, which
  * carries no CSP, so satori's layout engine and resvg can run here.
- * Layouts are ported 1:1 from legacy/src/lib/og.ts and
- * legacy/scripts/generate-talk-images.ts, plus boxSizing: border-box on the
+ * Layouts are ported 1:1 from the pre-CMS site's src/lib/og.ts and
+ * scripts/generate-talk-images.ts, plus boxSizing: border-box on the
  * root: satori ≥0.60 no longer fits the root's padding inside 100% height,
  * which pushed the title/byline row off the bottom of the image.
  */

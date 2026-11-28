@@ -1,7 +1,7 @@
 /**
  * Atom feed at /feed.xml, byte-compatible with the legacy feed: same feed ID
  * and the same per-entry urn:uuid IDs (legacy_id), so existing subscribers
- * don't see duplicates. Ported from legacy/src/features/feed/atom.ts.
+ * don't see duplicates. Ported from the pre-CMS site's src/features/feed/atom.ts.
  */
 import type { APIRoute } from "astro";
 import { getEmDashCollection } from "emdash";
