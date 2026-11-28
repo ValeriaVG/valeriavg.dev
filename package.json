@@ -13,7 +13,8 @@
     "preview": "astro preview",
     "typecheck": "astro check",
     "import:legacy": "tsx scripts/import-legacy.ts",
-    "schema:sync": "tsx scripts/schema-sync.ts"
+    "schema:sync": "tsx scripts/schema-sync.ts",
+    "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.3.1",
