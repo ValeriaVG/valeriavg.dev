@@ -1,6 +1,8 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "valeriavg-dev-cms",
+	// VVG account, same as the legacy valeriavg-dev Worker
+	"account_id": "ad211ef1f2ac4c66ad8558cb80872459",
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
@@ -10,6 +12,9 @@
 			"database_name": "valeriavg-dev-cms",
 		},
 	],
+	// Session store (EmDash auth). Created by the first deploy; pinned so later
+	// deploys reuse it instead of trying to provision a new one.
+	"kv_namespaces": [{ "binding": "SESSION", "id": "7cd1d9ccb0614db0a04556325944d841" }],
 	"r2_buckets": [
 		{
 			"binding": "MEDIA",
