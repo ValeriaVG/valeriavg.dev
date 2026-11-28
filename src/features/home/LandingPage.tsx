@@ -35,7 +35,10 @@ export default function LandingPage({
           <div class={styles.heroText}>
             <p class={styles.heroGreeting}>Hi, I'm Valeria</p>
             <p class={styles.heroSubtitle}>
-              Engineering leader, builder, writer and speaker with 18+ years in tech. Head of Web at Strawberry, CTO at Fynn.
+              Engineering leader, builder, writer and speaker with 18+ years in tech.
+            </p>
+            <p class={styles.heroSubtitle}>
+              Head of Web at Strawberry, CTO at Fynn.
             </p>
           </div>
 
@@ -49,10 +52,11 @@ export default function LandingPage({
         </h2>
         <div class={styles.philosophyContent}>
           <p>
-            The part that I like the most is the moment everything makes sense.
+            The part that I like the most is the moment everything makes sense.<br/>
+            Early in my career it used to be about solving a tricky coding problem.
           </p>
           <p>
-            Early in my career it used to be about solving a tricky coding problem. Nowadays it's almost entirely about matching the right problem with the right person, and nudging both in the right direction.
+            Nowadays it's almost entirely about matching the right problem with the right person, and nudging both in the right direction.
           </p>
           <p>
             This website is where I write about these moments.
@@ -251,7 +255,7 @@ const styles = {
   heroSubtitle: css`
     font-size: 1.125rem;
     line-height: 1.7;
-    margin: 0;
+    margin: 0 0 0.5rem;
     opacity: 0.7;
 
     @media (max-width: 768px) {
