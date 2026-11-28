@@ -22,4 +22,4 @@ Not covered by the MIT license:
 - **Talk and podcast artwork** in `public/talks/*.{jpg,jpeg}` belongs to the respective events and shows.
 - **Fonts:** Inter (`public/fonts/`) is © The Inter Project Authors, under the [SIL Open Font License 1.1](public/fonts/LICENSE.txt).
 - **Code highlighting theme:** `public/vendor/github-dim.css` is from [speed-highlight](https://github.com/speed-highlight/core), CC0-1.0.
-- **Articles and other content** are stored in the CMS, not in this repository, and remain © Valeria Viana Gusmao.
+- **Articles** are stored in the CMS, not in this repository. They're © Valeria Viana Gusmao and published on the site under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): share and adapt them freely, but credit Valeria Viana Gusmao and link to the original.

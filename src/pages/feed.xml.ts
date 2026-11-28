@@ -5,7 +5,7 @@
  */
 import type { APIRoute } from "astro";
 import { getEmDashCollection } from "emdash";
-import { AUTHOR_EMAIL, AUTHOR_NAME, SITE_URL } from "../lib/site";
+import { AUTHOR_EMAIL, AUTHOR_NAME, CONTENT_LICENSE, SITE_URL } from "../lib/site";
 
 const escape = (s: string) =>
 	s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -26,6 +26,7 @@ export const GET: APIRoute = async ({ cache }) => {
 <feed xmlns="http://www.w3.org/2005/Atom">
 	<title>ValeriaVG</title>
 	<subtitle>Collection of tutorials, essays and articles about things I've learned along the way.</subtitle>
+	<rights>© ${AUTHOR_NAME}. Articles licensed under ${CONTENT_LICENSE.name} (${CONTENT_LICENSE.url}): ${CONTENT_LICENSE.attribution}</rights>
 	<link href="${SITE_URL}/feed.xml" rel="self" />
 	<link href="${SITE_URL}/" />
 	<id>urn:uuid:0623df77-4f14-442d-a72b-e7fd2f4ac96a</id>
